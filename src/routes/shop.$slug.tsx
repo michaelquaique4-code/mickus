@@ -81,7 +81,7 @@ function ProductPage() {
             <p className="mt-6 max-w-prose text-base text-ink/80">{product.story}</p>
 
             <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-ink/10 bg-ink/10">
-              {product.specs.map((spec) => (
+              {product.specs.map((spec: { label: string; value: string }) => (
                 <div key={spec.label} className="bg-paper p-4">
                   <dt className="text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
                     {spec.label}
