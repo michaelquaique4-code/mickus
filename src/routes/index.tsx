@@ -1,24 +1,236 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import { MtechBag, MtechMark } from "@/components/brand/MtechMark";
+import { Reveal, RevealWords } from "@/components/motion/Reveal";
+import { CountUp, Magnetic, Parallax, useScrollY } from "@/components/motion/Parallax";
+import { Marquee } from "@/components/site/Marquee";
+import { ProductCard } from "@/components/site/ProductCard";
+import { SocialEmbed, socialPosts } from "@/components/site/SocialEmbeds";
+import { products } from "@/lib/products";
+import heroPhone from "@/assets/product-phone-pro.jpg";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "M.tech Electronics — New & UK Used Tech, Delivered" },
+      {
+        name: "description",
+        content:
+          "Phones, laptops, audio and wearables. Brand new or UK used, bench-checked across 42 points and delivered nationwide.",
+      },
+      { property: "og:title", content: "M.tech Electronics — New & UK Used Tech, Delivered" },
+      {
+        property: "og:description",
+        content: "Bench-checked new and UK used tech, delivered nationwide. No shop, no queue.",
+      },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const scrollY = useScrollY();
+  const featured = products.slice(0, 4);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-ink pb-24 pt-36 text-paper sm:pt-44">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 top-10 h-[520px] w-[520px] rounded-full bg-primary/20 blur-[120px]"
+          style={{ transform: `translateY(${scrollY * 0.18}px)` }}
+        />
+        <MtechMark
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-10 bottom-[-60px] h-[420px] w-auto text-paper/[0.04]"
+        />
+
+        <div className="relative mx-auto grid w-full max-w-[1400px] gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+          <div>
+            <Reveal className="flex items-center gap-3" delay={80}>
+              <span className="sticker">Mickus Tech Electrons</span>
+              <span className="text-xs tracking-[0.2em] text-paper/60 uppercase">
+                Delivery only · Nationwide
+              </span>
+            </Reveal>
+
+            <h1 className="display-xl mt-8 text-[clamp(3rem,10vw,8.5rem)] text-paper">
+              <RevealWords text="Good tech," />
+              <br />
+              <span className="text-primary">
+                <RevealWords text="no gamble." />
+              </span>
+            </h1>
+
+            <Reveal delay={260} className="mt-8 max-w-lg">
+              <p className="text-lg text-paper/70">
+                Brand new and UK used devices, opened and tested on our bench before they ever reach
+                your door. You see the real unit. You get the real story.
+              </p>
+            </Reveal>
+
+            <Reveal delay={360} className="mt-10 flex flex-wrap items-center gap-3">
+              <Magnetic>
+                <Link
+                  to="/shop"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold tracking-[0.1em] text-ink uppercase"
+                >
+                  Shop the bench
+                  <ArrowUpRight className="size-4" />
+                </Link>
+              </Magnetic>
+              <Link
+                to="/social"
+                className="rounded-full border border-paper/25 px-7 py-4 text-sm font-bold tracking-[0.1em] text-paper uppercase transition-colors hover:border-primary hover:text-primary"
+              >
+                Watch the feed
+              </Link>
+            </Reveal>
+          </div>
+
+          <Parallax speed={0.12} className="relative">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[36px] border border-paper/10">
+              <img
+                src={heroPhone}
+                alt="Flagship phone photographed on the M.tech bench"
+                width={1024}
+                height={1024}
+                className="size-full object-cover"
+              />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl bg-ink/80 px-4 py-3 backdrop-blur-md">
+                <span className="text-xs tracking-[0.16em] text-paper/70 uppercase">
+                  Unit #0042 · graded A
+                </span>
+                <MtechBag className="size-5 text-primary" />
+              </div>
+            </div>
+          </Parallax>
+        </div>
+      </section>
+
+      <Marquee />
+
+      {/* TWO WAYS TO BUY */}
+      <section className="mx-auto w-full max-w-[1400px] px-4 py-24 sm:px-6">
+        <Reveal>
+          <p className="eyebrow text-muted-foreground">Two ways to buy</p>
+          <h2 className="display-lg mt-4 max-w-2xl text-[clamp(2rem,5vw,3.75rem)] text-ink">
+            Sealed and untouched, or UK used and honestly graded.
+          </h2>
+        </Reveal>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {[
+            {
+              title: "Brand new",
+              body: "Sealed boxes, full kit, 12-month warranty. Nothing opened except to confirm the seal is real.",
+              to: "/shop",
+              tone: "bg-primary text-ink",
+            },
+            {
+              title: "UK used",
+              body: "Grade A and A- units, 42 checkpoints, battery health disclosed, 3-month M.tech cover. The grade you're told is the grade you get.",
+              to: "/shop",
+              tone: "bg-ink text-paper",
+            },
+          ].map((card, i) => (
+            <Reveal key={card.title} delay={i * 120} from={i === 0 ? "left" : "right"}>
+              <Link
+                to={card.to}
+                className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[32px] p-8 sm:p-10 ${card.tone}`}
+              >
+                <div>
+                  <h3 className="text-3xl font-extrabold tracking-[-0.04em]">{card.title}</h3>
+                  <p className="mt-4 max-w-sm text-base opacity-80">{card.body}</p>
+                </div>
+                <span className="mt-14 inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase">
+                  Browse
+                  <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </span>
+                <MtechBag className="pointer-events-none absolute -bottom-6 -right-4 h-40 w-auto opacity-10 transition-transform duration-700 group-hover:-translate-y-3" />
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* FEATURED */}
+      <section className="mx-auto w-full max-w-[1400px] px-4 pb-24 sm:px-6">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="display-lg text-[clamp(1.75rem,4vw,3rem)] text-ink">On the bench now</h2>
+          <Link
+            to="/shop"
+            className="text-sm font-semibold text-ink underline decoration-primary decoration-2 underline-offset-8"
+          >
+            See everything
+          </Link>
+        </Reveal>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {featured.map((product, i) => (
+            <Reveal key={product.slug} delay={i * 90} from="scale">
+              <ProductCard product={product} />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* NUMBERS */}
+      <section className="relative overflow-hidden bg-ink py-24 text-paper">
+        <Parallax speed={0.25} className="pointer-events-none absolute inset-0">
+          <div className="mx-auto h-full w-full max-w-[1400px] px-6">
+            <MtechBag className="ml-auto h-[380px] w-auto text-paper/[0.05]" />
+          </div>
+        </Parallax>
+        <div className="relative mx-auto grid w-full max-w-[1400px] gap-10 px-4 sm:px-6 md:grid-cols-3">
+          {[
+            { value: 42, suffix: "", label: "checkpoints per used device" },
+            { value: 6100, suffix: "+", label: "devices delivered" },
+            { value: 98, suffix: "%", label: "customers who buy again" },
+          ].map((stat, i) => (
+            <Reveal key={stat.label} delay={i * 120}>
+              <p className="display-xl text-[clamp(3rem,8vw,6rem)] text-primary">
+                <CountUp to={stat.value} suffix={stat.suffix} />
+              </p>
+              <p className="mt-3 max-w-[16rem] text-sm text-paper/60">{stat.label}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* FEED */}
+      <section className="mx-auto w-full max-w-[1400px] px-4 py-24 sm:px-6">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow text-muted-foreground">Straight from the bench</p>
+            <h2 className="display-lg mt-3 text-[clamp(1.75rem,4vw,3rem)] text-ink">
+              Live from TikTok &amp; Instagram
+            </h2>
+          </div>
+          <Link
+            to="/social"
+            className="text-sm font-semibold text-ink underline decoration-primary decoration-2 underline-offset-8"
+          >
+            Open the feed
+          </Link>
+        </Reveal>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {socialPosts.slice(0, 4).map((post, i) => (
+            <Reveal
+              key={post.url}
+              delay={i * 90}
+              className={i % 2 === 1 ? "lg:translate-y-8" : undefined}
+            >
+              <div className="overflow-hidden rounded-[28px] border border-ink/10 bg-card p-3">
+                <SocialEmbed post={post} />
+                <p className="px-1 py-3 text-sm text-muted-foreground">{post.caption}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
