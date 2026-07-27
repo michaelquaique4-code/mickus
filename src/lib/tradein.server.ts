@@ -201,7 +201,8 @@ export async function computeEstimate(input: EstimateInput): Promise<InternalEst
       .in("device_model_id", modelIds),
   ]);
 
-  const latestMarket = new Map<string, (typeof marketRows)[number]>();
+  type MarketRow = NonNullable<typeof marketRows>[number];
+  const latestMarket = new Map<string, MarketRow>();
   for (const row of marketRows ?? []) {
     const key = `${row.device_model_id}:${row.storage_gb}`;
     if (!latestMarket.has(key)) latestMarket.set(key, row);
