@@ -515,36 +515,7 @@ export type Database = {
       }
     }
     Views: {
-      condition_options_public: {
-        Row: {
-          category: string | null
-          code: string | null
-          group_key: string | null
-          helper_text: string | null
-          id: string | null
-          label_customer_facing: string | null
-          sort_order: number | null
-        }
-        Insert: {
-          category?: string | null
-          code?: string | null
-          group_key?: string | null
-          helper_text?: string | null
-          id?: string | null
-          label_customer_facing?: string | null
-          sort_order?: number | null
-        }
-        Update: {
-          category?: string | null
-          code?: string | null
-          group_key?: string | null
-          helper_text?: string | null
-          id?: string | null
-          label_customer_facing?: string | null
-          sort_order?: number | null
-        }
-        Relationships: []
-      }
+      [_ in never]: never
     }
     Functions: {
       has_role: {
