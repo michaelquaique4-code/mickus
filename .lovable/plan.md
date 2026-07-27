@@ -1,48 +1,71 @@
-## M.tech Electronics — website plan
+## Trade-In & Recommerce module for M.tech Electronics
 
-No Shopify. Catalog + cart live in the app; payment is handled by your Paystack embed at checkout.
+A new "Trade-in" nav item and a full recommerce system: a friendly public estimator for customers, and a private console where your team controls the pricing maths. Customers never receive the business logic — the breakdown is computed server-side and stripped before responding.
 
-### Brand system (from your guideline sheet)
-- Lead colours: Supernova `#ffcf0d` and Woodsmoke `#101116`, on Rice Cake `#fffaef` as the paper tone.
-- Accents (sparing, one per surface): Magenta `#cb6ca6`, Vivid Blue `#2d6efd`, Vivid Turquoise `#63f1de`, Salmon `#f7511f`.
-- Type: SF Pro Display / Helvetica Neue system stack (`-apple-system, "SF Pro Display", "Helvetica Neue"`), tight negative tracking on display sizes, generous weight contrast so headings read editorial rather than generic.
-- Tokens go into `src/styles.css` as oklch semantic variables — no hardcoded colour classes in components.
-- Playful layer: the `m` submark and shopping-bag icon used as oversized graphic punctuation, sticker-style tags, cursor-follow hover on product cards.
+Pricing runs in GHS with a USD figure alongside, using a stored exchange rate snapshot per quote.
 
-### Pages
-```text
-/               Home — hero, category rail, featured drops, social hub, trust strip
-/shop           All products, filter by New / UK Used, category, price
-/shop/$slug     Product detail — gallery, condition badge, specs, add to cart
-/cart           Cart + delivery details, then Paystack embed for payment
-/social         Content hub: official TikTok + Instagram embeds
-/investors      Separate nav item: traction, market, model, contact
-/about, /contact
-```
-Each route gets its own `head()` with unique title/description/OG.
+### Backend (Lovable Cloud)
 
-### Shop behaviour
-- Product data as typed local catalog (easy to hand-edit); condition field `new` | `uk-used` drives badges and filtering.
-- Cart in React context + localStorage, slide-over cart drawer with quantity controls.
-- Delivery-only messaging (no physical store): delivery info block, coverage note, no pickup option anywhere.
-- Checkout page collects name/phone/address, shows an order summary, then renders your Paystack embed. You paste the Paystack embed/link once and I wire it in.
+Enable Cloud, then create these tables with row-level security and grants:
 
-### Content hub
-Official TikTok and Instagram embed scripts, loaded client-side only, arranged in a staggered brand-framed grid so the embeds sit inside on-brand cards. Post URLs live in one editable list.
+- `device_models` — brand, family, model name, release date, MSRP, storage options, colors, active flag
+- `market_values` — versioned snapshots per model/storage: benchmark USD, Ghana market GHS, source, effective date
+- `business_rules` — versioned: margin-by-age tiers, condition deductions, storage uplift, warranty reserve, target ROI, battery degradation curve, cash-out vs store-credit payout rates
+- `repair_costs` — per model + repair type, GHS/USD
+- `condition_options` — customer-facing checklist labels mapped to internal deduction rules
+- `quotes` — immutable, quote number, guest-allowed, device snapshot, rules version, internal offer, published price, status, 7-day expiry
+- `trade_in_devices` — per-device line items, condition answers, battery health, authenticity flag, values
+- `manager_overrides` — original vs approved offer, reason, lost margin, approver
+- `exchange_rates` — USD→GHS snapshots
+- `user_roles` + `app_role` enum (`admin`/`staff`) with a `has_role` security-definer function — roles in their own table, never on profiles
 
-### Fixed-position + motion (applied as standing practice going forward)
-- Fixed translucent header that condenses on scroll; fixed cart button; fixed side progress/section indicator; sticky product summary on detail pages.
-- Scroll-triggered reveals (fade/slide/mask-up) via IntersectionObserver, parallax on hero and section backgrounds, marquee brand strip, magnetic buttons, spring hover on cards, count-up stats on the investor page. All respect `prefers-reduced-motion`.
+Access rules: `anon` gets SELECT only on active device models, their storage/color options and the customer-facing checklist labels. Market values, business rules, repair costs, quotes, overrides and internal columns are staff/admin-only. Seed with a starter Apple/Samsung catalogue, a default rules version, sample market values and repair costs so the estimator works immediately.
 
-### UX laws honoured
-Fitts (large tap targets, fixed CTAs), Hick (max 6 nav items), Jakob (familiar cart/checkout patterns), Von Restorff (single accent per section), Doherty (skeletons under 400ms), plus visible focus states, AA contrast, keyboard-navigable drawer/menu.
+Auth: email/password + Google sign-in for staff, `/auth` route, admin area under the authenticated gate. First admin granted via migration/role assignment.
+
+### Customer estimator — `/trade-in`
+
+Mobile-first, 4-step flow with a progress bar and a persistent running-estimate mini-summary so it never feels like a black box.
+
+1. **Pick your device** — brand → family → model searchable picker, "+ Add another device" for multi-device trade-ins, editable summary list
+2. **Tell us about it** — storage, colour, plain-language "How does it look?" and "Does everything work?" checklists (no grading labels shown), battery health input with a helper on where to find it, optional "ever been replaced?"
+3. **What do you want instead** — pick a new device from your shop catalogue, or choose cash / store credit
+4. **Your estimate** — value range per device in GHS and USD, combined value, new device price, the big final "you pay / we pay you" number, expectations note, and a "Book your trade-in" CTA capturing name/phone/WhatsApp and writing a `submitted` quote with 7-day expiry
+
+The calculation runs entirely in a server function: market value → condition deductions → storage uplift → repair deductions → warranty reserve → age-tiered margin → battery authenticity flag (informational only) → sum devices → GHS conversion → write full breakdown. The response to the browser contains only published price, quote number and expiry.
+
+Styling follows the existing M.tech system — Supernova/Woodsmoke on Rice Cake, SF Pro Display, fixed elements, scroll reveals — but calmer and more trustworthy than the shop pages, since this is a money decision. No gamification.
+
+### Homepage + navigation
+
+- "Trade-in" added to the main navbar (desktop and mobile menu), keeping the nav to six items max
+- A dedicated homepage section between the "two ways to buy" block and featured products: bold Supernova panel, plain-language pitch ("Turn your old phone into your next one"), a three-step how-it-works strip, and a primary CTA into the estimator
+- A trade-in line in the footer, and a "Trade in towards this" prompt on product detail pages that deep-links into the estimator with that device preselected
+- Route gets its own head metadata (title, description, OG)
+
+### Admin console — `/admin/recommerce`
+
+Behind auth, staff/admin only, not linked from public nav. Dense, table-first, keyboard-friendly, visually distinct from the storefront.
+
+- **Dashboard** — today's quotes, pending verifications, average margin this week, repair queue, aging alerts
+- **Device registry** — CRUD on models, storage/colour options, retire old models
+- **Market intelligence** — editable market values, every edit appends a new snapshot, trend indicator vs previous
+- **Business rules engine** — edit active rules; saving creates a new version, old versions read-only in a history log, with a live preview of the offer change on a sample device
+- **Repair cost catalogue** — per model/repair type in GHS and USD
+- **Quote inspector** — full line-by-line breakdown (market value, repair deductions, inventory adjustment, warranty reserve, target profit, final offer), traceable to the exact rules version and market snapshot
+- **Authenticity panel** — battery flag with expected-vs-reported comparison and an inspection note
+- **Manager override** — propose an above-recommended offer with a mandatory reason, logging original/approved/lost margin/approver
+- **Reverse trade-in console** — same breakdown ending in "Cash returned", with separate cash-out and store-credit payout rates
+- **Reporting** — purchases/sales, average margin, ROI, repair costs, fastest/slowest movers, inventory value, projected profit, daily/weekly/monthly
 
 ### Technical notes
-- TanStack Start file routes, Tailwind v4 tokens in `src/styles.css`, shadcn primitives restyled to brand.
-- Logo/submark rendered as inline SVG recreations from the guideline sheet (the sheet itself is reference only, never embedded).
-- No backend needed for v1; if you later want orders stored or a stock admin, that's a Lovable Cloud add-on.
 
-### Open items I'll need from you
-1. The Paystack embed snippet or payment link.
-2. TikTok/Instagram post URLs (or handles) to feature.
-3. Real product list, or I start with placeholder devices you can swap.
+- All pricing logic in `createServerFn` handlers; no calculation constants shipped to the client bundle
+- Quotes immutable: rule or market changes never alter existing quotes
+- Battery authenticity is a prioritisation signal only — never auto-deducts, never shown to customers
+- Zod validation on every input, both client and server
+- Build order: Cloud + schema + seed → estimator + engine → navbar/homepage promotion → admin console → reporting
+
+### What I'll need from you
+
+The first admin email address to grant the admin role, and (optionally) your real Ghana market values — otherwise I'll seed realistic placeholders you can edit in the console.
