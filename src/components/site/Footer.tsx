@@ -16,6 +16,9 @@ export function Footer() {
             <Link to="/shop" className="text-paper/70 transition-colors hover:text-primary">
               Shop
             </Link>
+            <Link to="/trade-in" className="text-paper/70 transition-colors hover:text-primary">
+              Trade-in
+            </Link>
             <Link to="/social" className="text-paper/70 transition-colors hover:text-primary">
               The Feed
             </Link>
