@@ -155,6 +155,57 @@ function Index() {
         </div>
       </section>
 
+      {/* TRADE-IN */}
+      <section className="mx-auto w-full max-w-[1400px] px-4 pb-24 sm:px-6">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[36px] bg-primary p-8 text-ink sm:p-12">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-20 size-[320px] rounded-full bg-ink/10 blur-2xl"
+            />
+            <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+              <div>
+                <p className="eyebrow text-ink/60">Trade-in</p>
+                <h2 className="display-lg mt-4 max-w-xl text-[clamp(2rem,5vw,3.5rem)]">
+                  Turn your old phone into your next one.
+                </h2>
+                <p className="mt-5 max-w-md text-base text-ink/75">
+                  Tell us what you've got, we'll tell you what it's worth — in cedis and dollars.
+                  Cash, store credit, or straight off the price of an upgrade.
+                </p>
+                <Magnetic>
+                  <Link
+                    to="/trade-in"
+                    className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-bold text-paper transition-transform duration-300"
+                  >
+                    Get my estimate
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                </Magnetic>
+              </div>
+
+              <ol className="grid gap-3">
+                {[
+                  { n: "01", t: "Tell us about it", b: "Model, storage, a few honest questions." },
+                  { n: "02", t: "See your range", b: "Live value in GHS and USD, no black box." },
+                  { n: "03", t: "We collect it", b: "Quick check, same-day payout or credit." },
+                ].map((s, i) => (
+                  <Reveal key={s.n} delay={i * 110} from="right">
+                    <div className="flex items-start gap-4 rounded-3xl bg-ink/8 px-5 py-4 backdrop-blur-sm">
+                      <span className="text-sm font-extrabold tracking-[-0.02em] text-ink/45">{s.n}</span>
+                      <div>
+                        <p className="text-base font-extrabold tracking-[-0.03em]">{s.t}</p>
+                        <p className="mt-1 text-sm text-ink/70">{s.b}</p>
+                      </div>
+                    </div>
+                  </Reveal>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
       {/* FEATURED */}
       <section className="mx-auto w-full max-w-[1400px] px-4 pb-24 sm:px-6">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
