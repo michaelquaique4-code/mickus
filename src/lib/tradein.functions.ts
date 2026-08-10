@@ -52,9 +52,18 @@ export const bookTradeIn = createServerFn({ method: "POST" })
 
 /* ------------------------------ admin console ----------------------------- */
 
+async function getRoles(context: { supabase: any; userId: string }): Promise<string[]> {
+  const { data, error } = await context.supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", context.userId);
+  if (error) throw new Error("Forbidden");
+  return (data ?? []).map((r: { role: string }) => r.role);
+}
+
 async function assertStaff(context: { supabase: any; userId: string }) {
-  const { data, error } = await context.supabase.rpc("is_staff", { _user_id: context.userId });
-  if (error || !data) throw new Error("Forbidden");
+  const roles = await getRoles(context);
+  if (!roles.some((r) => r === "admin" || r === "staff")) throw new Error("Forbidden");
   return true;
 }
 
@@ -257,11 +266,8 @@ export const saveBusinessRules = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ data, context }) => {
-    const { data: isAdmin } = await context.supabase.rpc("has_role", {
-      _user_id: context.userId,
-      _role: "admin",
-    });
-    if (!isAdmin) throw new Error("Only admins can change pricing rules.");
+    const roles = await getRoles(context as never);
+    if (!roles.includes("admin")) throw new Error("Only admins can change pricing rules.");
 
     const { error: deactivateError } = await context.supabase
       .from("business_rules")
