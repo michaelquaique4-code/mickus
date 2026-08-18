@@ -149,6 +149,53 @@ export type Database = {
         }
         Relationships: []
       }
+      devices: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          is_active: boolean
+          name: string
+          series_id: string
+          slug: string
+          sort_order: number
+          spec_sheet: Json
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          series_id: string
+          slug: string
+          sort_order?: number
+          spec_sheet?: Json
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          series_id?: string
+          slug?: string
+          sort_order?: number
+          spec_sheet?: Json
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "devices_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "series"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       exchange_rates: {
         Row: {
           captured_at: string
@@ -260,6 +307,156 @@ export type Database = {
             columns: ["device_model_id"]
             isOneToOne: false
             referencedRelation: "device_models"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_items: {
+        Row: {
+          created_at: string
+          device_name: string
+          id: string
+          image_url: string | null
+          options_label: string | null
+          order_id: string
+          price_at_purchase: number
+          quantity: number
+          variant_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          device_name: string
+          id?: string
+          image_url?: string | null
+          options_label?: string | null
+          order_id: string
+          price_at_purchase: number
+          quantity: number
+          variant_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          device_name?: string
+          id?: string
+          image_url?: string | null
+          options_label?: string | null
+          order_id?: string
+          price_at_purchase?: number
+          quantity?: number
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          address: string
+          city: string | null
+          created_at: string
+          customer_name: string
+          email: string
+          id: string
+          notes: string | null
+          order_number: string
+          payment_status: string
+          paystack_reference: string | null
+          phone: string
+          status: string
+          stock_applied: boolean
+          total_ghs: number
+          updated_at: string
+        }
+        Insert: {
+          address: string
+          city?: string | null
+          created_at?: string
+          customer_name: string
+          email: string
+          id?: string
+          notes?: string | null
+          order_number?: string
+          payment_status?: string
+          paystack_reference?: string | null
+          phone: string
+          status?: string
+          stock_applied?: boolean
+          total_ghs?: number
+          updated_at?: string
+        }
+        Update: {
+          address?: string
+          city?: string | null
+          created_at?: string
+          customer_name?: string
+          email?: string
+          id?: string
+          notes?: string | null
+          order_number?: string
+          payment_status?: string
+          paystack_reference?: string | null
+          phone?: string
+          status?: string
+          stock_applied?: boolean
+          total_ghs?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      product_images: {
+        Row: {
+          alt_text: string | null
+          created_at: string
+          device_id: string
+          id: string
+          image_url: string
+          sort_order: number
+          variant_id: string | null
+        }
+        Insert: {
+          alt_text?: string | null
+          created_at?: string
+          device_id: string
+          id?: string
+          image_url: string
+          sort_order?: number
+          variant_id?: string | null
+        }
+        Update: {
+          alt_text?: string | null
+          created_at?: string
+          device_id?: string
+          id?: string
+          image_url?: string
+          sort_order?: number
+          variant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_images_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "devices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_images_variant_id_fkey"
+            columns: ["variant_id"]
+            isOneToOne: false
+            referencedRelation: "variants"
             referencedColumns: ["id"]
           },
         ]
@@ -423,6 +620,42 @@ export type Database = {
           },
         ]
       }
+      series: {
+        Row: {
+          created_at: string
+          hero_image_url: string | null
+          id: string
+          is_active: boolean
+          name: string
+          slug: string
+          sort_order: number
+          tagline: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          hero_image_url?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          slug: string
+          sort_order?: number
+          tagline?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          hero_image_url?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          slug?: string
+          sort_order?: number
+          tagline?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       trade_in_devices: {
         Row: {
           authenticity_note: string | null
@@ -513,12 +746,68 @@ export type Database = {
         }
         Relationships: []
       }
+      variants: {
+        Row: {
+          condition: string
+          created_at: string
+          device_id: string
+          id: string
+          is_active: boolean
+          model_variant: string | null
+          price_ghs: number
+          sim_type: string | null
+          sku: string | null
+          stock_quantity: number
+          storage_gb: number | null
+          storage_label: string | null
+          updated_at: string
+        }
+        Insert: {
+          condition?: string
+          created_at?: string
+          device_id: string
+          id?: string
+          is_active?: boolean
+          model_variant?: string | null
+          price_ghs: number
+          sim_type?: string | null
+          sku?: string | null
+          stock_quantity?: number
+          storage_gb?: number | null
+          storage_label?: string | null
+          updated_at?: string
+        }
+        Update: {
+          condition?: string
+          created_at?: string
+          device_id?: string
+          id?: string
+          is_active?: boolean
+          model_variant?: string | null
+          price_ghs?: number
+          sim_type?: string | null
+          sku?: string | null
+          stock_quantity?: number
+          storage_gb?: number | null
+          storage_label?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "variants_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "devices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      apply_order_stock: { Args: { _order_id: string }; Returns: undefined }
     }
     Enums: {
       app_role: "admin" | "staff"
