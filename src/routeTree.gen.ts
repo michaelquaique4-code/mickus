@@ -19,7 +19,6 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
-import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
 import { Route as AuthenticatedAdminRecommerceRouteImport } from './routes/_authenticated/admin.recommerce'
 
 const TradeInRoute = TradeInRouteImport.update({
@@ -71,11 +70,6 @@ const ShopIndexRoute = ShopIndexRouteImport.update({
   path: '/shop/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShopSlugRoute = ShopSlugRouteImport.update({
-  id: '/shop/$slug',
-  path: '/shop/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthenticatedAdminRecommerceRoute =
   AuthenticatedAdminRecommerceRouteImport.update({
     id: '/admin/recommerce',
@@ -92,7 +86,6 @@ export interface FileRoutesByFullPath {
   '/investors': typeof InvestorsRoute
   '/social': typeof SocialRoute
   '/trade-in': typeof TradeInRoute
-  '/shop/$slug': typeof ShopSlugRoute
   '/shop/': typeof ShopIndexRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
 }
@@ -105,7 +98,6 @@ export interface FileRoutesByTo {
   '/investors': typeof InvestorsRoute
   '/social': typeof SocialRoute
   '/trade-in': typeof TradeInRoute
-  '/shop/$slug': typeof ShopSlugRoute
   '/shop': typeof ShopIndexRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
 }
@@ -120,7 +112,6 @@ export interface FileRoutesById {
   '/investors': typeof InvestorsRoute
   '/social': typeof SocialRoute
   '/trade-in': typeof TradeInRoute
-  '/shop/$slug': typeof ShopSlugRoute
   '/shop/': typeof ShopIndexRoute
   '/_authenticated/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
 }
@@ -135,7 +126,6 @@ export interface FileRouteTypes {
     | '/investors'
     | '/social'
     | '/trade-in'
-    | '/shop/$slug'
     | '/shop/'
     | '/admin/recommerce'
   fileRoutesByTo: FileRoutesByTo
@@ -148,7 +138,6 @@ export interface FileRouteTypes {
     | '/investors'
     | '/social'
     | '/trade-in'
-    | '/shop/$slug'
     | '/shop'
     | '/admin/recommerce'
   id:
@@ -162,7 +151,6 @@ export interface FileRouteTypes {
     | '/investors'
     | '/social'
     | '/trade-in'
-    | '/shop/$slug'
     | '/shop/'
     | '/_authenticated/admin/recommerce'
   fileRoutesById: FileRoutesById
@@ -177,7 +165,6 @@ export interface RootRouteChildren {
   InvestorsRoute: typeof InvestorsRoute
   SocialRoute: typeof SocialRoute
   TradeInRoute: typeof TradeInRoute
-  ShopSlugRoute: typeof ShopSlugRoute
   ShopIndexRoute: typeof ShopIndexRoute
 }
 
@@ -253,13 +240,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/shop/$slug': {
-      id: '/shop/$slug'
-      path: '/shop/$slug'
-      fullPath: '/shop/$slug'
-      preLoaderRoute: typeof ShopSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated/admin/recommerce': {
       id: '/_authenticated/admin/recommerce'
       path: '/admin/recommerce'
@@ -291,7 +271,6 @@ const rootRouteChildren: RootRouteChildren = {
   InvestorsRoute: InvestorsRoute,
   SocialRoute: SocialRoute,
   TradeInRoute: TradeInRoute,
-  ShopSlugRoute: ShopSlugRoute,
   ShopIndexRoute: ShopIndexRoute,
 }
 export const routeTree = rootRouteImport
