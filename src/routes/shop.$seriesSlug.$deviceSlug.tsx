@@ -1,0 +1,266 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { ChevronLeft, ShieldCheck, Truck, Wrench } from "lucide-react";
+import { Reveal } from "@/components/motion/Reveal";
+import { Magnetic } from "@/components/motion/Parallax";
+import { useCart } from "@/lib/cart";
+import { formatCedi, type VariantSummary } from "@/lib/catalog-types";
+import { getDevice } from "@/lib/catalog.functions";
+
+export const Route = createFileRoute("/shop/$seriesSlug/$deviceSlug")({
+  loader: async ({ params }) => {
+    const device = await getDevice({
+      data: { seriesSlug: params.seriesSlug, deviceSlug: params.deviceSlug },
+    });
+    if (!device) throw notFound();
+    return device;
+  },
+  head: ({ loaderData }) => {
+    const name = loaderData?.name ?? "Device";
+    const title = `${name} in Ghana — Price & Specs | M.tech Electronics`;
+    const description =
+      loaderData?.description ??
+      `Buy the ${name} from M.tech Electronics. Brand new or bench-checked UK used, priced in cedis and delivered.`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "product" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
+  notFoundComponent: () => (
+    <div className="mx-auto max-w-2xl px-6 py-40 text-center">
+      <h1 className="display-lg text-3xl text-ink">We don't have that one listed.</h1>
+      <Link to="/shop" className="mt-6 inline-block rounded-full bg-ink px-6 py-3 text-sm font-bold text-paper">
+        Back to the shop
+      </Link>
+    </div>
+  ),
+  errorComponent: () => (
+    <div className="mx-auto max-w-2xl px-6 py-40 text-center">
+      <p className="text-lg text-muted-foreground">That page didn't load. Try again in a moment.</p>
+    </div>
+  ),
+  component: DevicePage,
+});
+
+const uniq = <T,>(values: T[]) => Array.from(new Set(values));
+
+function optionButton(active: boolean, disabled: boolean) {
+  return `rounded-2xl border px-4 py-3 text-left text-sm transition-all duration-300 ${
+    disabled
+      ? "cursor-not-allowed border-ink/10 text-muted-foreground/50 line-through"
+      : active
+        ? "border-ink bg-ink text-paper"
+        : "border-ink/15 text-ink hover:border-ink"
+  }`;
+}
+
+function DevicePage() {
+  const device = Route.useLoaderData();
+  const { add } = useCart();
+
+  const conditions = uniq(device.variants.map((v) => v.condition));
+  const [condition, setCondition] = useState(conditions[0] ?? "new");
+
+  const byCondition = device.variants.filter((v) => v.condition === condition);
+  const storages = uniq(byCondition.map((v) => v.storageLabel));
+  const [storage, setStorage] = useState<string | null>(storages[0] ?? null);
+
+  const activeStorage = storages.includes(storage) ? storage : (storages[0] ?? null);
+  const bySims = byCondition.filter((v) => v.storageLabel === activeStorage);
+  const sims = uniq(bySims.map((v) => v.simType));
+  const [sim, setSim] = useState<string | null>(sims[0] ?? null);
+  const activeSim = sims.includes(sim) ? sim : (sims[0] ?? null);
+
+  const selected: VariantSummary | undefined = useMemo(
+    () => bySims.find((v) => v.simType === activeSim) ?? bySims[0],
+    [bySims, activeSim],
+  );
+
+  const [gallery, setGallery] = useState(0);
+  const image = device.images[gallery] ?? device.images[0];
+
+  const inStock = (selected?.stockQuantity ?? 0) > 0;
+
+  return (
+    <div className="mx-auto w-full max-w-[1400px] px-4 pb-24 pt-28 sm:px-6 sm:pt-36">
+      <Reveal>
+        <Link
+          to="/shop/$seriesSlug"
+          params={{ seriesSlug: device.seriesSlug }}
+          className="inline-flex items-center gap-1 text-xs font-bold tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:text-ink"
+        >
+          <ChevronLeft className="size-3.5" /> {device.seriesName}
+        </Link>
+      </Reveal>
+
+      <div className="mt-6 grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+        {/* GALLERY */}
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <div className="overflow-hidden rounded-[36px] border border-ink/10 bg-ink">
+            {image ? (
+              <img
+                src={image.url}
+                alt={image.alt ?? device.name}
+                width={1024}
+                height={1024}
+                className="aspect-square w-full object-cover"
+              />
+            ) : (
+              <div className="aspect-square w-full" />
+            )}
+          </div>
+          {device.images.length > 1 ? (
+            <div className="mt-3 flex gap-3">
+              {device.images.map((img, i) => (
+                <button
+                  key={img.url + i}
+                  type="button"
+                  onClick={() => setGallery(i)}
+                  aria-label={`View image ${i + 1}`}
+                  className={`size-16 overflow-hidden rounded-2xl border transition-colors ${
+                    i === gallery ? "border-ink" : "border-ink/15"
+                  }`}
+                >
+                  <img src={img.url} alt="" loading="lazy" className="size-full object-cover" />
+                </button>
+              ))}
+            </div>
+          ) : null}
+        </div>
+
+        {/* BUY PANEL */}
+        <div>
+          <Reveal>
+            <h1 className="display-lg text-[clamp(2rem,5vw,3.5rem)] text-ink">{device.name}</h1>
+            {device.description ? (
+              <p className="mt-4 max-w-lg text-base text-muted-foreground">{device.description}</p>
+            ) : null}
+            <p className="mt-6 text-4xl font-extrabold tracking-[-0.04em] text-ink">
+              {selected ? formatCedi(selected.priceGhs) : "Ask us"}
+            </p>
+          </Reveal>
+
+          <div className="mt-8 flex flex-col gap-6">
+            {conditions.length > 1 ? (
+              <div>
+                <p className="eyebrow text-muted-foreground">Condition</p>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  {conditions.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => setCondition(c)}
+                      className={optionButton(condition === c, false)}
+                    >
+                      <span className="block font-bold">{c === "new" ? "Brand new" : "UK used"}</span>
+                      <span className="block text-xs opacity-70">
+                        {c === "new" ? "Sealed · 12-month warranty" : "Graded · 3-month cover"}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {storages.filter(Boolean).length > 0 ? (
+              <div>
+                <p className="eyebrow text-muted-foreground">Storage</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {storages.map((s) => (
+                    <button
+                      key={String(s)}
+                      type="button"
+                      onClick={() => setStorage(s)}
+                      className={optionButton(activeStorage === s, false)}
+                    >
+                      <span className="font-bold">{s ?? "Standard"}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {sims.filter(Boolean).length > 0 ? (
+              <div>
+                <p className="eyebrow text-muted-foreground">SIM</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {sims.map((s) => (
+                    <button
+                      key={String(s)}
+                      type="button"
+                      onClick={() => setSim(s)}
+                      className={optionButton(activeSim === s, false)}
+                    >
+                      <span className="font-bold">
+                        {s === "esim" ? "eSIM only" : s === "physical" ? "Physical SIM" : "Standard"}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            <div className="flex items-center gap-3">
+              <Magnetic>
+                <button
+                  type="button"
+                  disabled={!selected || !inStock}
+                  onClick={() => selected && add(selected.id)}
+                  className="rounded-full bg-primary px-8 py-4 text-sm font-bold tracking-[0.1em] text-ink uppercase transition-transform duration-300 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  {inStock ? "Add to bag" : "Out of stock"}
+                </button>
+              </Magnetic>
+              <Link
+                to="/trade-in"
+                className="rounded-full border border-ink/15 px-6 py-4 text-sm font-bold tracking-[0.1em] text-ink uppercase transition-colors hover:border-ink"
+              >
+                Trade in first
+              </Link>
+            </div>
+
+            {selected && inStock && selected.stockQuantity <= 3 ? (
+              <p className="text-sm text-magenta">
+                Only {selected.stockQuantity} left on the bench.
+              </p>
+            ) : null}
+
+            <ul className="grid gap-3 border-t border-ink/10 pt-6 text-sm text-muted-foreground">
+              <li className="flex items-center gap-3">
+                <Truck className="size-4 text-ink" /> Delivery only — nationwide, 1–3 working days.
+              </li>
+              <li className="flex items-center gap-3">
+                <Wrench className="size-4 text-ink" /> 42-point bench check on every used unit.
+              </li>
+              <li className="flex items-center gap-3">
+                <ShieldCheck className="size-4 text-ink" /> Paystack-secured payment, receipt by email.
+              </li>
+            </ul>
+
+            {device.specSheet.length ? (
+              <div className="rounded-[28px] border border-ink/10 bg-card p-6">
+                <h2 className="eyebrow text-ink">The details</h2>
+                <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {device.specSheet.map((s) => (
+                    <div key={s.label}>
+                      <dt className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
+                        {s.label}
+                      </dt>
+                      <dd className="text-sm font-semibold text-ink">{s.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

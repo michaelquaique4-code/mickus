@@ -1,106 +1,65 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/motion/Reveal";
-import { ProductCard } from "@/components/site/ProductCard";
-import { categories, products, type Condition } from "@/lib/products";
+import { SeriesCard } from "@/components/site/CatalogCards";
+import { getSeriesList } from "@/lib/catalog.functions";
 
 export const Route = createFileRoute("/shop/")({
   head: () => ({
     meta: [
-      { title: "Shop — New & UK Used Devices | M.tech Electronics" },
+      { title: "Shop iPhone, Apple Watch, iPad & PS5 | M.tech Electronics" },
       {
         name: "description",
         content:
-          "Browse phones, laptops, audio and wearables. Filter by brand new or UK used, all bench-checked and delivered nationwide.",
+          "Browse every series we stock — iPhone 17 down to XR, Apple Watch, iPad and PlayStation 5. Brand new and UK used, priced in cedis and delivered.",
       },
-      { property: "og:title", content: "Shop — New & UK Used Devices | M.tech Electronics" },
+      { property: "og:title", content: "Shop iPhone, Apple Watch, iPad & PS5 | M.tech Electronics" },
       {
         property: "og:description",
-        content: "Filter by brand new or UK used. Every unit bench-checked before delivery.",
+        content: "Every series on the bench, priced in cedis. Brand new and UK used.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: () => getSeriesList(),
+  errorComponent: () => (
+    <div className="mx-auto max-w-2xl px-6 py-40 text-center">
+      <p className="text-lg text-muted-foreground">
+        The catalog didn't load. Refresh and it usually sorts itself out.
+      </p>
+    </div>
+  ),
   component: ShopPage,
 });
 
-type ConditionFilter = Condition | "all";
-
 function ShopPage() {
-  const [condition, setCondition] = useState<ConditionFilter>("all");
-  const [category, setCategory] = useState<string>("all");
-
-  const visible = useMemo(
-    () =>
-      products.filter(
-        (p) =>
-          (condition === "all" || p.condition === condition) &&
-          (category === "all" || p.category === category),
-      ),
-    [condition, category],
-  );
-
-  const chip = (active: boolean) =>
-    `rounded-full border px-4 py-2 text-xs font-bold tracking-[0.14em] uppercase transition-colors ${
-      active ? "border-ink bg-ink text-paper" : "border-ink/15 text-ink hover:border-ink"
-    }`;
+  const series = Route.useLoaderData();
 
   return (
     <div className="mx-auto w-full max-w-[1400px] px-4 pb-24 pt-32 sm:px-6 sm:pt-40">
       <Reveal>
         <p className="eyebrow text-muted-foreground">The shop</p>
         <h1 className="display-lg mt-4 max-w-3xl text-[clamp(2.25rem,6vw,4.5rem)] text-ink">
-          Everything on the bench, priced honestly.
+          Pick a family. We'll show you every model in it.
         </h1>
+        <p className="mt-5 max-w-xl text-base text-muted-foreground">
+          Brand new and UK used, side by side, priced in cedis. Every used unit is opened, tested
+          and graded on our bench before it's listed.
+        </p>
       </Reveal>
 
-      <div className="sticky top-24 z-30 -mx-4 mt-10 bg-paper/85 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-xs tracking-[0.2em] text-muted-foreground uppercase">
-            Condition
-          </span>
-          {(["all", "new", "uk-used"] as ConditionFilter[]).map((value) => (
-            <button
-              key={value}
-              type="button"
-              onClick={() => setCondition(value)}
-              className={chip(condition === value)}
-              aria-pressed={condition === value}
-            >
-              {value === "all" ? "All" : value === "new" ? "Brand new" : "UK used"}
-            </button>
-          ))}
-          <span className="ml-4 mr-1 text-xs tracking-[0.2em] text-muted-foreground uppercase">
-            Type
-          </span>
-          {["all", ...categories].map((value) => (
-            <button
-              key={value}
-              type="button"
-              onClick={() => setCategory(value)}
-              className={chip(category === value)}
-              aria-pressed={category === value}
-            >
-              {value === "all" ? "All" : value}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <p className="mt-6 text-sm text-muted-foreground">
-        {visible.length} device{visible.length === 1 ? "" : "s"} available
-      </p>
-
-      <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {visible.map((product, i) => (
-          <Reveal key={product.slug} delay={(i % 4) * 80} from="scale">
-            <ProductCard product={product} />
+      <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {series.map((s, i) => (
+          <Reveal key={s.id} delay={(i % 3) * 80} from="scale">
+            <SeriesCard series={s} />
           </Reveal>
         ))}
       </div>
 
-      {visible.length === 0 ? (
+      {series.length === 0 ? (
         <p className="mt-16 text-center text-muted-foreground">
-          Nothing matches that combination yet — try another filter.
+          The catalog is being restocked. <Link to="/contact" className="underline">Talk to us</Link>{" "}
+          and we'll source it.
         </p>
       ) : null}
     </div>

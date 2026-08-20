@@ -19,7 +19,8 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
-import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
+import { Route as ShopSeriesSlugIndexRouteImport } from './routes/shop.$seriesSlug.index'
+import { Route as ShopSeriesSlugDeviceSlugRouteImport } from './routes/shop.$seriesSlug.$deviceSlug'
 import { Route as AuthenticatedAdminRecommerceRouteImport } from './routes/_authenticated/admin.recommerce'
 
 const TradeInRoute = TradeInRouteImport.update({
@@ -71,11 +72,17 @@ const ShopIndexRoute = ShopIndexRouteImport.update({
   path: '/shop/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShopSlugRoute = ShopSlugRouteImport.update({
-  id: '/shop/$slug',
-  path: '/shop/$slug',
+const ShopSeriesSlugIndexRoute = ShopSeriesSlugIndexRouteImport.update({
+  id: '/shop/$seriesSlug/',
+  path: '/shop/$seriesSlug/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopSeriesSlugDeviceSlugRoute =
+  ShopSeriesSlugDeviceSlugRouteImport.update({
+    id: '/shop/$seriesSlug/$deviceSlug',
+    path: '/shop/$seriesSlug/$deviceSlug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAdminRecommerceRoute =
   AuthenticatedAdminRecommerceRouteImport.update({
     id: '/admin/recommerce',
@@ -92,9 +99,10 @@ export interface FileRoutesByFullPath {
   '/investors': typeof InvestorsRoute
   '/social': typeof SocialRoute
   '/trade-in': typeof TradeInRoute
-  '/shop/$slug': typeof ShopSlugRoute
   '/shop/': typeof ShopIndexRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
+  '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
+  '/shop/$seriesSlug/': typeof ShopSeriesSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -105,9 +113,10 @@ export interface FileRoutesByTo {
   '/investors': typeof InvestorsRoute
   '/social': typeof SocialRoute
   '/trade-in': typeof TradeInRoute
-  '/shop/$slug': typeof ShopSlugRoute
   '/shop': typeof ShopIndexRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
+  '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
+  '/shop/$seriesSlug': typeof ShopSeriesSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -120,9 +129,10 @@ export interface FileRoutesById {
   '/investors': typeof InvestorsRoute
   '/social': typeof SocialRoute
   '/trade-in': typeof TradeInRoute
-  '/shop/$slug': typeof ShopSlugRoute
   '/shop/': typeof ShopIndexRoute
   '/_authenticated/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
+  '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
+  '/shop/$seriesSlug/': typeof ShopSeriesSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -135,9 +145,10 @@ export interface FileRouteTypes {
     | '/investors'
     | '/social'
     | '/trade-in'
-    | '/shop/$slug'
     | '/shop/'
     | '/admin/recommerce'
+    | '/shop/$seriesSlug/$deviceSlug'
+    | '/shop/$seriesSlug/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -148,9 +159,10 @@ export interface FileRouteTypes {
     | '/investors'
     | '/social'
     | '/trade-in'
-    | '/shop/$slug'
     | '/shop'
     | '/admin/recommerce'
+    | '/shop/$seriesSlug/$deviceSlug'
+    | '/shop/$seriesSlug'
   id:
     | '__root__'
     | '/'
@@ -162,9 +174,10 @@ export interface FileRouteTypes {
     | '/investors'
     | '/social'
     | '/trade-in'
-    | '/shop/$slug'
     | '/shop/'
     | '/_authenticated/admin/recommerce'
+    | '/shop/$seriesSlug/$deviceSlug'
+    | '/shop/$seriesSlug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -177,8 +190,9 @@ export interface RootRouteChildren {
   InvestorsRoute: typeof InvestorsRoute
   SocialRoute: typeof SocialRoute
   TradeInRoute: typeof TradeInRoute
-  ShopSlugRoute: typeof ShopSlugRoute
   ShopIndexRoute: typeof ShopIndexRoute
+  ShopSeriesSlugDeviceSlugRoute: typeof ShopSeriesSlugDeviceSlugRoute
+  ShopSeriesSlugIndexRoute: typeof ShopSeriesSlugIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -253,11 +267,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/shop/$slug': {
-      id: '/shop/$slug'
-      path: '/shop/$slug'
-      fullPath: '/shop/$slug'
-      preLoaderRoute: typeof ShopSlugRouteImport
+    '/shop/$seriesSlug/': {
+      id: '/shop/$seriesSlug/'
+      path: '/shop/$seriesSlug'
+      fullPath: '/shop/$seriesSlug/'
+      preLoaderRoute: typeof ShopSeriesSlugIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop/$seriesSlug/$deviceSlug': {
+      id: '/shop/$seriesSlug/$deviceSlug'
+      path: '/shop/$seriesSlug/$deviceSlug'
+      fullPath: '/shop/$seriesSlug/$deviceSlug'
+      preLoaderRoute: typeof ShopSeriesSlugDeviceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/recommerce': {
@@ -291,8 +312,9 @@ const rootRouteChildren: RootRouteChildren = {
   InvestorsRoute: InvestorsRoute,
   SocialRoute: SocialRoute,
   TradeInRoute: TradeInRoute,
-  ShopSlugRoute: ShopSlugRoute,
   ShopIndexRoute: ShopIndexRoute,
+  ShopSeriesSlugDeviceSlugRoute: ShopSeriesSlugDeviceSlugRoute,
+  ShopSeriesSlugIndexRoute: ShopSeriesSlugIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
