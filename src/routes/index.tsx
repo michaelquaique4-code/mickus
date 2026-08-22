@@ -26,12 +26,15 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
+  loader: () => getSeriesList(),
+  errorComponent: () => null,
   component: Index,
 });
 
 function Index() {
   const scrollY = useScrollY();
-  const featured = products.slice(0, 4);
+  const featured = Route.useLoaderData().slice(0, 6);
+
 
   return (
     <>
@@ -219,13 +222,14 @@ function Index() {
           </Link>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((product, i) => (
-            <Reveal key={product.slug} delay={i * 90} from="scale">
-              <ProductCard product={product} />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((series, i) => (
+            <Reveal key={series.id} delay={i * 90} from="scale">
+              <SeriesCard series={series} />
             </Reveal>
           ))}
         </div>
+
       </section>
 
       {/* NUMBERS */}
