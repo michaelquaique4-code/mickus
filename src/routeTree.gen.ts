@@ -19,9 +19,11 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
+import { Route as CheckoutCallbackRouteImport } from './routes/checkout.callback'
 import { Route as ShopSeriesSlugIndexRouteImport } from './routes/shop.$seriesSlug.index'
 import { Route as ShopSeriesSlugDeviceSlugRouteImport } from './routes/shop.$seriesSlug.$deviceSlug'
 import { Route as AuthenticatedAdminRecommerceRouteImport } from './routes/_authenticated/admin.recommerce'
+import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin.dashboard'
 
 const TradeInRoute = TradeInRouteImport.update({
   id: '/trade-in',
@@ -72,6 +74,11 @@ const ShopIndexRoute = ShopIndexRouteImport.update({
   path: '/shop/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutCallbackRoute = CheckoutCallbackRouteImport.update({
+  id: '/checkout/callback',
+  path: '/checkout/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopSeriesSlugIndexRoute = ShopSeriesSlugIndexRouteImport.update({
   id: '/shop/$seriesSlug/',
   path: '/shop/$seriesSlug/',
@@ -89,6 +96,12 @@ const AuthenticatedAdminRecommerceRoute =
     path: '/admin/recommerce',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminDashboardRoute =
+  AuthenticatedAdminDashboardRouteImport.update({
+    id: '/admin/dashboard',
+    path: '/admin/dashboard',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -99,7 +112,9 @@ export interface FileRoutesByFullPath {
   '/investors': typeof InvestorsRoute
   '/social': typeof SocialRoute
   '/trade-in': typeof TradeInRoute
+  '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop/': typeof ShopIndexRoute
+  '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
   '/shop/$seriesSlug/': typeof ShopSeriesSlugIndexRoute
@@ -113,7 +128,9 @@ export interface FileRoutesByTo {
   '/investors': typeof InvestorsRoute
   '/social': typeof SocialRoute
   '/trade-in': typeof TradeInRoute
+  '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop': typeof ShopIndexRoute
+  '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
   '/shop/$seriesSlug': typeof ShopSeriesSlugIndexRoute
@@ -129,7 +146,9 @@ export interface FileRoutesById {
   '/investors': typeof InvestorsRoute
   '/social': typeof SocialRoute
   '/trade-in': typeof TradeInRoute
+  '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop/': typeof ShopIndexRoute
+  '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/_authenticated/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
   '/shop/$seriesSlug/': typeof ShopSeriesSlugIndexRoute
@@ -145,7 +164,9 @@ export interface FileRouteTypes {
     | '/investors'
     | '/social'
     | '/trade-in'
+    | '/checkout/callback'
     | '/shop/'
+    | '/admin/dashboard'
     | '/admin/recommerce'
     | '/shop/$seriesSlug/$deviceSlug'
     | '/shop/$seriesSlug/'
@@ -159,7 +180,9 @@ export interface FileRouteTypes {
     | '/investors'
     | '/social'
     | '/trade-in'
+    | '/checkout/callback'
     | '/shop'
+    | '/admin/dashboard'
     | '/admin/recommerce'
     | '/shop/$seriesSlug/$deviceSlug'
     | '/shop/$seriesSlug'
@@ -174,7 +197,9 @@ export interface FileRouteTypes {
     | '/investors'
     | '/social'
     | '/trade-in'
+    | '/checkout/callback'
     | '/shop/'
+    | '/_authenticated/admin/dashboard'
     | '/_authenticated/admin/recommerce'
     | '/shop/$seriesSlug/$deviceSlug'
     | '/shop/$seriesSlug/'
@@ -190,6 +215,7 @@ export interface RootRouteChildren {
   InvestorsRoute: typeof InvestorsRoute
   SocialRoute: typeof SocialRoute
   TradeInRoute: typeof TradeInRoute
+  CheckoutCallbackRoute: typeof CheckoutCallbackRoute
   ShopIndexRoute: typeof ShopIndexRoute
   ShopSeriesSlugDeviceSlugRoute: typeof ShopSeriesSlugDeviceSlugRoute
   ShopSeriesSlugIndexRoute: typeof ShopSeriesSlugIndexRoute
@@ -267,6 +293,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout/callback': {
+      id: '/checkout/callback'
+      path: '/checkout/callback'
+      fullPath: '/checkout/callback'
+      preLoaderRoute: typeof CheckoutCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop/$seriesSlug/': {
       id: '/shop/$seriesSlug/'
       path: '/shop/$seriesSlug'
@@ -288,14 +321,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRecommerceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/dashboard': {
+      id: '/_authenticated/admin/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AuthenticatedAdminDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
   AuthenticatedAdminRecommerceRoute: typeof AuthenticatedAdminRecommerceRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
   AuthenticatedAdminRecommerceRoute: AuthenticatedAdminRecommerceRoute,
 }
 
@@ -312,6 +354,7 @@ const rootRouteChildren: RootRouteChildren = {
   InvestorsRoute: InvestorsRoute,
   SocialRoute: SocialRoute,
   TradeInRoute: TradeInRoute,
+  CheckoutCallbackRoute: CheckoutCallbackRoute,
   ShopIndexRoute: ShopIndexRoute,
   ShopSeriesSlugDeviceSlugRoute: ShopSeriesSlugDeviceSlugRoute,
   ShopSeriesSlugIndexRoute: ShopSeriesSlugIndexRoute,

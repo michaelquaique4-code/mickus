@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Minus, Plus, X } from "lucide-react";
 import { useEffect } from "react";
 import { useCart } from "@/lib/cart";
-import { formatNaira } from "@/lib/products";
+import { formatCedi } from "@/lib/catalog-types";
 import { MtechBag } from "@/components/brand/MtechMark";
 
 export function CartDrawer() {
@@ -65,52 +65,57 @@ export function CartDrawer() {
             </div>
           ) : (
             <ul className="flex flex-col gap-4">
-              {detailed.map(({ product, qty }) => (
-                <li key={product.slug} className="flex gap-3 rounded-2xl border border-ink/10 p-3">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    loading="lazy"
-                    width={1024}
-                    height={1024}
-                    className="size-20 shrink-0 rounded-xl object-cover"
-                  />
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+              {detailed.map(({ variant, qty }) => (
+                <li
+                  key={variant.variantId}
+                  className="flex gap-3 rounded-2xl border border-ink/10 p-3"
+                >
+                  {variant.imageUrl ? (
+                    <img
+                      src={variant.imageUrl}
+                      alt={variant.deviceName}
+                      loading="lazy"
+                      width={1024}
+                      height={1024}
+                      className="size-20 shrink-0 rounded-xl object-cover"
+                    />
+                  ) : null}
+                  <div className="flex flex-1 flex-col">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="truncate text-sm font-semibold text-ink">{product.name}</p>
+                      <p className="text-sm font-semibold text-ink">{variant.deviceName}</p>
                       <button
                         type="button"
-                        onClick={() => remove(product.slug)}
-                        className="text-xs text-muted-foreground underline underline-offset-4 hover:text-ink"
+                        onClick={() => remove(variant.variantId)}
+                        className="shrink-0 text-xs text-muted-foreground underline underline-offset-4 hover:text-ink"
                       >
                         Remove
                       </button>
                     </div>
-                    <p className="text-xs text-muted-foreground">
-                      {product.condition === "new" ? "Brand new" : "UK used · graded"}
-                    </p>
-                    <div className="mt-auto flex items-center justify-between">
+                    <p className="text-xs text-muted-foreground">{variant.optionsLabel}</p>
+                    <div className="mt-auto flex items-center justify-between pt-2">
                       <div className="flex items-center gap-1 rounded-full border border-ink/15">
                         <button
                           type="button"
-                          onClick={() => setQty(product.slug, qty - 1)}
+                          onClick={() => setQty(variant.variantId, qty - 1)}
                           className="grid size-8 place-items-center rounded-full hover:bg-primary/30"
-                          aria-label={`Decrease ${product.name} quantity`}
+                          aria-label={`Decrease ${variant.deviceName} quantity`}
                         >
                           <Minus className="size-3.5" />
                         </button>
                         <span className="w-6 text-center text-sm font-semibold">{qty}</span>
                         <button
                           type="button"
-                          onClick={() => setQty(product.slug, qty + 1)}
+                          onClick={() =>
+                            setQty(variant.variantId, Math.min(qty + 1, variant.stockQuantity))
+                          }
                           className="grid size-8 place-items-center rounded-full hover:bg-primary/30"
-                          aria-label={`Increase ${product.name} quantity`}
+                          aria-label={`Increase ${variant.deviceName} quantity`}
                         >
                           <Plus className="size-3.5" />
                         </button>
                       </div>
                       <span className="text-sm font-semibold text-ink">
-                        {formatNaira(product.price * qty)}
+                        {formatCedi(variant.priceGhs * qty)}
                       </span>
                     </div>
                   </div>
@@ -125,7 +130,7 @@ export function CartDrawer() {
             <div className="flex items-center justify-between text-sm">
               <span className="text-muted-foreground">Subtotal</span>
               <span className="text-lg font-extrabold tracking-[-0.03em] text-ink">
-                {formatNaira(subtotal)}
+                {formatCedi(subtotal)}
               </span>
             </div>
             <p className="mt-1 text-xs text-muted-foreground">
