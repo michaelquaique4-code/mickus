@@ -4,9 +4,10 @@ import { MtechBag, MtechMark } from "@/components/brand/MtechMark";
 import { Reveal, RevealWords } from "@/components/motion/Reveal";
 import { CountUp, Magnetic, Parallax, useScrollY } from "@/components/motion/Parallax";
 import { Marquee } from "@/components/site/Marquee";
-import { ProductCard } from "@/components/site/ProductCard";
+import { SeriesCard } from "@/components/site/CatalogCards";
 import { SocialEmbed, socialPosts } from "@/components/site/SocialEmbeds";
-import { products } from "@/lib/products";
+import { getSeriesList } from "@/lib/catalog.functions";
+
 import heroPhone from "@/assets/product-phone-pro.jpg";
 
 export const Route = createFileRoute("/")({
