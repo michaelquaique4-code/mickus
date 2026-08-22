@@ -1,9 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
 import { Reveal } from "@/components/motion/Reveal";
 import { useCart } from "@/lib/cart";
-import { formatNaira } from "@/lib/products";
-import { PAYSTACK_PAYMENT_LINK, WHATSAPP_NUMBER } from "@/lib/paystack";
+import { formatCedi } from "@/lib/catalog-types";
+import { startCheckout } from "@/lib/catalog.functions";
+import { WHATSAPP_NUMBER } from "@/lib/paystack";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -16,28 +19,63 @@ export const Route = createFileRoute("/cart")({
       },
       { property: "og:title", content: "Checkout | M.tech Electronics" },
       { property: "og:description", content: "Pay securely with Paystack. Delivered nationwide." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CartPage,
 });
 
-const DELIVERY_FLAT = 5000;
+const DELIVERY_FLAT = 60;
 
 function CartPage() {
-  const { detailed, subtotal, setQty, remove, count } = useCart();
-  const [details, setDetails] = useState({ name: "", phone: "", email: "", address: "", city: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const { detailed, lines, subtotal, setQty, remove, count } = useCart();
+  const checkout = useServerFn(startCheckout);
+  const [details, setDetails] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    address: "",
+    city: "",
+    notes: "",
+  });
+  const [busy, setBusy] = useState(false);
 
   const total = subtotal + (subtotal > 0 ? DELIVERY_FLAT : 0);
   const ready =
-    details.name.trim() !== "" &&
-    details.phone.trim() !== "" &&
-    details.address.trim() !== "" &&
-    details.city.trim() !== "" &&
+    details.name.trim().length > 1 &&
+    details.phone.trim().length > 6 &&
+    /.+@.+\..+/.test(details.email) &&
+    details.address.trim().length > 4 &&
     count > 0;
 
   const field =
     "w-full rounded-2xl border border-ink/15 bg-card px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted-foreground focus:border-ink focus-visible:ring-2 focus-visible:ring-primary";
+
+  async function pay() {
+    if (!ready || busy) return;
+    setBusy(true);
+    try {
+      const result = await checkout({
+        data: {
+          customer: {
+            name: details.name.trim(),
+            email: details.email.trim(),
+            phone: details.phone.trim(),
+            address: details.address.trim(),
+            city: details.city.trim(),
+            notes: details.notes.trim(),
+          },
+          lines: lines.map((l) => ({ variantId: l.variantId, qty: l.qty })),
+          origin: window.location.origin,
+        },
+      });
+      window.location.href = result.authorizationUrl;
+    } catch (error) {
+      setBusy(false);
+      toast.error(error instanceof Error ? error.message : "Checkout failed. Please try again.");
+    }
+  }
 
   return (
     <div className="mx-auto w-full max-w-[1200px] px-4 pb-24 pt-32 sm:px-6 sm:pt-40">
@@ -60,46 +98,49 @@ function CartPage() {
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <ul className="flex flex-col gap-4">
-              {detailed.map(({ product, qty }) => (
+              {detailed.map(({ variant, qty }) => (
                 <li
-                  key={product.slug}
+                  key={variant.variantId}
                   className="flex gap-4 rounded-[28px] border border-ink/10 bg-card p-4"
                 >
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    loading="lazy"
-                    width={1024}
-                    height={1024}
-                    className="size-24 shrink-0 rounded-2xl object-cover"
-                  />
+                  {variant.imageUrl ? (
+                    <img
+                      src={variant.imageUrl}
+                      alt={variant.deviceName}
+                      loading="lazy"
+                      width={1024}
+                      height={1024}
+                      className="size-24 shrink-0 rounded-2xl object-cover"
+                    />
+                  ) : null}
                   <div className="flex flex-1 flex-col">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h2 className="font-bold tracking-[-0.02em] text-ink">{product.name}</h2>
-                        <p className="text-xs text-muted-foreground">
-                          {product.condition === "new" ? "Brand new" : "UK used · graded"}
-                        </p>
+                        <h2 className="font-bold tracking-[-0.02em] text-ink">
+                          {variant.deviceName}
+                        </h2>
+                        <p className="text-xs text-muted-foreground">{variant.optionsLabel}</p>
                       </div>
                       <span className="font-extrabold tracking-[-0.02em] text-ink">
-                        {formatNaira(product.price * qty)}
+                        {formatCedi(variant.priceGhs * qty)}
                       </span>
                     </div>
                     <div className="mt-auto flex items-center gap-3 pt-3">
-                      <label className="sr-only" htmlFor={`qty-${product.slug}`}>
-                        Quantity for {product.name}
+                      <label className="sr-only" htmlFor={`qty-${variant.variantId}`}>
+                        Quantity for {variant.deviceName}
                       </label>
                       <input
-                        id={`qty-${product.slug}`}
+                        id={`qty-${variant.variantId}`}
                         type="number"
                         min={1}
+                        max={variant.stockQuantity}
                         value={qty}
-                        onChange={(e) => setQty(product.slug, Number(e.target.value))}
+                        onChange={(e) => setQty(variant.variantId, Number(e.target.value))}
                         className="w-16 rounded-full border border-ink/15 px-3 py-1.5 text-center text-sm"
                       />
                       <button
                         type="button"
-                        onClick={() => remove(product.slug)}
+                        onClick={() => remove(variant.variantId)}
                         className="text-xs text-muted-foreground underline underline-offset-4 hover:text-ink"
                       >
                         Remove
@@ -147,10 +188,17 @@ function CartPage() {
                 />
                 <input
                   className={field}
-                  placeholder="City / State"
-                  aria-label="City or state"
+                  placeholder="City / region"
+                  aria-label="City or region"
                   value={details.city}
                   onChange={(e) => setDetails({ ...details, city: e.target.value })}
+                />
+                <input
+                  className={field}
+                  placeholder="Landmark or note (optional)"
+                  aria-label="Delivery note"
+                  value={details.notes}
+                  onChange={(e) => setDetails({ ...details, notes: e.target.value })}
                 />
               </div>
             </div>
@@ -159,74 +207,41 @@ function CartPage() {
           <aside className="lg:sticky lg:top-32 lg:self-start">
             <div className="rounded-[28px] border border-ink/10 bg-ink p-6 text-paper">
               <h2 className="eyebrow text-primary">Order summary</h2>
-              <dl className="mt-5 space-y-2 text-sm">
+              <dl className="mt-5 flex flex-col gap-2 text-sm">
                 <div className="flex justify-between">
-                  <dt className="text-paper/60">Subtotal</dt>
-                  <dd>{formatNaira(subtotal)}</dd>
+                  <dt className="text-paper/70">Subtotal</dt>
+                  <dd>{formatCedi(subtotal)}</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-paper/60">Delivery (flat)</dt>
-                  <dd>{formatNaira(DELIVERY_FLAT)}</dd>
+                  <dt className="text-paper/70">Delivery</dt>
+                  <dd>{formatCedi(DELIVERY_FLAT)}</dd>
                 </div>
-                <div className="flex justify-between border-t border-paper/15 pt-3 text-lg font-extrabold tracking-[-0.03em]">
+                <div className="mt-3 flex justify-between border-t border-paper/15 pt-3 text-lg font-extrabold tracking-[-0.03em]">
                   <dt>Total</dt>
-                  <dd className="text-primary">{formatNaira(total)}</dd>
+                  <dd className="text-primary">{formatCedi(total)}</dd>
                 </div>
               </dl>
 
-              {PAYSTACK_PAYMENT_LINK ? (
-                <a
-                  href={PAYSTACK_PAYMENT_LINK}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-disabled={!ready}
-                  onClick={(e) => {
-                    if (!ready) e.preventDefault();
-                  }}
-                  className={`mt-6 block rounded-full py-4 text-center text-sm font-bold tracking-[0.12em] uppercase transition-transform duration-300 ${
-                    ready
-                      ? "bg-primary text-ink hover:scale-[1.02]"
-                      : "cursor-not-allowed bg-paper/20 text-paper/50"
-                  }`}
-                >
-                  Pay with Paystack
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  disabled={!ready}
-                  onClick={() => setSubmitted(true)}
-                  className={`mt-6 w-full rounded-full py-4 text-center text-sm font-bold tracking-[0.12em] uppercase transition-transform duration-300 ${
-                    ready
-                      ? "bg-primary text-ink hover:scale-[1.02]"
-                      : "cursor-not-allowed bg-paper/20 text-paper/50"
-                  }`}
-                >
-                  Pay with Paystack
-                </button>
-              )}
-
+              <button
+                type="button"
+                onClick={pay}
+                disabled={!ready || busy}
+                className="mt-6 w-full rounded-full bg-primary py-4 text-sm font-bold tracking-[0.1em] text-ink uppercase transition-transform duration-300 hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {busy ? "Opening Paystack…" : "Pay with Paystack"}
+              </button>
               {!ready ? (
-                <p className="mt-3 text-xs text-paper/50">
-                  Fill in your name, phone, address and city to continue.
+                <p className="mt-3 text-xs text-paper/60">
+                  Add your name, phone, email and address to continue.
                 </p>
               ) : null}
-
-              {submitted && !PAYSTACK_PAYMENT_LINK ? (
-                <p className="mt-4 rounded-2xl bg-paper/10 p-4 text-xs text-paper/80">
-                  Paystack isn't wired in yet — drop your Paystack payment link into
-                  <code className="mx-1 rounded bg-paper/10 px-1">src/lib/paystack.ts</code>
-                  and this button will send customers straight to it.
-                </p>
-              ) : null}
-
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 block text-center text-xs text-paper/60 underline underline-offset-4 hover:text-primary"
+                className="mt-3 block text-center text-xs text-paper/70 underline underline-offset-4"
               >
-                Prefer to talk first? Message us on WhatsApp
+                Rather order on WhatsApp?
               </a>
             </div>
           </aside>
