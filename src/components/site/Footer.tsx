@@ -34,6 +34,9 @@ export function Footer() {
             <Link to="/cart" className="text-paper/70 transition-colors hover:text-primary">
               Bag
             </Link>
+            <Link to="/auth" className="text-paper/70 transition-colors hover:text-primary">
+              Admin
+            </Link>
           </nav>
         </div>
 
