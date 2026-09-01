@@ -110,6 +110,36 @@ export type Database = {
         }
         Relationships: []
       }
+      delivery_zones: {
+        Row: {
+          created_at: string
+          fee_ghs: number
+          id: string
+          is_active: boolean
+          name: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          fee_ghs?: number
+          id?: string
+          is_active?: boolean
+          name: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          fee_ghs?: number
+          id?: string
+          is_active?: boolean
+          name?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       device_models: {
         Row: {
           brand: string
@@ -151,6 +181,7 @@ export type Database = {
       }
       devices: {
         Row: {
+          background_color: string | null
           created_at: string
           description: string | null
           id: string
@@ -160,9 +191,11 @@ export type Database = {
           slug: string
           sort_order: number
           spec_sheet: Json
+          status: string
           updated_at: string
         }
         Insert: {
+          background_color?: string | null
           created_at?: string
           description?: string | null
           id?: string
@@ -172,9 +205,11 @@ export type Database = {
           slug: string
           sort_order?: number
           spec_sheet?: Json
+          status?: string
           updated_at?: string
         }
         Update: {
+          background_color?: string | null
           created_at?: string
           description?: string | null
           id?: string
@@ -184,6 +219,7 @@ export type Database = {
           slug?: string
           sort_order?: number
           spec_sheet?: Json
+          status?: string
           updated_at?: string
         }
         Relationships: [
@@ -192,6 +228,65 @@ export type Database = {
             columns: ["series_id"]
             isOneToOne: false
             referencedRelation: "series"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      discount_codes: {
+        Row: {
+          code: string
+          created_at: string
+          device_id: string | null
+          discount_type: string
+          discount_value: number
+          ends_at: string | null
+          id: string
+          is_active: boolean
+          max_claims: number | null
+          max_use_per_customer: number | null
+          min_order_amount: number | null
+          starts_at: string | null
+          updated_at: string
+          usage_count: number
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          device_id?: string | null
+          discount_type?: string
+          discount_value?: number
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          max_claims?: number | null
+          max_use_per_customer?: number | null
+          min_order_amount?: number | null
+          starts_at?: string | null
+          updated_at?: string
+          usage_count?: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          device_id?: string | null
+          discount_type?: string
+          discount_value?: number
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          max_claims?: number | null
+          max_use_per_customer?: number | null
+          min_order_amount?: number | null
+          starts_at?: string | null
+          updated_at?: string
+          usage_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "discount_codes_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "devices"
             referencedColumns: ["id"]
           },
         ]
@@ -457,6 +552,91 @@ export type Database = {
             columns: ["variant_id"]
             isOneToOne: false
             referencedRelation: "variants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_options: {
+        Row: {
+          created_at: string
+          device_id: string
+          id: string
+          name: string
+          sort_order: number
+          updated_at: string
+          values: Json
+        }
+        Insert: {
+          created_at?: string
+          device_id: string
+          id?: string
+          name: string
+          sort_order?: number
+          updated_at?: string
+          values?: Json
+        }
+        Update: {
+          created_at?: string
+          device_id?: string
+          id?: string
+          name?: string
+          sort_order?: number
+          updated_at?: string
+          values?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_options_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: false
+            referencedRelation: "devices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_settings: {
+        Row: {
+          created_at: string
+          delivery_address_mode: string
+          delivery_note_mode: string
+          device_id: string
+          id: string
+          notification_emails: Json
+          redirect_url: string | null
+          split_mode: string
+          success_message: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          delivery_address_mode?: string
+          delivery_note_mode?: string
+          device_id: string
+          id?: string
+          notification_emails?: Json
+          redirect_url?: string | null
+          split_mode?: string
+          success_message?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          delivery_address_mode?: string
+          delivery_note_mode?: string
+          device_id?: string
+          id?: string
+          notification_emails?: Json
+          redirect_url?: string | null
+          split_mode?: string
+          success_message?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_settings_device_id_fkey"
+            columns: ["device_id"]
+            isOneToOne: true
+            referencedRelation: "devices"
             referencedColumns: ["id"]
           },
         ]
@@ -753,6 +933,9 @@ export type Database = {
           device_id: string
           id: string
           is_active: boolean
+          low_stock_threshold: number | null
+          max_order: number | null
+          min_order: number | null
           model_variant: string | null
           price_ghs: number
           sim_type: string | null
@@ -760,6 +943,7 @@ export type Database = {
           stock_quantity: number
           storage_gb: number | null
           storage_label: string | null
+          unlimited_stock: boolean
           updated_at: string
         }
         Insert: {
@@ -768,6 +952,9 @@ export type Database = {
           device_id: string
           id?: string
           is_active?: boolean
+          low_stock_threshold?: number | null
+          max_order?: number | null
+          min_order?: number | null
           model_variant?: string | null
           price_ghs: number
           sim_type?: string | null
@@ -775,6 +962,7 @@ export type Database = {
           stock_quantity?: number
           storage_gb?: number | null
           storage_label?: string | null
+          unlimited_stock?: boolean
           updated_at?: string
         }
         Update: {
@@ -783,6 +971,9 @@ export type Database = {
           device_id?: string
           id?: string
           is_active?: boolean
+          low_stock_threshold?: number | null
+          max_order?: number | null
+          min_order?: number | null
           model_variant?: string | null
           price_ghs?: number
           sim_type?: string | null
@@ -790,6 +981,7 @@ export type Database = {
           stock_quantity?: number
           storage_gb?: number | null
           storage_label?: string | null
+          unlimited_stock?: boolean
           updated_at?: string
         }
         Relationships: [

@@ -66,11 +66,18 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <Link
+              to="/auth"
+              className="hidden rounded-full px-3 py-2 text-xs font-semibold tracking-[0.14em] text-ink/60 uppercase transition-colors hover:text-ink sm:block"
+            >
+              Admin
+            </Link>
+            <Link
               to="/investors"
               className="hidden rounded-full border border-ink/15 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-ink uppercase transition-colors hover:border-ink hover:bg-ink hover:text-paper sm:block"
             >
               Investors
             </Link>
+
             <button
               type="button"
               onClick={() => setOpen(true)}
