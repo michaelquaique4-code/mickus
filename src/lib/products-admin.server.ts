@@ -334,7 +334,7 @@ export async function updateVariantRow(input: {
   isActive?: boolean;
 }) {
   const sb = await admin();
-  const row: Record<string, unknown> = {};
+  const row: Record<string, never> = {} as Record<string, never>;
   if (input.priceGhs !== undefined) row["price_ghs"] = input.priceGhs;
   if (input.stockQuantity !== undefined) row["stock_quantity"] = input.stockQuantity;
   if (input.unlimitedStock !== undefined) row["unlimited_stock"] = input.unlimitedStock;
@@ -343,7 +343,7 @@ export async function updateVariantRow(input: {
   if (input.maxOrder !== undefined) row["max_order"] = input.maxOrder;
   if (input.isActive !== undefined) row["is_active"] = input.isActive;
   if (!Object.keys(row).length) return { ok: true };
-  const { error } = await sb.from("variants").update(row).eq("id", input.id);
+  const { error } = await sb.from("variants").update(row as object).eq("id", input.id);
   if (error) throw new Error(error.message);
   return { ok: true };
 }
