@@ -1,5 +1,5 @@
 // SERVER ONLY — Products module (Paystack-style admin) data access.
-import type { Json } from "@/integrations/supabase/types";
+import type { Database, Json } from "@/integrations/supabase/types";
 import type {
   DeliveryZone,
   DiscountCode,
