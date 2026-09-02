@@ -1,5 +1,5 @@
 // SERVER ONLY — Products module (Paystack-style admin) data access.
-import type { Json } from "@/integrations/supabase/types";
+import type { Database, Json } from "@/integrations/supabase/types";
 import type {
   DeliveryZone,
   DiscountCode,
@@ -334,16 +334,17 @@ export async function updateVariantRow(input: {
   isActive?: boolean;
 }) {
   const sb = await admin();
-  const row: Record<string, never> = {} as Record<string, never>;
-  if (input.priceGhs !== undefined) row["price_ghs"] = input.priceGhs;
-  if (input.stockQuantity !== undefined) row["stock_quantity"] = input.stockQuantity;
-  if (input.unlimitedStock !== undefined) row["unlimited_stock"] = input.unlimitedStock;
-  if (input.lowStockThreshold !== undefined) row["low_stock_threshold"] = input.lowStockThreshold;
-  if (input.minOrder !== undefined) row["min_order"] = input.minOrder;
-  if (input.maxOrder !== undefined) row["max_order"] = input.maxOrder;
-  if (input.isActive !== undefined) row["is_active"] = input.isActive;
+  const row: Database["public"]["Tables"]["variants"]["Update"] = {};
+  if (input.priceGhs !== undefined) row.price_ghs = input.priceGhs;
+  if (input.stockQuantity !== undefined) row.stock_quantity = input.stockQuantity;
+  if (input.unlimitedStock !== undefined) row.unlimited_stock = input.unlimitedStock;
+  if (input.lowStockThreshold !== undefined) row.low_stock_threshold = input.lowStockThreshold;
+  if (input.minOrder !== undefined) row.min_order = input.minOrder;
+  if (input.maxOrder !== undefined) row.max_order = input.maxOrder;
+  if (input.isActive !== undefined) row.is_active = input.isActive;
   if (!Object.keys(row).length) return { ok: true };
-  const { error } = await sb.from("variants").update(row as object).eq("id", input.id);
+  const { error } = await sb.from("variants").update(row).eq("id", input.id);
+
   if (error) throw new Error(error.message);
   return { ok: true };
 }
