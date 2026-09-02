@@ -6,7 +6,7 @@ import { LayoutGrid, List, Plus, Search, SlidersHorizontal } from "lucide-react"
 import { listAdminProducts } from "@/lib/products.functions";
 import { formatGhs, stockStatusMeta, type ProductCard } from "@/lib/products-types";
 
-export const Route = createFileRoute("/_authenticated/admin/products")({
+export const Route = createFileRoute("/_authenticated/admin/products/")({
   head: () => ({
     meta: [
       { title: "Products | M.tech admin" },
