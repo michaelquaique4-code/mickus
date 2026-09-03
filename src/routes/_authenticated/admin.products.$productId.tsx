@@ -48,7 +48,7 @@ export const Route = createFileRoute("/_authenticated/admin/products/$productId"
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: ProductDetailPage;
+  component: ProductDetailPage,
 });
 
 const TABS = [
