@@ -95,12 +95,21 @@ function StoreAdmin() {
             Catalog &amp; orders
           </h1>
         </div>
-        <Link
-          to="/admin/recommerce"
-          className="rounded-full border border-ink/15 px-5 py-2.5 text-xs font-bold tracking-[0.14em] text-ink uppercase hover:border-ink"
-        >
-          Trade-in console
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to="/admin/products"
+            className="rounded-full bg-ink px-5 py-2.5 text-xs font-bold tracking-[0.14em] text-paper uppercase"
+          >
+            Products
+          </Link>
+          <Link
+            to="/admin/recommerce"
+            className="rounded-full border border-ink/15 px-5 py-2.5 text-xs font-bold tracking-[0.14em] text-ink uppercase hover:border-ink"
+          >
+            Trade-in console
+          </Link>
+        </div>
+
       </div>
 
       <div className="sticky top-24 z-30 -mx-4 mt-8 flex flex-wrap gap-2 bg-paper/85 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
