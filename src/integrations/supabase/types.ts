@@ -406,6 +406,42 @@ export type Database = {
           },
         ]
       }
+      marketing_subscribers: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string | null
+          id: string
+          is_subscribed: boolean
+          phone: string | null
+          source: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name?: string | null
+          id?: string
+          is_subscribed?: boolean
+          phone?: string | null
+          source?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string | null
+          id?: string
+          is_subscribed?: boolean
+          phone?: string | null
+          source?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       order_items: {
         Row: {
           created_at: string
@@ -474,6 +510,7 @@ export type Database = {
           stock_applied: boolean
           total_ghs: number
           updated_at: string
+          user_id: string | null
         }
         Insert: {
           address: string
@@ -491,6 +528,7 @@ export type Database = {
           stock_applied?: boolean
           total_ghs?: number
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
           address?: string
@@ -508,6 +546,7 @@ export type Database = {
           stock_applied?: boolean
           total_ghs?: number
           updated_at?: string
+          user_id?: string | null
         }
         Relationships: []
       }
