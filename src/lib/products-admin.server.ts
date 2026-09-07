@@ -183,7 +183,7 @@ export async function getProduct(id: string): Promise<ProductDetail | null> {
     specSheet: Array.isArray(device.spec_sheet)
       ? (device.spec_sheet as unknown as { label: string; value: string }[])
       : [],
-    images: (images ?? []).map((i) => ({ url: i.image_url, alt: i.alt_text })),
+    images: (images ?? []).map((i) => ({ id: i.id, url: i.image_url, alt: i.alt_text })),
     variants: variantRows,
     options: (options ?? []).map(
       (o): ProductOption => ({
@@ -463,4 +463,60 @@ export async function saveProductSettings(input: {
   );
   if (error) throw new Error(error.message);
   return { ok: true };
+}
+
+/* ---------- product photos ---------- */
+
+const IMAGE_BUCKET = "product-images";
+
+export async function addProductImage(input: {
+  deviceId: string;
+  fileName: string;
+  contentType: string;
+  base64: string;
+  altText: string | null;
+}) {
+  const sb = await admin();
+  const ext = (input.fileName.split(".").pop() ?? "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const path = `${input.deviceId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext || "jpg"}`;
+  const bytes = Uint8Array.from(atob(input.base64), (c) => c.charCodeAt(0));
+
+  const { error: upErr } = await sb.storage
+    .from(IMAGE_BUCKET)
+    .upload(path, bytes, { contentType: input.contentType, upsert: false });
+  if (upErr) throw new Error(upErr.message);
+
+  const { data: existing } = await sb
+    .from("product_images")
+    .select("sort_order")
+    .eq("device_id", input.deviceId)
+    .order("sort_order", { ascending: false })
+    .limit(1);
+
+  const { error } = await sb.from("product_images").insert({
+    device_id: input.deviceId,
+    image_url: `/api/public/product-image/${path}`,
+    alt_text: input.altText,
+    sort_order: (existing?.[0]?.sort_order ?? -1) + 1,
+  });
+  if (error) throw new Error(error.message);
+  return { ok: true };
+}
+
+export async function deleteProductImage(id: string) {
+  const sb = await admin();
+  const { data: row } = await sb.from("product_images").select("image_url").eq("id", id).maybeSingle();
+  await sb.from("product_images").delete().eq("id", id);
+  const prefix = "/api/public/product-image/";
+  if (row?.image_url?.startsWith(prefix)) {
+    await sb.storage.from(IMAGE_BUCKET).remove([row.image_url.slice(prefix.length)]);
+  }
+  return { ok: true };
+}
+
+export async function readProductImage(path: string) {
+  const sb = await admin();
+  const { data, error } = await sb.storage.from(IMAGE_BUCKET).download(path);
+  if (error || !data) return null;
+  return { bytes: new Uint8Array(await data.arrayBuffer()), contentType: data.type || "image/jpeg" };
 }

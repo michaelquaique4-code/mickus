@@ -25,6 +25,7 @@ import { Route as ShopSeriesSlugDeviceSlugRouteImport } from './routes/shop.$ser
 import { Route as AuthenticatedAdminRecommerceRouteImport } from './routes/_authenticated/admin.recommerce'
 import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin.dashboard'
 import { Route as AuthenticatedAdminProductsIndexRouteImport } from './routes/_authenticated/admin.products.index'
+import { Route as ApiPublicProductImageSplatRouteImport } from './routes/api/public/product-image.$'
 import { Route as AuthenticatedAdminProductsProductIdRouteImport } from './routes/_authenticated/admin.products.$productId'
 
 const TradeInRoute = TradeInRouteImport.update({
@@ -110,6 +111,12 @@ const AuthenticatedAdminProductsIndexRoute =
     path: '/admin/products/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicProductImageSplatRoute =
+  ApiPublicProductImageSplatRouteImport.update({
+    id: '/api/public/product-image/$',
+    path: '/api/public/product-image/$',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAdminProductsProductIdRoute =
   AuthenticatedAdminProductsProductIdRouteImport.update({
     id: '/admin/products/$productId',
@@ -133,6 +140,7 @@ export interface FileRoutesByFullPath {
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
   '/shop/$seriesSlug/': typeof ShopSeriesSlugIndexRoute
   '/admin/products/$productId': typeof AuthenticatedAdminProductsProductIdRoute
+  '/api/public/product-image/$': typeof ApiPublicProductImageSplatRoute
   '/admin/products/': typeof AuthenticatedAdminProductsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -151,6 +159,7 @@ export interface FileRoutesByTo {
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
   '/shop/$seriesSlug': typeof ShopSeriesSlugIndexRoute
   '/admin/products/$productId': typeof AuthenticatedAdminProductsProductIdRoute
+  '/api/public/product-image/$': typeof ApiPublicProductImageSplatRoute
   '/admin/products': typeof AuthenticatedAdminProductsIndexRoute
 }
 export interface FileRoutesById {
@@ -171,6 +180,7 @@ export interface FileRoutesById {
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
   '/shop/$seriesSlug/': typeof ShopSeriesSlugIndexRoute
   '/_authenticated/admin/products/$productId': typeof AuthenticatedAdminProductsProductIdRoute
+  '/api/public/product-image/$': typeof ApiPublicProductImageSplatRoute
   '/_authenticated/admin/products/': typeof AuthenticatedAdminProductsIndexRoute
 }
 export interface FileRouteTypes {
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/shop/$seriesSlug/$deviceSlug'
     | '/shop/$seriesSlug/'
     | '/admin/products/$productId'
+    | '/api/public/product-image/$'
     | '/admin/products/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/shop/$seriesSlug/$deviceSlug'
     | '/shop/$seriesSlug'
     | '/admin/products/$productId'
+    | '/api/public/product-image/$'
     | '/admin/products'
   id:
     | '__root__'
@@ -228,6 +240,7 @@ export interface FileRouteTypes {
     | '/shop/$seriesSlug/$deviceSlug'
     | '/shop/$seriesSlug/'
     | '/_authenticated/admin/products/$productId'
+    | '/api/public/product-image/$'
     | '/_authenticated/admin/products/'
   fileRoutesById: FileRoutesById
 }
@@ -245,6 +258,7 @@ export interface RootRouteChildren {
   ShopIndexRoute: typeof ShopIndexRoute
   ShopSeriesSlugDeviceSlugRoute: typeof ShopSeriesSlugDeviceSlugRoute
   ShopSeriesSlugIndexRoute: typeof ShopSeriesSlugIndexRoute
+  ApiPublicProductImageSplatRoute: typeof ApiPublicProductImageSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -361,6 +375,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminProductsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/product-image/$': {
+      id: '/api/public/product-image/$'
+      path: '/api/public/product-image/$'
+      fullPath: '/api/public/product-image/$'
+      preLoaderRoute: typeof ApiPublicProductImageSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/products/$productId': {
       id: '/_authenticated/admin/products/$productId'
       path: '/admin/products/$productId'
@@ -403,6 +424,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShopIndexRoute: ShopIndexRoute,
   ShopSeriesSlugDeviceSlugRoute: ShopSeriesSlugDeviceSlugRoute,
   ShopSeriesSlugIndexRoute: ShopSeriesSlugIndexRoute,
+  ApiPublicProductImageSplatRoute: ApiPublicProductImageSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

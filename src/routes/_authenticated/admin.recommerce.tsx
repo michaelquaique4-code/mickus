@@ -157,17 +157,6 @@ function AdminRecommerce() {
             <p className="eyebrow text-primary">Internal</p>
             <h1 className="display-lg mt-2 text-[clamp(1.8rem,4vw,3rem)]">Recommerce console</h1>
           </div>
-          <button
-            type="button"
-            onClick={async () => {
-              await supabase.auth.signOut();
-              qc.clear();
-              navigate({ to: "/auth" });
-            }}
-            className="rounded-full border border-paper/20 px-4 py-2 text-xs font-semibold tracking-[0.14em] uppercase"
-          >
-            Sign out
-          </button>
         </div>
 
         <div className="sticky top-20 z-30 mt-8 flex gap-1 overflow-x-auto rounded-full border border-paper/10 bg-ink/80 p-1 backdrop-blur-xl">
