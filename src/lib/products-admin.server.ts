@@ -183,7 +183,7 @@ export async function getProduct(id: string): Promise<ProductDetail | null> {
     specSheet: Array.isArray(device.spec_sheet)
       ? (device.spec_sheet as unknown as { label: string; value: string }[])
       : [],
-    images: (images ?? []).map((i) => ({ url: i.image_url, alt: i.alt_text })),
+    images: (images ?? []).map((i) => ({ id: i.id, url: i.image_url, alt: i.alt_text })),
     variants: variantRows,
     options: (options ?? []).map(
       (o): ProductOption => ({
