@@ -101,7 +101,7 @@ export type ProductDetail = {
   seriesName: string;
   seriesSlug: string;
   specSheet: { label: string; value: string }[];
-  images: { url: string; alt: string | null }[];
+  images: { id: string; url: string; alt: string | null }[];
   variants: ProductVariantRow[];
   options: ProductOption[];
   discounts: DiscountCode[];
