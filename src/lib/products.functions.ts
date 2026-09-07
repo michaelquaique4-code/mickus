@@ -200,3 +200,29 @@ export const saveAfterPurchase = createServerFn({ method: "POST" })
     await assertStaff(context as never);
     return (await import("./products-admin.server")).saveProductSettings(data);
   });
+
+export const uploadProductImage = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) =>
+    z
+      .object({
+        deviceId: z.string().uuid(),
+        fileName: z.string().trim().min(1).max(160),
+        contentType: z.enum(["image/jpeg", "image/png", "image/webp", "image/avif"]),
+        base64: z.string().min(16).max(14_000_000),
+        altText: z.string().trim().max(160).nullable(),
+      })
+      .parse(input),
+  )
+  .handler(async ({ context, data }) => {
+    await assertStaff(context as never);
+    return (await import("./products-admin.server")).addProductImage(data);
+  });
+
+export const removeProductImage = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
+  .handler(async ({ context, data }) => {
+    await assertStaff(context as never);
+    return (await import("./products-admin.server")).deleteProductImage(data.id);
+  });
