@@ -84,12 +84,14 @@ function Index() {
                   <ArrowUpRight className="size-4" />
                 </Link>
               </Magnetic>
-              <Link
-                to="/social"
+              <a
+                href={TIKTOK_URL}
+                target="_blank"
+                rel="noreferrer"
                 className="rounded-full border border-paper/25 px-7 py-4 text-sm font-bold tracking-[0.1em] text-paper uppercase transition-colors hover:border-primary hover:text-primary"
               >
                 Watch the feed
-              </Link>
+              </a>
             </Reveal>
           </div>
 
@@ -264,12 +266,24 @@ function Index() {
               Live from TikTok &amp; Instagram
             </h2>
           </div>
-          <Link
-            to="/social"
-            className="text-sm font-semibold text-ink underline decoration-primary decoration-2 underline-offset-8"
-          >
-            Open the feed
-          </Link>
+          <div className="flex gap-4 text-sm font-semibold text-ink">
+            <a
+              href={TIKTOK_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-primary decoration-2 underline-offset-8"
+            >
+              TikTok
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-primary decoration-2 underline-offset-8"
+            >
+              Instagram
+            </a>
+          </div>
         </Reveal>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
