@@ -1,5 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { MtechMark } from "@/components/brand/MtechMark";
+import {
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  TIKTOK_HANDLE,
+  TIKTOK_URL,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_NUMBER,
+} from "@/lib/paystack";
 
 export function Footer() {
   return (
@@ -11,6 +19,32 @@ export function Footer() {
             <p className="mt-4 text-2xl font-extrabold tracking-[-0.035em] text-paper">
               Delivery only. Bench-checked always. Ask us anything before you buy — we answer.
             </p>
+            <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold tracking-[0.1em] uppercase">
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-primary px-4 py-2 text-ink"
+              >
+                WhatsApp {WHATSAPP_DISPLAY}
+              </a>
+              <a
+                href={TIKTOK_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-paper/25 px-4 py-2 text-paper transition-colors hover:border-primary hover:text-primary"
+              >
+                TikTok @{TIKTOK_HANDLE}
+              </a>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-paper/25 px-4 py-2 text-paper transition-colors hover:border-primary hover:text-primary"
+              >
+                Instagram @{INSTAGRAM_HANDLE}
+              </a>
+            </div>
           </div>
           <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm" aria-label="Footer">
             <Link to="/shop" className="text-paper/70 transition-colors hover:text-primary">
@@ -19,14 +53,11 @@ export function Footer() {
             <Link to="/trade-in" className="text-paper/70 transition-colors hover:text-primary">
               Trade-in
             </Link>
-            <Link to="/social" className="text-paper/70 transition-colors hover:text-primary">
-              The Feed
+            <Link to="/account" className="text-paper/70 transition-colors hover:text-primary">
+              My orders
             </Link>
             <Link to="/about" className="text-paper/70 transition-colors hover:text-primary">
               About
-            </Link>
-            <Link to="/investors" className="text-paper/70 transition-colors hover:text-primary">
-              Investors
             </Link>
             <Link to="/contact" className="text-paper/70 transition-colors hover:text-primary">
               Contact
@@ -35,7 +66,7 @@ export function Footer() {
               Bag
             </Link>
             <Link to="/auth" className="text-paper/70 transition-colors hover:text-primary">
-              Admin
+              Staff login
             </Link>
           </nav>
         </div>
