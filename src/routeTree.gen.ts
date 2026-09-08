@@ -10,8 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TradeInRouteImport } from './routes/trade-in'
-import { Route as SocialRouteImport } from './routes/social'
-import { Route as InvestorsRouteImport } from './routes/investors'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -31,16 +29,6 @@ import { Route as AuthenticatedAdminProductsProductIdRouteImport } from './route
 const TradeInRoute = TradeInRouteImport.update({
   id: '/trade-in',
   path: '/trade-in',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SocialRoute = SocialRouteImport.update({
-  id: '/social',
-  path: '/social',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InvestorsRoute = InvestorsRouteImport.update({
-  id: '/investors',
-  path: '/investors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -130,8 +118,6 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
-  '/investors': typeof InvestorsRoute
-  '/social': typeof SocialRoute
   '/trade-in': typeof TradeInRoute
   '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop/': typeof ShopIndexRoute
@@ -149,8 +135,6 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
-  '/investors': typeof InvestorsRoute
-  '/social': typeof SocialRoute
   '/trade-in': typeof TradeInRoute
   '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop': typeof ShopIndexRoute
@@ -170,8 +154,6 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
-  '/investors': typeof InvestorsRoute
-  '/social': typeof SocialRoute
   '/trade-in': typeof TradeInRoute
   '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop/': typeof ShopIndexRoute
@@ -191,8 +173,6 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact'
-    | '/investors'
-    | '/social'
     | '/trade-in'
     | '/checkout/callback'
     | '/shop/'
@@ -210,8 +190,6 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact'
-    | '/investors'
-    | '/social'
     | '/trade-in'
     | '/checkout/callback'
     | '/shop'
@@ -230,8 +208,6 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact'
-    | '/investors'
-    | '/social'
     | '/trade-in'
     | '/checkout/callback'
     | '/shop/'
@@ -251,8 +227,6 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CartRoute: typeof CartRoute
   ContactRoute: typeof ContactRoute
-  InvestorsRoute: typeof InvestorsRoute
-  SocialRoute: typeof SocialRoute
   TradeInRoute: typeof TradeInRoute
   CheckoutCallbackRoute: typeof CheckoutCallbackRoute
   ShopIndexRoute: typeof ShopIndexRoute
@@ -268,20 +242,6 @@ declare module '@tanstack/react-router' {
       path: '/trade-in'
       fullPath: '/trade-in'
       preLoaderRoute: typeof TradeInRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/social': {
-      id: '/social'
-      path: '/social'
-      fullPath: '/social'
-      preLoaderRoute: typeof SocialRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/investors': {
-      id: '/investors'
-      path: '/investors'
-      fullPath: '/investors'
-      preLoaderRoute: typeof InvestorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -417,8 +377,6 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CartRoute: CartRoute,
   ContactRoute: ContactRoute,
-  InvestorsRoute: InvestorsRoute,
-  SocialRoute: SocialRoute,
   TradeInRoute: TradeInRoute,
   CheckoutCallbackRoute: CheckoutCallbackRoute,
   ShopIndexRoute: ShopIndexRoute,
