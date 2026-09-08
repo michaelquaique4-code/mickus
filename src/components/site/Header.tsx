@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const nav = [
   { to: "/shop", label: "Shop" },
   { to: "/trade-in", label: "Trade-in" },
-  { to: "/social", label: "The Feed" },
+  { to: "/account", label: "My orders" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -72,10 +72,10 @@ export function Header() {
               Admin
             </Link>
             <Link
-              to="/investors"
+              to="/account"
               className="hidden rounded-full border border-ink/15 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-ink uppercase transition-colors hover:border-ink hover:bg-ink hover:text-paper sm:block"
             >
-              Investors
+              My orders
             </Link>
 
             <button
@@ -105,7 +105,7 @@ export function Header() {
 
         {menuOpen ? (
           <div className="mt-2 overflow-hidden rounded-3xl border border-ink/10 bg-paper/95 p-2 backdrop-blur-xl md:hidden">
-            {[...nav, { to: "/investors", label: "Investors" } as const].map((item) => (
+            {[...nav, { to: "/auth", label: "Staff login" } as const].map((item) => (
               <Link
                 key={item.to}
                 to={item.to}

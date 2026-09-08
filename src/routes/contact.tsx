@@ -1,7 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Reveal } from "@/components/motion/Reveal";
-import { WHATSAPP_NUMBER } from "@/lib/paystack";
+import {
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  TIKTOK_HANDLE,
+  TIKTOK_URL,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_NUMBER,
+} from "@/lib/paystack";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -10,12 +17,12 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Message M.tech Electronics on WhatsApp or email about stock, grades, delivery times or a device you're hunting for.",
+          "Message M.tech Electronics on WhatsApp, TikTok or Instagram about stock, grades, delivery times or a device you're hunting for.",
       },
       { property: "og:title", content: "Contact — Ask Before You Buy" },
       {
         property: "og:description",
-        content: "WhatsApp or email us about stock, grades and delivery times.",
+        content: "WhatsApp or DM us about stock, grades and delivery times.",
       },
     ],
   }),
@@ -50,14 +57,25 @@ function ContactPage() {
               className="flex items-center justify-between rounded-2xl border border-ink/10 bg-card px-5 py-4 transition-colors hover:border-ink"
             >
               <span className="text-sm font-semibold text-ink">WhatsApp</span>
-              <span className="text-sm text-muted-foreground">+234 800 000 0000</span>
+              <span className="text-sm text-muted-foreground">{WHATSAPP_DISPLAY}</span>
             </a>
             <a
-              href="mailto:hello@mtechelectronics.com"
+              href={TIKTOK_URL}
+              target="_blank"
+              rel="noreferrer"
               className="flex items-center justify-between rounded-2xl border border-ink/10 bg-card px-5 py-4 transition-colors hover:border-ink"
             >
-              <span className="text-sm font-semibold text-ink">Email</span>
-              <span className="text-sm text-muted-foreground">hello@mtechelectronics.com</span>
+              <span className="text-sm font-semibold text-ink">TikTok</span>
+              <span className="text-sm text-muted-foreground">@{TIKTOK_HANDLE}</span>
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-between rounded-2xl border border-ink/10 bg-card px-5 py-4 transition-colors hover:border-ink"
+            >
+              <span className="text-sm font-semibold text-ink">Instagram</span>
+              <span className="text-sm text-muted-foreground">@{INSTAGRAM_HANDLE}</span>
             </a>
             <div className="flex items-center justify-between rounded-2xl border border-ink/10 bg-card px-5 py-4">
               <span className="text-sm font-semibold text-ink">Storefront</span>
