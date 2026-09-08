@@ -46,7 +46,7 @@ export async function listSeries(): Promise<SeriesSummary[]> {
       .select("id, name, slug, tagline, hero_image_url")
       .eq("is_active", true)
       .order("sort_order"),
-    sb.from("devices").select("id, series_id").eq("is_active", true),
+    sb.from("devices").select("id, series_id").eq("is_active", true).eq("status", "live"),
     sb.from("variants").select("device_id, price_ghs, condition").eq("is_active", true),
   ]);
 
@@ -83,6 +83,7 @@ export async function getSeriesDetail(slug: string): Promise<SeriesDetail | null
     .select("id, name, slug, description")
     .eq("series_id", s.id)
     .eq("is_active", true)
+    .eq("status", "live")
     .order("sort_order");
 
   const ids = (devices ?? []).map((d) => d.id);
@@ -139,6 +140,7 @@ export async function getDeviceDetail(
     .eq("series_id", s.id)
     .eq("slug", deviceSlug)
     .eq("is_active", true)
+    .eq("status", "live")
     .maybeSingle();
   if (!d) return null;
 

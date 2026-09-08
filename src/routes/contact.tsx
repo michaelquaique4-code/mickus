@@ -17,12 +17,12 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Message M.tech Electronics on WhatsApp or email about stock, grades, delivery times or a device you're hunting for.",
+          "Message M.tech Electronics on WhatsApp, TikTok or Instagram about stock, grades, delivery times or a device you're hunting for.",
       },
       { property: "og:title", content: "Contact — Ask Before You Buy" },
       {
         property: "og:description",
-        content: "WhatsApp or email us about stock, grades and delivery times.",
+        content: "WhatsApp or DM us about stock, grades and delivery times.",
       },
     ],
   }),
