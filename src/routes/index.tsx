@@ -7,6 +7,7 @@ import { Marquee } from "@/components/site/Marquee";
 import { SeriesCard } from "@/components/site/CatalogCards";
 import { SocialEmbed, socialPosts } from "@/components/site/SocialEmbeds";
 import { getSeriesList } from "@/lib/catalog.functions";
+import { INSTAGRAM_URL, TIKTOK_URL } from "@/lib/paystack";
 
 import heroPhone from "@/assets/product-phone-pro.jpg";
 
