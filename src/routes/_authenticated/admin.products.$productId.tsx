@@ -933,6 +933,7 @@ function CustomizeTab({
             />
           </label>
         </div>
+        <PhotoManager product={product} run={run} />
       </div>
 
       <div className="rounded-[28px] border border-ink/10 bg-card p-6">
