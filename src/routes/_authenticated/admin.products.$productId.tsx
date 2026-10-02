@@ -28,6 +28,8 @@ import {
   upsertDeliveryZone,
   upsertDiscountCode,
   upsertProductOption,
+  uploadProductImage,
+  removeProductImage,
 } from "@/lib/products.functions";
 import { updateOrderStatus } from "@/lib/catalog.functions";
 import {
@@ -1667,6 +1669,83 @@ function Modal({
         </div>
         <div className="mt-5">{children}</div>
       </div>
+    </div>
+  );
+}
+
+function PhotoManager({ product, run }: { product: ProductDetail; run: Run }) {
+  const upload = useServerFn(uploadProductImage);
+  const remove = useServerFn(removeProductImage);
+  const [busy, setBusy] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  async function onFiles(files: FileList | null) {
+    if (!files?.length) return;
+    setBusy(true);
+    for (const file of Array.from(files)) {
+      if (file.size > 8 * 1024 * 1024) {
+        toast.error(`${file.name} is over 8 MB.`);
+        continue;
+      }
+      const base64 = await new Promise<string>((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result).split(",")[1] ?? "");
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+      await run(
+        () =>
+          upload({
+            data: {
+              deviceId: product.id,
+              fileName: file.name,
+              contentType: (file.type || "image/jpeg") as "image/jpeg",
+              base64,
+              altText: product.name,
+            },
+          }),
+        "Photo added.",
+      );
+    }
+    setBusy(false);
+    if (inputRef.current) inputRef.current.value = "";
+  }
+
+  return (
+    <div className="mt-6 border-t border-ink/10 pt-5">
+      <div className="flex items-center justify-between">
+        <p className="text-xs font-bold tracking-[0.12em] text-muted-foreground uppercase">Photos</p>
+        <button type="button" className={btn} disabled={busy} onClick={() => inputRef.current?.click()}>
+          {busy ? "Uploading…" : "Add photos"}
+        </button>
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/avif"
+          multiple
+          hidden
+          onChange={(e) => void onFiles(e.target.files)}
+        />
+      </div>
+      {product.images.length ? (
+        <div className="mt-4 grid grid-cols-4 gap-2">
+          {product.images.map((img) => (
+            <div key={img.id} className="group relative aspect-square overflow-hidden rounded-xl border border-ink/10">
+              <img src={img.url} alt={img.alt ?? product.name} className="size-full object-cover" loading="lazy" />
+              <button
+                type="button"
+                aria-label="Remove photo"
+                onClick={() => void run(() => remove({ data: { id: img.id } }), "Photo removed.")}
+                className="absolute right-1.5 top-1.5 grid size-7 place-items-center rounded-full bg-ink text-paper opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100"
+              >
+                <Trash2 className="size-3.5" />
+              </button>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-3 text-sm text-muted-foreground">No photos yet — add a few to show in the shop.</p>
+      )}
     </div>
   );
 }
