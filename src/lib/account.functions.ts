@@ -146,3 +146,35 @@ export const listSubscribers = createServerFn({ method: "GET" })
       created_at: string;
     }[];
   });
+
+async function requireStaff(context: unknown) {
+  const { supabase, userId } = context as { supabase: any; userId: string };
+  const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", userId);
+  const list = (roles ?? []).map((r: { role: string }) => r.role);
+  if (!list.includes("admin") && !list.includes("staff")) throw new Error("Forbidden");
+}
+
+export const setSubscriberStatus = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ id: z.string().uuid(), subscribed: z.boolean() }).parse(input))
+  .handler(async ({ context, data }) => {
+    await requireStaff(context);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin
+      .from("marketing_subscribers")
+      .update({ is_subscribed: data.subscribed })
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const deleteSubscriber = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
+  .handler(async ({ context, data }) => {
+    await requireStaff(context);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("marketing_subscribers").delete().eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });

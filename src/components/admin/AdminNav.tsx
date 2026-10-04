@@ -8,6 +8,7 @@ const links = [
   { to: "/admin/dashboard", label: "Overview" },
   { to: "/admin/products", label: "Products" },
   { to: "/admin/recommerce", label: "Trade-in" },
+  { to: "/admin/contacts", label: "Contacts" },
 ] as const;
 
 export function AdminNav() {
