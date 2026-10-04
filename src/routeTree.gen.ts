@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TradeInRouteImport } from './routes/trade-in'
+import { Route as FinderRouteImport } from './routes/finder'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -23,6 +24,7 @@ import { Route as ShopSeriesSlugIndexRouteImport } from './routes/shop.$seriesSl
 import { Route as ShopSeriesSlugDeviceSlugRouteImport } from './routes/shop.$seriesSlug.$deviceSlug'
 import { Route as AuthenticatedAdminRecommerceRouteImport } from './routes/_authenticated/admin.recommerce'
 import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin.dashboard'
+import { Route as AuthenticatedAdminContactsRouteImport } from './routes/_authenticated/admin.contacts'
 import { Route as AuthenticatedAdminProductsIndexRouteImport } from './routes/_authenticated/admin.products.index'
 import { Route as ApiPublicProductImageSplatRouteImport } from './routes/api/public/product-image.$'
 import { Route as AuthenticatedAdminProductsProductIdRouteImport } from './routes/_authenticated/admin.products.$productId'
@@ -30,6 +32,11 @@ import { Route as AuthenticatedAdminProductsProductIdRouteImport } from './route
 const TradeInRoute = TradeInRouteImport.update({
   id: '/trade-in',
   path: '/trade-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinderRoute = FinderRouteImport.update({
+  id: '/finder',
+  path: '/finder',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -99,6 +106,12 @@ const AuthenticatedAdminDashboardRoute =
     path: '/admin/dashboard',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminContactsRoute =
+  AuthenticatedAdminContactsRouteImport.update({
+    id: '/admin/contacts',
+    path: '/admin/contacts',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminProductsIndexRoute =
   AuthenticatedAdminProductsIndexRouteImport.update({
     id: '/admin/products/',
@@ -125,9 +138,11 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
+  '/finder': typeof FinderRoute
   '/trade-in': typeof TradeInRoute
   '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop/': typeof ShopIndexRoute
+  '/admin/contacts': typeof AuthenticatedAdminContactsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
@@ -143,9 +158,11 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
+  '/finder': typeof FinderRoute
   '/trade-in': typeof TradeInRoute
   '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop': typeof ShopIndexRoute
+  '/admin/contacts': typeof AuthenticatedAdminContactsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
@@ -163,9 +180,11 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
+  '/finder': typeof FinderRoute
   '/trade-in': typeof TradeInRoute
   '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop/': typeof ShopIndexRoute
+  '/_authenticated/admin/contacts': typeof AuthenticatedAdminContactsRoute
   '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/_authenticated/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
@@ -183,9 +202,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact'
+    | '/finder'
     | '/trade-in'
     | '/checkout/callback'
     | '/shop/'
+    | '/admin/contacts'
     | '/admin/dashboard'
     | '/admin/recommerce'
     | '/shop/$seriesSlug/$deviceSlug'
@@ -201,9 +222,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact'
+    | '/finder'
     | '/trade-in'
     | '/checkout/callback'
     | '/shop'
+    | '/admin/contacts'
     | '/admin/dashboard'
     | '/admin/recommerce'
     | '/shop/$seriesSlug/$deviceSlug'
@@ -220,9 +243,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact'
+    | '/finder'
     | '/trade-in'
     | '/checkout/callback'
     | '/shop/'
+    | '/_authenticated/admin/contacts'
     | '/_authenticated/admin/dashboard'
     | '/_authenticated/admin/recommerce'
     | '/shop/$seriesSlug/$deviceSlug'
@@ -240,6 +265,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CartRoute: typeof CartRoute
   ContactRoute: typeof ContactRoute
+  FinderRoute: typeof FinderRoute
   TradeInRoute: typeof TradeInRoute
   CheckoutCallbackRoute: typeof CheckoutCallbackRoute
   ShopIndexRoute: typeof ShopIndexRoute
@@ -255,6 +281,13 @@ declare module '@tanstack/react-router' {
       path: '/trade-in'
       fullPath: '/trade-in'
       preLoaderRoute: typeof TradeInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finder': {
+      id: '/finder'
+      path: '/finder'
+      fullPath: '/finder'
+      preLoaderRoute: typeof FinderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -348,6 +381,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/contacts': {
+      id: '/_authenticated/admin/contacts'
+      path: '/admin/contacts'
+      fullPath: '/admin/contacts'
+      preLoaderRoute: typeof AuthenticatedAdminContactsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/products/': {
       id: '/_authenticated/admin/products/'
       path: '/admin/products'
@@ -373,6 +413,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminContactsRoute: typeof AuthenticatedAdminContactsRoute
   AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
   AuthenticatedAdminRecommerceRoute: typeof AuthenticatedAdminRecommerceRoute
   AuthenticatedAdminProductsProductIdRoute: typeof AuthenticatedAdminProductsProductIdRoute
@@ -380,6 +421,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminContactsRoute: AuthenticatedAdminContactsRoute,
   AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
   AuthenticatedAdminRecommerceRoute: AuthenticatedAdminRecommerceRoute,
   AuthenticatedAdminProductsProductIdRoute:
@@ -398,6 +440,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CartRoute: CartRoute,
   ContactRoute: ContactRoute,
+  FinderRoute: FinderRoute,
   TradeInRoute: TradeInRoute,
   CheckoutCallbackRoute: CheckoutCallbackRoute,
   ShopIndexRoute: ShopIndexRoute,

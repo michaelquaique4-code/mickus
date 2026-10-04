@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { useCart } from "@/lib/cart";
 import { formatCedi } from "@/lib/catalog-types";
 import { startCheckout } from "@/lib/catalog.functions";
+import { joinUpdatesList } from "@/lib/account.functions";
 import { WHATSAPP_NUMBER } from "@/lib/paystack";
 
 export const Route = createFileRoute("/cart")({
@@ -40,6 +41,9 @@ function CartPage() {
     notes: "",
   });
   const [busy, setBusy] = useState(false);
+  const [notifyMe, setNotifyMe] = useState(false);
+  const subscribe = useServerFn(joinUpdatesList);
+
 
   const total = subtotal + (subtotal > 0 ? DELIVERY_FLAT : 0);
   const ready =
@@ -70,6 +74,16 @@ function CartPage() {
           origin: window.location.origin,
         },
       });
+      if (notifyMe) {
+        await subscribe({
+          data: {
+            email: details.email.trim(),
+            phone: details.phone.trim() || null,
+            fullName: details.name.trim() || null,
+            source: "checkout",
+          },
+        }).catch(() => undefined);
+      }
       window.location.href = result.authorizationUrl;
     } catch (error) {
       setBusy(false);
@@ -200,6 +214,15 @@ function CartPage() {
                   value={details.notes}
                   onChange={(e) => setDetails({ ...details, notes: e.target.value })}
                 />
+                <label className="flex items-start gap-3 rounded-2xl border border-ink/10 bg-card p-4 text-sm text-ink sm:col-span-2">
+                  <input
+                    type="checkbox"
+                    checked={notifyMe}
+                    onChange={(e) => setNotifyMe(e.target.checked)}
+                    className="mt-0.5 size-4 accent-[oklch(0.86_0.176_92)]"
+                  />
+                  <span>Keep me posted about new stock and promos.</span>
+                </label>
               </div>
             </div>
           </div>

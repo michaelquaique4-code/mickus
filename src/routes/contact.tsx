@@ -31,7 +31,6 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const [form, setForm] = useState({ name: "", contact: "", message: "" });
-  const [sent, setSent] = useState(false);
 
   const field =
     "w-full rounded-2xl border border-ink/15 bg-card px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted-foreground focus:border-ink focus-visible:ring-2 focus-visible:ring-primary";
@@ -89,7 +88,8 @@ function ContactPage() {
             className="rounded-[32px] border border-ink/10 bg-ink p-7 text-paper sm:p-9"
             onSubmit={(e) => {
               e.preventDefault();
-              setSent(true);
+              const text = `Hi M.tech, I'm ${form.name.trim()} (${form.contact.trim()}). ${form.message.trim()}`;
+              window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
             }}
           >
             <h2 className="eyebrow text-primary">Send a message</h2>
@@ -104,8 +104,9 @@ function ContactPage() {
               />
               <input
                 className={field}
-                placeholder="Phone or email"
-                aria-label="Phone or email"
+                type="tel"
+                placeholder="Phone number"
+                aria-label="Phone number"
                 required
                 value={form.contact}
                 onChange={(e) => setForm({ ...form, contact: e.target.value })}
@@ -123,14 +124,11 @@ function ContactPage() {
               type="submit"
               className="mt-5 w-full rounded-full bg-primary py-4 text-sm font-bold tracking-[0.12em] text-ink uppercase transition-transform duration-300 hover:scale-[1.02]"
             >
-              Send it
+              Send on WhatsApp
             </button>
-            {sent ? (
-              <p className="mt-4 rounded-2xl bg-paper/10 p-4 text-xs text-paper/80">
-                Thanks {form.name || "friend"} — for the fastest reply, tap the WhatsApp link and
-                paste your message there while we get back to you.
-              </p>
-            ) : null}
+            <p className="mt-4 text-xs text-paper/60">
+              Opens WhatsApp with your message ready — just tap send.
+            </p>
           </form>
         </Reveal>
       </div>
