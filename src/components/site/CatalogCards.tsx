@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { imageFit } from "@/lib/image-fit";
+import { prefersReducedMotion } from "@/components/motion/Parallax";
 import { formatCedi, type DeviceSummary, type SeriesSummary } from "@/lib/catalog-types";
 
 function useTilt() {
@@ -8,6 +10,7 @@ function useTilt() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const handlers = {
     onPointerMove: (e: React.PointerEvent) => {
+      if (e.pointerType === "touch" || prefersReducedMotion()) return;
       const rect = ref.current?.getBoundingClientRect();
       if (!rect) return;
       setTilt({
@@ -37,6 +40,13 @@ function ConditionChips({ conditions }: { conditions: ("new" | "used")[] }) {
   );
 }
 
+/** Short mark for the watermark behind a series photo: "iPhone 17" -> "17", "Apple Watch" -> "WAT". */
+function seriesMark(name: string) {
+  const digits = name.match(/\d+/)?.[0];
+  if (digits) return digits;
+  return (name.split(" ").pop() ?? name).slice(0, 3).toUpperCase();
+}
+
 export function SeriesCard({ series }: { series: SeriesSummary }) {
   const { ref, handlers, style } = useTilt();
   return (
@@ -44,54 +54,56 @@ export function SeriesCard({ series }: { series: SeriesSummary }) {
       ref={ref}
       {...handlers}
       style={style}
-      className="group relative overflow-hidden rounded-[28px] border border-ink/10 bg-card"
+      className="group relative overflow-hidden rounded-[28px] border border-ink/10 bg-card transition-shadow duration-500 hover:shadow-[0_24px_60px_-32px_oklch(0.2_0.011_275/0.5)]"
     >
       <Link to="/shop/$seriesSlug" params={{ seriesSlug: series.slug }} className="block">
-        <div className="relative aspect-[4/3] overflow-hidden bg-ink">
+        <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 grid place-items-center text-[9rem] leading-none font-extrabold tracking-[-0.08em] text-ink/[0.06] select-none"
+          >
+            {seriesMark(series.name)}
+          </span>
           {series.heroImageUrl ? (
             <img
               src={series.heroImageUrl}
-              alt={series.name}
+              alt=""
               loading="lazy"
               width={1024}
               height={1024}
-              className="size-full object-cover opacity-90 transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+              className={`relative size-full ${imageFit(series.heroImageUrl, "p-6")} transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]`}
             />
           ) : null}
           <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
-          <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-            <div>
-              <h3 className="text-2xl font-extrabold tracking-[-0.04em] text-paper">{series.name}</h3>
-              {series.tagline ? <p className="text-sm text-paper/70">{series.tagline}</p> : null}
-            </div>
-            <ArrowUpRight className="size-5 shrink-0 text-primary transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" />
-          </div>
+          <span className="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-paper/90 text-ink shadow-sm backdrop-blur transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+            <ArrowUpRight className="size-4" />
+          </span>
         </div>
-        <div className="flex items-center justify-between gap-3 p-5">
-          <div className="flex flex-col gap-2">
-            <ConditionChips conditions={series.conditions} />
-            <span className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
-              {series.deviceCount} model{series.deviceCount === 1 ? "" : "s"}
-            </span>
-          </div>
-          {series.fromPriceGhs !== null ? (
-            <span className="shrink-0 text-right text-sm font-extrabold tracking-[-0.02em] text-ink">
-              from {formatCedi(series.fromPriceGhs)}
-            </span>
+        <div className="p-5">
+          <h3 className="text-2xl font-extrabold tracking-[-0.04em] text-ink">{series.name}</h3>
+          {series.tagline ? (
+            <p className="mt-1 text-sm text-muted-foreground">{series.tagline}</p>
           ) : null}
+          <div className="mt-4 flex items-end justify-between gap-3">
+            <div className="flex flex-col gap-2">
+              <ConditionChips conditions={series.conditions} />
+              <span className="text-xs tracking-[0.16em] text-muted-foreground uppercase">
+                {series.deviceCount} model{series.deviceCount === 1 ? "" : "s"}
+              </span>
+            </div>
+            {series.fromPriceGhs !== null ? (
+              <span className="shrink-0 text-right text-sm font-extrabold tracking-[-0.02em] text-ink">
+                from {formatCedi(series.fromPriceGhs)}
+              </span>
+            ) : null}
+          </div>
         </div>
       </Link>
     </div>
   );
 }
 
-export function DeviceCard({
-  device,
-  seriesSlug,
-}: {
-  device: DeviceSummary;
-  seriesSlug: string;
-}) {
+export function DeviceCard({ device, seriesSlug }: { device: DeviceSummary; seriesSlug: string }) {
   const { ref, handlers, style } = useTilt();
   return (
     <div
@@ -103,16 +115,18 @@ export function DeviceCard({
       <Link
         to="/shop/$seriesSlug/$deviceSlug"
         params={{ seriesSlug, deviceSlug: device.slug }}
-        className="relative block aspect-square overflow-hidden bg-ink"
+        className="relative block aspect-square overflow-hidden bg-muted"
+        tabIndex={-1}
+        aria-hidden="true"
       >
         {device.imageUrl ? (
           <img
             src={device.imageUrl}
-            alt={device.name}
+            alt=""
             loading="lazy"
             width={1024}
             height={1024}
-            className="size-full object-cover transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+            className={`size-full ${imageFit(device.imageUrl, "p-6")} transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]`}
           />
         ) : null}
         <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
@@ -137,6 +151,8 @@ export function DeviceCard({
             to="/shop/$seriesSlug/$deviceSlug"
             params={{ seriesSlug, deviceSlug: device.slug }}
             className="rounded-full border border-ink/15 px-4 py-2 text-xs font-bold tracking-[0.14em] text-ink uppercase transition-colors hover:border-ink"
+            aria-label={`View ${device.name}`}
+            tabIndex={-1}
           >
             View
           </Link>

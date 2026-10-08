@@ -1,0 +1,119 @@
+{
+  "source": "Price lists supplied by the shop owner on 2026-10-08 (new list wins; old list fills storage + SIM combinations the new list does not price)",
+  "condition": "new",
+  "stock_each": 1,
+  "variants": [
+    {
+      "device": "iphone-18-pro",
+      "gb": 256,
+      "sim": "physical",
+      "colour": "Glacier",
+      "price": 19300,
+      "list": "new"
+    },
+    {
+      "device": "iphone-18-pro",
+      "gb": 256,
+      "sim": "esim",
+      "colour": "Burgundy",
+      "price": 18300,
+      "list": "old"
+    },
+    {
+      "device": "iphone-18-pro",
+      "gb": 512,
+      "sim": "physical",
+      "colour": "Burgundy",
+      "price": 21500,
+      "list": "new"
+    },
+    {
+      "device": "iphone-18-pro",
+      "gb": 512,
+      "sim": "esim",
+      "colour": "Burgundy",
+      "price": 21000,
+      "list": "new"
+    },
+    {
+      "device": "iphone-18-pro-max",
+      "gb": 256,
+      "sim": "physical",
+      "colour": "Silver",
+      "price": 21000,
+      "list": "new"
+    },
+    {
+      "device": "iphone-18-pro-max",
+      "gb": 256,
+      "sim": "physical",
+      "colour": "Glacier",
+      "price": 21000,
+      "list": "new"
+    },
+    {
+      "device": "iphone-18-pro-max",
+      "gb": 256,
+      "sim": "physical",
+      "colour": "Black",
+      "price": 21000,
+      "list": "new"
+    },
+    {
+      "device": "iphone-18-pro-max",
+      "gb": 256,
+      "sim": "esim",
+      "colour": "Black",
+      "price": 19500,
+      "list": "old"
+    },
+    {
+      "device": "iphone-18-pro-max",
+      "gb": 256,
+      "sim": "esim",
+      "colour": "Glacier",
+      "price": 19500,
+      "list": "old"
+    },
+    {
+      "device": "iphone-18-pro-max",
+      "gb": 256,
+      "sim": "esim",
+      "colour": "Burgundy",
+      "price": 21000,
+      "list": "old"
+    },
+    {
+      "device": "iphone-18-pro-max",
+      "gb": 512,
+      "sim": "physical",
+      "colour": "Burgundy",
+      "price": 24000,
+      "list": "new"
+    },
+    {
+      "device": "iphone-18-pro-max",
+      "gb": 512,
+      "sim": "esim",
+      "colour": "Black",
+      "price": 22000,
+      "list": "new"
+    },
+    {
+      "device": "iphone-18-pro-max",
+      "gb": 1024,
+      "sim": "physical",
+      "colour": "Black",
+      "price": 29700,
+      "list": "new"
+    },
+    {
+      "device": "iphone-18-pro-max",
+      "gb": 1024,
+      "sim": "esim",
+      "colour": "Burgundy",
+      "price": 29300,
+      "list": "new"
+    }
+  ]
+}

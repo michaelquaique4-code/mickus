@@ -1,0 +1,36 @@
+{
+  "apple-watch": [
+    ["apple-watch-series-5"],
+    ["apple-watch-series-6"],
+    ["apple-watch-series-7"],
+    ["apple-watch-series-8"]
+  ],
+  "apple-watch__names": [
+    "Apple Watch Series 5",
+    "Apple Watch Series 6",
+    "Apple Watch Series 7",
+    "Apple Watch Series 8"
+  ],
+  "ipad": [["ipad-a16-wifi"]],
+  "ipad__names": ["iPad (A16) Wi-Fi"],
+  "iphone-11": [["iphone-11-pro-max"], ["iphone-11"]],
+  "iphone-11__names": ["iPhone 11 Pro Max", "iPhone 11"],
+  "iphone-12": [["iphone-12-pro-max"], ["iphone-12-pro"], ["iphone-12"]],
+  "iphone-12__names": ["iPhone 12 Pro Max", "iPhone 12 Pro", "iPhone 12"],
+  "iphone-13": [["iphone-13-pro"], ["iphone-13"]],
+  "iphone-13__names": ["iPhone 13 Pro", "iPhone 13"],
+  "iphone-14": [["iphone-14-pro-max"], ["iphone-14-pro"], ["iphone-14-plus"], ["iphone-14"]],
+  "iphone-14__names": ["iPhone 14 Pro Max", "iPhone 14 Pro", "iPhone 14 Plus", "iPhone 14"],
+  "iphone-15": [["iphone-15-pro-max"], ["iphone-15-plus"], ["iphone-15"]],
+  "iphone-15__names": ["iPhone 15 Pro Max", "iPhone 15 Plus", "iPhone 15"],
+  "iphone-16": [["iphone-16-pro-max"], ["iphone-16-pro"], ["iphone-16-plus"], ["iphone-16"]],
+  "iphone-16__names": ["iPhone 16 Pro Max", "iPhone 16 Pro", "iPhone 16 Plus", "iPhone 16"],
+  "iphone-17": [["iphone-17-pro-max"], ["iphone-17-pro"], ["iphone-air"], ["iphone-17"]],
+  "iphone-17__names": ["iPhone 17 Pro Max", "iPhone 17 Pro", "iPhone Air", "iPhone 17"],
+  "iphone-xr": [["iphone-xr"]],
+  "iphone-xr__names": ["iPhone XR"],
+  "macbook": [["macbook-air-m1"], ["macbook-air-m2"], ["macbook-pro-14-m3"]],
+  "macbook__names": ["MacBook Air M1", "MacBook Air M2", "MacBook Pro 14 M3"],
+  "playstation": [["ps5-slim-standard"], ["ps5-slim-digital"]],
+  "playstation__names": ["PS5 Slim Standard Edition", "PS5 Slim Digital Edition"]
+}

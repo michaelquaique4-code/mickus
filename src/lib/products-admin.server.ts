@@ -20,7 +20,12 @@ async function admin() {
 const COUNTED = new Set(["pending", "processing", "shipped", "delivered"]);
 
 function deriveStock(
-  variants: { stock_quantity: number; unlimited_stock: boolean; low_stock_threshold: number | null; is_active: boolean }[],
+  variants: {
+    stock_quantity: number;
+    unlimited_stock: boolean;
+    low_stock_threshold: number | null;
+    is_active: boolean;
+  }[],
   status: string,
 ): { stockStatus: StockStatus; totalStock: number; unlimited: boolean } {
   const active = variants.filter((v) => v.is_active);
@@ -30,19 +35,27 @@ function deriveStock(
   if (unlimited) return { stockStatus: "in_stock", totalStock, unlimited };
   if (totalStock <= 0) return { stockStatus: "out_of_stock", totalStock, unlimited };
   const low = active.some(
-    (v) => !v.unlimited_stock && v.stock_quantity <= (v.low_stock_threshold ?? 2) && v.stock_quantity > 0,
+    (v) =>
+      !v.unlimited_stock &&
+      v.stock_quantity <= (v.low_stock_threshold ?? 2) &&
+      v.stock_quantity > 0,
   );
   return { stockStatus: low ? "low_stock" : "in_stock", totalStock, unlimited };
 }
 
 export async function listProducts(): Promise<ProductCard[]> {
   const sb = await admin();
-  const [{ data: devices }, { data: series }, { data: variants }, { data: images }] = await Promise.all([
-    sb.from("devices").select("*").order("sort_order"),
-    sb.from("series").select("id, name, slug"),
-    sb.from("variants").select("device_id, price_ghs, stock_quantity, unlimited_stock, low_stock_threshold, is_active"),
-    sb.from("product_images").select("device_id, image_url, sort_order").order("sort_order"),
-  ]);
+  const [{ data: devices }, { data: series }, { data: variants }, { data: images }] =
+    await Promise.all([
+      sb.from("devices").select("*").order("sort_order"),
+      sb.from("series").select("id, name, slug"),
+      sb
+        .from("variants")
+        .select(
+          "device_id, price_ghs, stock_quantity, unlimited_stock, low_stock_threshold, is_active",
+        ),
+      sb.from("product_images").select("device_id, image_url, sort_order").order("sort_order"),
+    ]);
 
   return (devices ?? []).map((d) => {
     const vs = (variants ?? []).filter((v) => v.device_id === d.id);
@@ -100,7 +113,11 @@ export async function getProduct(id: string): Promise<ProductDetail | null> {
 
   const orderIds = Array.from(new Set((lineItems ?? []).map((i) => i.order_id)));
   const { data: orderRows } = orderIds.length
-    ? await sb.from("orders").select("*").in("id", orderIds).order("created_at", { ascending: false })
+    ? await sb
+        .from("orders")
+        .select("*")
+        .in("id", orderIds)
+        .order("created_at", { ascending: false })
     : { data: [] as never[] };
 
   const { data: allItems } = orderIds.length
@@ -110,7 +127,9 @@ export async function getProduct(id: string): Promise<ProductDetail | null> {
         .in("order_id", orderIds)
     : { data: [] as never[] };
 
-  const counted = (orderRows ?? []).filter((o) => COUNTED.has(o.status) && o.payment_status !== "refunded");
+  const counted = (orderRows ?? []).filter(
+    (o) => COUNTED.has(o.status) && o.payment_status !== "refunded",
+  );
   const countedIds = new Set(counted.map((o) => o.id));
 
   const perVariant = new Map<string, { units: number; revenue: number }>();
@@ -185,35 +204,36 @@ export async function getProduct(id: string): Promise<ProductDetail | null> {
       : [],
     images: (images ?? []).map((i) => ({ id: i.id, url: i.image_url, alt: i.alt_text })),
     variants: variantRows,
-    options: (options ?? []).map(
-      (o): ProductOption => ({
-        id: o.id,
-        name: o.name,
-        values: Array.isArray(o.values) ? (o.values as unknown as string[]) : [],
-        sortOrder: o.sort_order,
-      }),
-    ),
-    discounts: (discounts ?? []).map(
-      (d): DiscountCode => ({
-        id: d.id,
-        code: d.code,
-        discountType: d.discount_type as "fixed" | "percentage",
-        discountValue: Number(d.discount_value),
-        minOrderAmount: d.min_order_amount === null ? null : Number(d.min_order_amount),
-        maxUsePerCustomer: d.max_use_per_customer,
-        maxClaims: d.max_claims,
-        startsAt: d.starts_at,
-        endsAt: d.ends_at,
-        usageCount: d.usage_count,
-        isActive: d.is_active,
-      }),
-    ),
-    deliveryZones: (zones ?? []).map(
-      (z): DeliveryZone => ({ id: z.id, name: z.name, feeGhs: Number(z.fee_ghs), sortOrder: z.sort_order }),
-    ),
+    options: (options ?? []).map((o): ProductOption => ({
+      id: o.id,
+      name: o.name,
+      values: Array.isArray(o.values) ? (o.values as unknown as string[]) : [],
+      sortOrder: o.sort_order,
+    })),
+    discounts: (discounts ?? []).map((d): DiscountCode => ({
+      id: d.id,
+      code: d.code,
+      discountType: d.discount_type as "fixed" | "percentage",
+      discountValue: Number(d.discount_value),
+      minOrderAmount: d.min_order_amount === null ? null : Number(d.min_order_amount),
+      maxUsePerCustomer: d.max_use_per_customer,
+      maxClaims: d.max_claims,
+      startsAt: d.starts_at,
+      endsAt: d.ends_at,
+      usageCount: d.usage_count,
+      isActive: d.is_active,
+    })),
+    deliveryZones: (zones ?? []).map((z): DeliveryZone => ({
+      id: z.id,
+      name: z.name,
+      feeGhs: Number(z.fee_ghs),
+      sortOrder: z.sort_order,
+    })),
     settings: {
-      deliveryAddressMode: (settings?.delivery_address_mode as ProductSettings["deliveryAddressMode"]) ?? "required",
-      deliveryNoteMode: (settings?.delivery_note_mode as ProductSettings["deliveryNoteMode"]) ?? "optional",
+      deliveryAddressMode:
+        (settings?.delivery_address_mode as ProductSettings["deliveryAddressMode"]) ?? "required",
+      deliveryNoteMode:
+        (settings?.delivery_note_mode as ProductSettings["deliveryNoteMode"]) ?? "optional",
       redirectUrl: settings?.redirect_url ?? null,
       successMessage: settings?.success_message ?? null,
       notificationEmails: Array.isArray(settings?.notification_emails)
@@ -318,7 +338,10 @@ export async function duplicateProduct(id: string) {
 
 export async function archiveProduct(id: string) {
   const sb = await admin();
-  const { error } = await sb.from("devices").update({ is_active: false, status: "draft" }).eq("id", id);
+  const { error } = await sb
+    .from("devices")
+    .update({ is_active: false, status: "draft" })
+    .eq("id", id);
   if (error) throw new Error(error.message);
   return { ok: true };
 }
@@ -505,7 +528,11 @@ export async function addProductImage(input: {
 
 export async function deleteProductImage(id: string) {
   const sb = await admin();
-  const { data: row } = await sb.from("product_images").select("image_url").eq("id", id).maybeSingle();
+  const { data: row } = await sb
+    .from("product_images")
+    .select("image_url")
+    .eq("id", id)
+    .maybeSingle();
   await sb.from("product_images").delete().eq("id", id);
   const prefix = "/api/public/product-image/";
   if (row?.image_url?.startsWith(prefix)) {
@@ -518,5 +545,8 @@ export async function readProductImage(path: string) {
   const sb = await admin();
   const { data, error } = await sb.storage.from(IMAGE_BUCKET).download(path);
   if (error || !data) return null;
-  return { bytes: new Uint8Array(await data.arrayBuffer()), contentType: data.type || "image/jpeg" };
+  return {
+    bytes: new Uint8Array(await data.arrayBuffer()),
+    contentType: data.type || "image/jpeg",
+  };
 }

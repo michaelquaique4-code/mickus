@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertStaff } from "./staff";
 import type {
   CartVariant,
   CheckoutResult,
@@ -11,7 +12,9 @@ import type {
 } from "./catalog-types";
 import type { AdminOrder, AdminSeries, StoreOverview } from "./catalog-admin.server";
 
-const specSchema = z.array(z.object({ label: z.string().trim().max(60), value: z.string().trim().max(160) })).max(20);
+const specSchema = z
+  .array(z.object({ label: z.string().trim().max(60), value: z.string().trim().max(160) }))
+  .max(20);
 
 const checkoutSchema = z.object({
   customer: z.object({
@@ -32,7 +35,12 @@ const checkoutSchema = z.object({
 const seriesSchema = z.object({
   id: z.string().uuid().nullable(),
   name: z.string().trim().min(1).max(80),
-  slug: z.string().trim().min(1).max(80).regex(/^[a-z0-9-]+$/),
+  slug: z
+    .string()
+    .trim()
+    .min(1)
+    .max(80)
+    .regex(/^[a-z0-9-]+$/),
   tagline: z.string().trim().max(160).nullable(),
   heroImageUrl: z.string().trim().max(400).nullable(),
   sortOrder: z.number().int().min(0).max(999),
@@ -43,7 +51,12 @@ const deviceSchema = z.object({
   id: z.string().uuid().nullable(),
   seriesId: z.string().uuid(),
   name: z.string().trim().min(1).max(120),
-  slug: z.string().trim().min(1).max(120).regex(/^[a-z0-9-]+$/),
+  slug: z
+    .string()
+    .trim()
+    .min(1)
+    .max(120)
+    .regex(/^[a-z0-9-]+$/),
   description: z.string().trim().max(600).nullable(),
   sortOrder: z.number().int().min(0).max(999),
   isActive: z.boolean(),
@@ -64,16 +77,6 @@ const variantSchema = z.object({
   isActive: z.boolean(),
 });
 
-async function assertStaff(context: { supabase: { from: (t: "user_roles") => any }; userId: string }) {
-  const { data } = await context.supabase
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", context.userId);
-  const roles = (data ?? []).map((r: { role: string }) => r.role);
-  if (!roles.includes("admin") && !roles.includes("staff")) throw new Error("Forbidden");
-  return roles as string[];
-}
-
 /* ---------- public storefront ---------- */
 
 export const getSeriesList = createServerFn({ method: "GET" }).handler(
@@ -88,29 +91,37 @@ export const getSeries = createServerFn({ method: "GET" })
 
 export const getDevice = createServerFn({ method: "GET" })
   .inputValidator((input: unknown) =>
-    z.object({ seriesSlug: z.string().trim().max(80), deviceSlug: z.string().trim().max(120) }).parse(input),
+    z
+      .object({ seriesSlug: z.string().trim().max(80), deviceSlug: z.string().trim().max(120) })
+      .parse(input),
   )
   .handler(async ({ data }): Promise<DeviceDetail | null> =>
     (await import("./catalog.server")).getDeviceDetail(data.seriesSlug, data.deviceSlug),
   );
 
 export const getCartLines = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => z.object({ ids: z.array(z.string().uuid()).max(30) }).parse(input))
+  .inputValidator((input: unknown) =>
+    z.object({ ids: z.array(z.string().uuid()).max(30) }).parse(input),
+  )
   .handler(async ({ data }): Promise<CartVariant[]> =>
     (await import("./catalog.server")).getCartVariants(data.ids),
   );
 
 export const startCheckout = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => checkoutSchema.parse(input))
-  .handler(async ({ data }): Promise<CheckoutResult> =>
-    (await import("./catalog.server")).createCheckout(data),
-  );
+  .handler(async ({ data }): Promise<CheckoutResult> => {
+    (await import("./rate-limit.server")).rateLimit("checkout", 10, 10 * 60_000);
+    return (await import("./catalog.server")).createCheckout(data);
+  });
 
 export const confirmPayment = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => z.object({ reference: z.string().trim().min(4).max(120) }).parse(input))
-  .handler(async ({ data }): Promise<OrderConfirmation | null> =>
-    (await import("./catalog.server")).verifyPayment(data.reference),
-  );
+  .inputValidator((input: unknown) =>
+    z.object({ reference: z.string().trim().min(4).max(120) }).parse(input),
+  )
+  .handler(async ({ data }): Promise<OrderConfirmation | null> => {
+    (await import("./rate-limit.server")).rateLimit("confirm-payment", 30, 10 * 60_000);
+    return (await import("./catalog.server")).verifyPayment(data.reference);
+  });
 
 /* ---------- store admin ---------- */
 
@@ -130,7 +141,9 @@ export const getAdminCatalog = createServerFn({ method: "GET" })
 
 export const getAdminOrders = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => z.object({ status: z.string().trim().max(30).nullable() }).parse(input))
+  .inputValidator((input: unknown) =>
+    z.object({ status: z.string().trim().max(30).nullable() }).parse(input),
+  )
   .handler(async ({ context, data }): Promise<AdminOrder[]> => {
     await assertStaff(context as never);
     return (await import("./catalog-admin.server")).listAdminOrders(data.status);

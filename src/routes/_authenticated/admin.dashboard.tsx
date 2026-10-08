@@ -19,7 +19,10 @@ export const Route = createFileRoute("/_authenticated/admin/dashboard")({
   head: () => ({
     meta: [
       { title: "Store admin | M.tech Electronics" },
-      { name: "description", content: "Manage the M.tech device catalog, stock, pricing and orders." },
+      {
+        name: "description",
+        content: "Manage the M.tech device catalog, stock, pricing and orders.",
+      },
       { property: "og:title", content: "Store admin | M.tech Electronics" },
       { property: "og:description", content: "Internal catalog and order console." },
       { property: "og:type", content: "website" },
@@ -109,7 +112,6 @@ function StoreAdmin() {
             Trade-in console
           </Link>
         </div>
-
       </div>
 
       <div className="sticky top-24 z-30 -mx-4 mt-8 flex flex-wrap gap-2 bg-paper/85 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
@@ -145,14 +147,19 @@ function StoreAdmin() {
                 ))}
               </ul>
             ) : (
-              <p className="mt-3 text-sm text-muted-foreground">Everything is comfortably stocked.</p>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Everything is comfortably stocked.
+              </p>
             )}
           </div>
           <div className="rounded-[28px] border border-ink/10 bg-card p-6 lg:col-span-3">
             <p className="eyebrow text-ink">Recent orders</p>
             <ul className="mt-4 flex flex-col gap-3">
               {overview.recentOrders.map((o) => (
-                <li key={o.id} className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                <li
+                  key={o.id}
+                  className="flex flex-wrap items-center justify-between gap-3 text-sm"
+                >
                   <span className="font-semibold text-ink">{o.orderNumber}</span>
                   <span className="text-muted-foreground">{o.customerName}</span>
                   <span className="text-muted-foreground">{o.paymentStatus}</span>
@@ -205,7 +212,9 @@ function StoreAdmin() {
                   <button
                     key={s}
                     type="button"
-                    onClick={() => run(() => setStatus({ data: { id: o.id, status: s } }), "Order updated.")}
+                    onClick={() =>
+                      run(() => setStatus({ data: { id: o.id, status: s } }), "Order updated.")
+                    }
                     className={tabClass(o.status === s)}
                   >
                     {s}
@@ -214,15 +223,15 @@ function StoreAdmin() {
               </div>
             </div>
           ))}
-          {orders.length === 0 ? (
-            <p className="text-muted-foreground">No orders yet.</p>
-          ) : null}
+          {orders.length === 0 ? <p className="text-muted-foreground">No orders yet.</p> : null}
         </div>
       ) : null}
 
       {!loading && tab === "catalog" ? (
         <div className="mt-10 flex flex-col gap-6">
-          <SeriesEditor onSave={(payload) => run(() => saveSeries({ data: payload }), "Series saved.")} />
+          <SeriesEditor
+            onSave={(payload) => run(() => saveSeries({ data: payload }), "Series saved.")}
+          />
           {catalog.map((s) => (
             <details key={s.id} className="rounded-[28px] border border-ink/10 bg-card p-6">
               <summary className="cursor-pointer text-lg font-extrabold tracking-[-0.03em] text-ink">
@@ -325,7 +334,9 @@ function StoreAdmin() {
                     </ul>
                     <VariantEditor
                       deviceId={d.id}
-                      onSave={(payload) => run(() => saveVariant({ data: payload }), "Variant added.")}
+                      onSave={(payload) =>
+                        run(() => saveVariant({ data: payload }), "Variant added.")
+                      }
                     />
                   </div>
                 ))}
@@ -356,10 +367,30 @@ function SeriesEditor({
     <div className="rounded-[28px] border border-dashed border-ink/20 p-5">
       <p className="eyebrow text-ink">Add a series</p>
       <div className="mt-4 grid gap-2 sm:grid-cols-5">
-        <input className={input} placeholder="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-        <input className={input} placeholder="slug" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} />
-        <input className={input} placeholder="Tagline" value={form.tagline} onChange={(e) => setForm({ ...form, tagline: e.target.value })} />
-        <input className={input} placeholder="Hero image URL" value={form.hero} onChange={(e) => setForm({ ...form, hero: e.target.value })} />
+        <input
+          className={input}
+          placeholder="Name"
+          value={form.name}
+          onChange={(e) => setForm({ ...form, name: e.target.value })}
+        />
+        <input
+          className={input}
+          placeholder="slug"
+          value={form.slug}
+          onChange={(e) => setForm({ ...form, slug: e.target.value })}
+        />
+        <input
+          className={input}
+          placeholder="Tagline"
+          value={form.tagline}
+          onChange={(e) => setForm({ ...form, tagline: e.target.value })}
+        />
+        <input
+          className={input}
+          placeholder="Hero image URL"
+          value={form.hero}
+          onChange={(e) => setForm({ ...form, hero: e.target.value })}
+        />
         <button
           type="button"
           disabled={!form.name || !form.slug}
@@ -405,10 +436,30 @@ function DeviceEditor({
     <div className="rounded-2xl border border-dashed border-ink/20 p-4">
       <p className="eyebrow text-ink">Add a model</p>
       <div className="mt-3 grid gap-2 sm:grid-cols-5">
-        <input className={input} placeholder="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-        <input className={input} placeholder="slug" value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} />
-        <input className={input} placeholder="Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-        <input className={input} placeholder="Image URL" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} />
+        <input
+          className={input}
+          placeholder="Name"
+          value={form.name}
+          onChange={(e) => setForm({ ...form, name: e.target.value })}
+        />
+        <input
+          className={input}
+          placeholder="slug"
+          value={form.slug}
+          onChange={(e) => setForm({ ...form, slug: e.target.value })}
+        />
+        <input
+          className={input}
+          placeholder="Description"
+          value={form.description}
+          onChange={(e) => setForm({ ...form, description: e.target.value })}
+        />
+        <input
+          className={input}
+          placeholder="Image URL"
+          value={form.image}
+          onChange={(e) => setForm({ ...form, image: e.target.value })}
+        />
         <button
           type="button"
           disabled={!form.name || !form.slug}
@@ -470,7 +521,12 @@ function VariantEditor({
         <option value="new">Brand new</option>
         <option value="used">UK used</option>
       </select>
-      <input className={input} placeholder="256GB" value={form.storage} onChange={(e) => setForm({ ...form, storage: e.target.value })} />
+      <input
+        className={input}
+        placeholder="256GB"
+        value={form.storage}
+        onChange={(e) => setForm({ ...form, storage: e.target.value })}
+      />
       <select
         className={input}
         aria-label="SIM"
@@ -481,8 +537,18 @@ function VariantEditor({
         <option value="physical">Physical SIM</option>
         <option value="esim">eSIM</option>
       </select>
-      <input className={input} placeholder="Price GH₵" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} />
-      <input className={input} placeholder="Stock" value={form.stock} onChange={(e) => setForm({ ...form, stock: e.target.value })} />
+      <input
+        className={input}
+        placeholder="Price GH₵"
+        value={form.price}
+        onChange={(e) => setForm({ ...form, price: e.target.value })}
+      />
+      <input
+        className={input}
+        placeholder="Stock"
+        value={form.stock}
+        onChange={(e) => setForm({ ...form, stock: e.target.value })}
+      />
       <button
         type="button"
         disabled={!form.price}

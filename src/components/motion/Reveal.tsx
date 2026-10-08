@@ -10,12 +10,15 @@ export function useInView<T extends HTMLElement>(threshold = 0.18) {
     if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        // Elements taller than the screen can never reach `threshold` of their own height,
+        // so also reveal once a good chunk of the viewport is covered by them.
+        const coversViewport = entry.intersectionRect.height >= window.innerHeight * 0.3;
+        if (entry.isIntersecting && (entry.intersectionRatio >= threshold || coversViewport)) {
           setInView(true);
           observer.disconnect();
         }
       },
-      { threshold, rootMargin: "0px 0px -8% 0px" },
+      { threshold: [0, threshold], rootMargin: "0px 0px -8% 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -67,7 +70,10 @@ export function RevealWords({ text, className }: { text: string; className?: str
   return (
     <span ref={ref} className={cn("inline-block", className)}>
       {words.map((word, i) => (
-        <span key={`${word}-${i}`} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+        <span
+          key={`${word}-${i}`}
+          className="inline-block overflow-hidden pb-[0.08em] align-bottom"
+        >
           <span
             className="inline-block"
             style={{

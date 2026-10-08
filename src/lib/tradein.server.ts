@@ -39,7 +39,8 @@ export type InternalDeviceResult = {
   lines: BreakdownLine[];
   finalGhs: number;
   finalUsd: number;
-  authenticityFlag: "genuine_likely" | "replacement_likely" | "replacement_confirmed" | "unverified";
+  authenticityFlag:
+    "genuine_likely" | "replacement_likely" | "replacement_confirmed" | "unverified";
   authenticityNote: string | null;
 };
 
@@ -158,6 +159,30 @@ function gradeFor(
   return "good";
 }
 
+/** Lowest live shop price for a model (new units first), or null when the shop doesn't list it. */
+async function shopPriceFor(modelName: string): Promise<number | null> {
+  const { data: device } = await supabaseAdmin
+    .from("devices")
+    .select("id")
+    .eq("name", modelName)
+    .eq("is_active", true)
+    .eq("status", "live")
+    .limit(1)
+    .maybeSingle();
+  if (!device) return null;
+  const { data: variants } = await supabaseAdmin
+    .from("variants")
+    .select("price_ghs, condition")
+    .eq("device_id", device.id)
+    .eq("is_active", true)
+    .order("price_ghs");
+  const rows = variants ?? [];
+  const pool = rows.some((r) => r.condition === "new")
+    ? rows.filter((r) => r.condition === "new")
+    : rows;
+  return pool[0] ? Number(pool[0].price_ghs) : null;
+}
+
 export async function computeEstimate(input: EstimateInput): Promise<InternalEstimate> {
   const rules = await activeRules();
   const { id: exchangeRateId, rate: usdToGhs } = await latestRate();
@@ -192,7 +217,9 @@ export async function computeEstimate(input: EstimateInput): Promise<InternalEst
   const [{ data: marketRows }, { data: repairRows }] = await Promise.all([
     supabaseAdmin
       .from("market_values")
-      .select("id, device_model_id, storage_gb, ghana_market_value_ghs, apple_benchmark_usd, effective_date")
+      .select(
+        "id, device_model_id, storage_gb, ghana_market_value_ghs, ghana_market_source, apple_benchmark_usd, effective_date",
+      )
       .in("device_model_id", modelIds)
       .order("effective_date", { ascending: false }),
     supabaseAdmin
@@ -228,8 +255,10 @@ export async function computeEstimate(input: EstimateInput): Promise<InternalEst
       targetLabel = `${model.brand} ${model.model_name}`;
       const candidates = (marketRows ?? []).filter((r) => r.device_model_id === model.id);
       const best = candidates[0];
-      // Retail asking price for a new unit sits above the used market basis.
-      targetPriceGhs = best ? round2(Number(best.ghana_market_value_ghs) * 1.55) : null;
+      // Prefer what the shop actually charges for that model; fall back to a markup on market value.
+      const shopPrice = await shopPriceFor(model.model_name);
+      targetPriceGhs =
+        shopPrice ?? (best ? round2(Number(best.ghana_market_value_ghs) * 1.55) : null);
     }
   }
 
@@ -247,8 +276,7 @@ export async function computeEstimate(input: EstimateInput): Promise<InternalEst
     targetPriceGhs,
     targetPriceUsd: targetPriceGhs === null ? null : round2(targetPriceGhs / usdToGhs),
     deltaGhs: targetPriceGhs === null ? null : round2(targetPriceGhs - payoutGhs),
-    deltaUsd:
-      targetPriceGhs === null ? null : round2((targetPriceGhs - payoutGhs) / usdToGhs),
+    deltaUsd: targetPriceGhs === null ? null : round2((targetPriceGhs - payoutGhs) / usdToGhs),
     payoutMode: input.payoutMode,
   };
 
@@ -266,13 +294,41 @@ export async function computeEstimate(input: EstimateInput): Promise<InternalEst
   };
 }
 
+type PricingModel = {
+  id: string;
+  brand: string;
+  model_name: string;
+  release_date: string;
+  original_msrp_usd: number | null;
+};
+type PricingOption = {
+  type: string;
+  value: number;
+  repairType: string | null;
+  category: string;
+};
+type PricingMarketRow = {
+  id: string;
+  device_model_id: string;
+  storage_gb: number;
+  ghana_market_value_ghs: number;
+  ghana_market_source: string | null;
+  apple_benchmark_usd: number | null;
+  effective_date: string;
+};
+
+/** Market rows whose value is Apple's published Trade In figure (US$) converted to cedis. */
+export const APPLE_SOURCE_PREFIX = "Apple Trade In";
+const isAppleBased = (row?: { ghana_market_source: string | null }) =>
+  (row?.ghana_market_source ?? "").startsWith(APPLE_SOURCE_PREFIX);
+
 function priceDevice(
   d: TradeInDeviceInput,
   ctx: {
     rules: RuleRow;
-    modelMap: Map<string, any>;
-    optionMap: Map<string, any>;
-    latestMarket: Map<string, any>;
+    modelMap: Map<string, PricingModel>;
+    optionMap: Map<string, PricingOption>;
+    latestMarket: Map<string, PricingMarketRow>;
     repairMap: Map<string, number>;
     usdToGhs: number;
   },
@@ -282,13 +338,26 @@ function priceDevice(
   if (!model) throw new Error("Unknown device.");
 
   const marketRow = latestMarket.get(`${d.deviceModelId}:${d.storageGb}`);
-  const marketValue = Number(marketRow?.ghana_market_value_ghs ?? 0);
+  const appleBased = isAppleBased(marketRow);
+  // Apple's figure is in US$, so convert at today's rate instead of trusting the cedi value stored when it was loaded.
+  const marketValue =
+    appleBased && marketRow?.apple_benchmark_usd
+      ? round2(Number(marketRow.apple_benchmark_usd) * usdToGhs)
+      : Number(marketRow?.ghana_market_value_ghs ?? 0);
   const lines: BreakdownLine[] = [
-    { label: "Market value", amountGhs: round2(marketValue), kind: "base" },
+    {
+      label: appleBased ? "Apple Trade In value (converted to cedis)" : "Market value",
+      amountGhs: round2(marketValue),
+      kind: "base",
+    },
   ];
 
   const grade = gradeFor(d.conditionCodes, optionMap);
-  const gradeMultiplier = Number(rules.condition_deductions[grade] ?? 0.75);
+  // Apple's "up to" figure is for a device in top condition, so scale our grade table so the best
+  // grade pays Apple's full figure and the others keep the same proportions.
+  const topGrade = Number(rules.condition_deductions["excellent"] ?? 1) || 1;
+  const rawMultiplier = Number(rules.condition_deductions[grade] ?? 0.75);
+  const gradeMultiplier = appleBased ? Math.min(1, rawMultiplier / topGrade) : rawMultiplier;
   const afterGrade = marketValue * gradeMultiplier;
   lines.push({
     label: "Condition adjustment",
@@ -296,7 +365,8 @@ function priceDevice(
     kind: "deduction",
   });
 
-  const uplift = Number(rules.storage_uplift[String(d.storageGb)] ?? 0);
+  // Apple's figure already reflects the best configuration, so no storage uplift on top of it.
+  const uplift = appleBased ? 0 : Number(rules.storage_uplift[String(d.storageGb)] ?? 0);
   const afterStorage = afterGrade * (1 + uplift);
   if (uplift > 0) {
     lines.push({
@@ -337,19 +407,22 @@ function priceDevice(
     }
   }
 
-  const inventory = marketValue * Number(rules.inventory_adjustment_pct);
-  value -= inventory;
-  lines.push({ label: "Inventory adjustment", amountGhs: -round2(inventory), kind: "deduction" });
-
-  const warranty = marketValue * Number(rules.warranty_reserve_pct);
-  value -= warranty;
-  lines.push({ label: "Warranty reserve", amountGhs: -round2(warranty), kind: "deduction" });
-
   const years = ageYears(model.release_date);
-  const marginPct = Number(rules.margin_by_age_tier[ageTierKey(years)] ?? 0.15);
-  const margin = marketValue * marginPct + marketValue * Number(rules.target_roi_pct) * 0.25;
-  value -= margin;
-  lines.push({ label: "Target profit", amountGhs: -round2(margin), kind: "deduction" });
+
+  if (!appleBased) {
+    const inventory = marketValue * Number(rules.inventory_adjustment_pct);
+    value -= inventory;
+    lines.push({ label: "Inventory adjustment", amountGhs: -round2(inventory), kind: "deduction" });
+
+    const warranty = marketValue * Number(rules.warranty_reserve_pct);
+    value -= warranty;
+    lines.push({ label: "Warranty reserve", amountGhs: -round2(warranty), kind: "deduction" });
+
+    const marginPct = Number(rules.margin_by_age_tier[ageTierKey(years)] ?? 0.15);
+    const margin = marketValue * marginPct + marketValue * Number(rules.target_roi_pct) * 0.25;
+    value -= margin;
+    lines.push({ label: "Target profit", amountGhs: -round2(margin), kind: "deduction" });
+  }
 
   const finalGhs = Math.max(0, round2(value));
 
@@ -421,7 +494,12 @@ export async function persistQuote(
       } as never,
       breakdown: {
         payout_rate: est.payoutRate,
-        devices: est.devices.map((d) => ({ label: d.label, grade: d.grade, lines: d.lines, final_ghs: d.finalGhs })),
+        devices: est.devices.map((d) => ({
+          label: d.label,
+          grade: d.grade,
+          lines: d.lines,
+          final_ghs: d.finalGhs,
+        })),
       } as never,
       business_rules_version: est.rules.id,
       exchange_rate_id: est.exchangeRateId,
@@ -437,7 +515,7 @@ export async function persistQuote(
 
   if (error || !quote) throw new Error("Could not save your booking. Please try again.");
 
-  await supabaseAdmin.from("trade_in_devices").insert(
+  const { error: devicesError } = await supabaseAdmin.from("trade_in_devices").insert(
     est.devices.map((d) => ({
       quote_id: quote.id,
       device_model_id: d.deviceModelId,
@@ -454,6 +532,11 @@ export async function persistQuote(
       estimated_value_usd: d.finalUsd,
     })),
   );
+  if (devicesError) {
+    // A quote with no device rows is useless to staff, so undo it instead of confirming a half-saved booking.
+    await supabaseAdmin.from("quotes").delete().eq("id", quote.id);
+    throw new Error("Could not save your booking. Please try again.");
+  }
 
   return {
     quoteNumber: quote.quote_number,

@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { imageFit } from "@/lib/image-fit";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { Reveal } from "@/components/motion/Reveal";
 import { useCart } from "@/lib/cart";
-import { formatCedi } from "@/lib/catalog-types";
+import { DELIVERY_FEE_GHS, formatCedi } from "@/lib/catalog-types";
 import { startCheckout } from "@/lib/catalog.functions";
 import { joinUpdatesList } from "@/lib/account.functions";
 import { WHATSAPP_NUMBER } from "@/lib/paystack";
@@ -21,16 +23,15 @@ export const Route = createFileRoute("/cart")({
       { property: "og:title", content: "Checkout | M.tech Electronics" },
       { property: "og:description", content: "Pay securely with Paystack. Delivered nationwide." },
       { property: "og:type", content: "website" },
+      { name: "robots", content: "noindex" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CartPage,
 });
 
-const DELIVERY_FLAT = 60;
-
 function CartPage() {
-  const { detailed, lines, subtotal, setQty, remove, count } = useCart();
+  const { detailed, lines, subtotal, setQty, remove, count, loading, loadError } = useCart();
   const checkout = useServerFn(startCheckout);
   const [details, setDetails] = useState({
     name: "",
@@ -44,14 +45,15 @@ function CartPage() {
   const [notifyMe, setNotifyMe] = useState(false);
   const subscribe = useServerFn(joinUpdatesList);
 
-
-  const total = subtotal + (subtotal > 0 ? DELIVERY_FLAT : 0);
+  // Only allow paying once every line has been priced by the server.
+  const priced = detailed.length > 0 && detailed.length === lines.length;
+  const total = subtotal + (subtotal > 0 ? DELIVERY_FEE_GHS : 0);
   const ready =
     details.name.trim().length > 1 &&
     details.phone.trim().length > 6 &&
-    /.+@.+\..+/.test(details.email) &&
+    /^\S+@\S+\.\S+$/.test(details.email.trim()) &&
     details.address.trim().length > 4 &&
-    count > 0;
+    priced;
 
   const field =
     "w-full rounded-2xl border border-ink/15 bg-card px-4 py-3 text-sm text-ink outline-none transition-colors placeholder:text-muted-foreground focus:border-ink focus-visible:ring-2 focus-visible:ring-primary";
@@ -84,7 +86,7 @@ function CartPage() {
           },
         }).catch(() => undefined);
       }
-      window.location.href = result.authorizationUrl;
+      window.location.assign(result.authorizationUrl);
     } catch (error) {
       setBusy(false);
       toast.error(error instanceof Error ? error.message : "Checkout failed. Please try again.");
@@ -97,6 +99,15 @@ function CartPage() {
         <p className="eyebrow text-muted-foreground">Checkout</p>
         <h1 className="display-lg mt-4 text-[clamp(2rem,5vw,3.75rem)] text-ink">Your bag</h1>
       </Reveal>
+
+      {loadError && count > 0 ? (
+        <p
+          role="alert"
+          className="mt-8 rounded-2xl border border-ink/10 bg-card p-4 text-sm text-ink"
+        >
+          We couldn't load the prices for your bag. Check your connection and refresh the page.
+        </p>
+      ) : null}
 
       {count === 0 ? (
         <div className="mt-12 rounded-[32px] border border-ink/10 p-12 text-center">
@@ -124,7 +135,7 @@ function CartPage() {
                       loading="lazy"
                       width={1024}
                       height={1024}
-                      className="size-24 shrink-0 rounded-2xl object-cover"
+                      className={`size-24 shrink-0 rounded-2xl bg-muted ${imageFit(variant.imageUrl, "p-1.5")}`}
                     />
                   ) : null}
                   <div className="flex flex-1 flex-col">
@@ -140,18 +151,28 @@ function CartPage() {
                       </span>
                     </div>
                     <div className="mt-auto flex items-center gap-3 pt-3">
-                      <label className="sr-only" htmlFor={`qty-${variant.variantId}`}>
-                        Quantity for {variant.deviceName}
-                      </label>
-                      <input
-                        id={`qty-${variant.variantId}`}
-                        type="number"
-                        min={1}
-                        max={variant.stockQuantity}
-                        value={qty}
-                        onChange={(e) => setQty(variant.variantId, Number(e.target.value))}
-                        className="w-16 rounded-full border border-ink/15 px-3 py-1.5 text-center text-sm"
-                      />
+                      <div className="flex items-center gap-1 rounded-full border border-ink/15">
+                        <button
+                          type="button"
+                          onClick={() => setQty(variant.variantId, qty - 1)}
+                          className="grid size-8 place-items-center rounded-full hover:bg-primary/30"
+                          aria-label={`Decrease ${variant.deviceName} quantity`}
+                        >
+                          <Minus className="size-3.5" />
+                        </button>
+                        <span className="w-6 text-center text-sm font-semibold" aria-live="polite">
+                          {qty}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setQty(variant.variantId, qty + 1)}
+                          disabled={qty >= variant.stockQuantity}
+                          className="grid size-8 place-items-center rounded-full hover:bg-primary/30 disabled:opacity-30"
+                          aria-label={`Increase ${variant.deviceName} quantity`}
+                        >
+                          <Plus className="size-3.5" />
+                        </button>
+                      </div>
                       <button
                         type="button"
                         onClick={() => remove(variant.variantId)}
@@ -165,7 +186,14 @@ function CartPage() {
               ))}
             </ul>
 
-            <div className="mt-10 rounded-[28px] border border-ink/10 bg-card p-6">
+            <form
+              id="checkout-form"
+              className="mt-10 rounded-[28px] border border-ink/10 bg-card p-6"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void pay();
+              }}
+            >
               <h2 className="eyebrow text-ink">Delivery details</h2>
               <p className="mt-2 text-xs text-muted-foreground">
                 We deliver only — no walk-in shop. A rider or courier brings it to your address.
@@ -175,6 +203,8 @@ function CartPage() {
                   className={field}
                   placeholder="Full name"
                   aria-label="Full name"
+                  autoComplete="name"
+                  maxLength={80}
                   value={details.name}
                   onChange={(e) => setDetails({ ...details, name: e.target.value })}
                 />
@@ -182,6 +212,10 @@ function CartPage() {
                   className={field}
                   placeholder="Phone number"
                   aria-label="Phone number"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  maxLength={24}
                   value={details.phone}
                   onChange={(e) => setDetails({ ...details, phone: e.target.value })}
                 />
@@ -190,6 +224,8 @@ function CartPage() {
                   placeholder="Email (for your receipt)"
                   aria-label="Email"
                   type="email"
+                  autoComplete="email"
+                  maxLength={120}
                   value={details.email}
                   onChange={(e) => setDetails({ ...details, email: e.target.value })}
                 />
@@ -197,6 +233,8 @@ function CartPage() {
                   className={`${field} sm:col-span-2`}
                   placeholder="Delivery address"
                   aria-label="Delivery address"
+                  autoComplete="street-address"
+                  maxLength={240}
                   value={details.address}
                   onChange={(e) => setDetails({ ...details, address: e.target.value })}
                 />
@@ -204,6 +242,8 @@ function CartPage() {
                   className={field}
                   placeholder="City / region"
                   aria-label="City or region"
+                  autoComplete="address-level2"
+                  maxLength={80}
                   value={details.city}
                   onChange={(e) => setDetails({ ...details, city: e.target.value })}
                 />
@@ -211,6 +251,7 @@ function CartPage() {
                   className={field}
                   placeholder="Landmark or note (optional)"
                   aria-label="Delivery note"
+                  maxLength={400}
                   value={details.notes}
                   onChange={(e) => setDetails({ ...details, notes: e.target.value })}
                 />
@@ -224,7 +265,7 @@ function CartPage() {
                   <span>Keep me posted about new stock and promos.</span>
                 </label>
               </div>
-            </div>
+            </form>
           </div>
 
           <aside className="lg:sticky lg:top-32 lg:self-start">
@@ -237,7 +278,7 @@ function CartPage() {
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-paper/70">Delivery</dt>
-                  <dd>{formatCedi(DELIVERY_FLAT)}</dd>
+                  <dd>{formatCedi(DELIVERY_FEE_GHS)}</dd>
                 </div>
                 <div className="mt-3 flex justify-between border-t border-paper/15 pt-3 text-lg font-extrabold tracking-[-0.03em]">
                   <dt>Total</dt>
@@ -246,8 +287,8 @@ function CartPage() {
               </dl>
 
               <button
-                type="button"
-                onClick={pay}
+                type="submit"
+                form="checkout-form"
                 disabled={!ready || busy}
                 className="mt-6 w-full rounded-full bg-primary py-4 text-sm font-bold tracking-[0.1em] text-ink uppercase transition-transform duration-300 hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-40"
               >
@@ -255,7 +296,9 @@ function CartPage() {
               </button>
               {!ready ? (
                 <p className="mt-3 text-xs text-paper/60">
-                  Add your name, phone, email and address to continue.
+                  {loading || (count > 0 && !priced && !loadError)
+                    ? "Updating your bag…"
+                    : "Add your name, phone, email and address to continue."}
                 </p>
               ) : null}
               <a
