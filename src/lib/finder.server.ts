@@ -16,15 +16,26 @@ type Row = {
 
 async function loadCatalog(): Promise<Row[]> {
   const { supabaseAdmin: sb } = await import("@/integrations/supabase/client.server");
-  const [{ data: devices }, { data: series }, { data: variants }, { data: images }] = await Promise.all([
-    sb.from("devices").select("id, name, slug, series_id").eq("is_active", true).eq("status", "live"),
-    sb.from("series").select("id, slug").eq("is_active", true),
-    sb
-      .from("variants")
-      .select("id, device_id, condition, storage_label, model_variant, price_ghs, stock_quantity, unlimited_stock")
-      .eq("is_active", true),
-    sb.from("product_images").select("device_id, image_url, sort_order").order("sort_order"),
-  ]);
+  const [{ data: devices }, { data: series }, { data: variants }, { data: images }] =
+    await Promise.all([
+      sb
+        .from("devices")
+        .select("id, name, slug, series_id")
+        .eq("is_active", true)
+        .eq("status", "live"),
+      sb.from("series").select("id, slug").eq("is_active", true),
+      sb
+        .from("variants")
+        .select(
+          "id, device_id, condition, storage_label, model_variant, price_ghs, stock_quantity, unlimited_stock",
+        )
+        .eq("is_active", true),
+      sb
+        .from("product_images")
+        .select("device_id, image_url, sort_order")
+        .order("sort_order")
+        .limit(2000),
+    ]);
   const seriesSlug = new Map((series ?? []).map((s) => [s.id, s.slug]));
   const deviceMap = new Map((devices ?? []).map((d) => [d.id, d]));
   const img = new Map<string, string>();
@@ -57,7 +68,10 @@ export async function recommendProducts(need: string): Promise<FinderResult> {
   if (!catalog.length) return { picks: [], summary: "Nothing is in stock right now.", error: null };
 
   const list = catalog
-    .map((r, i) => `${i + 1}. ${r.deviceName} | ${r.condition === "used" ? "UK used" : "new"} | ${r.storage ?? "-"} | GHS ${r.priceGhs}`)
+    .map(
+      (r, i) =>
+        `${i + 1}. ${r.deviceName} | ${r.condition === "used" ? "UK used" : "new"} | ${r.storage ?? "-"} | GHS ${r.priceGhs}`,
+    )
     .join("\n");
 
   const provider = createOpenAI({
@@ -92,9 +106,10 @@ export async function recommendProducts(need: string): Promise<FinderResult> {
     const seen = new Set<number>();
     const picks: FinderPick[] = [];
     for (const p of json.picks ?? []) {
-      const row = catalog[Number(p.n) - 1];
-      if (!row || seen.has(p.n)) continue;
-      seen.add(p.n);
+      const n = Number(p.n);
+      const row = catalog[n - 1];
+      if (!row || seen.has(n)) continue;
+      seen.add(n);
       picks.push({ ...row, reason: String(p.reason ?? "").slice(0, 240) });
       if (picks.length === 3) break;
     }
@@ -103,9 +118,22 @@ export async function recommendProducts(need: string): Promise<FinderResult> {
     const status = (e as { statusCode?: number })?.statusCode;
     console.error("finder error", status, e);
     if (status === 402 || status === 403)
-      return { picks: [], summary: "", error: "The product finder is paused right now. Message us on WhatsApp and we'll help you choose." };
+      return {
+        picks: [],
+        summary: "",
+        error:
+          "The product finder is paused right now. Message us on WhatsApp and we'll help you choose.",
+      };
     if (status === 429)
-      return { picks: [], summary: "", error: "Lots of people are asking right now — try again in a minute." };
-    return { picks: [], summary: "", error: "Couldn't get recommendations just now. Please try again, or message us on WhatsApp." };
+      return {
+        picks: [],
+        summary: "",
+        error: "Lots of people are asking right now — try again in a minute.",
+      };
+    return {
+      picks: [],
+      summary: "",
+      error: "Couldn't get recommendations just now. Please try again, or message us on WhatsApp.",
+    };
   }
 }

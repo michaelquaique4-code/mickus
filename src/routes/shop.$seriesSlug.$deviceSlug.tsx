@@ -1,10 +1,18 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { imageFit } from "@/lib/image-fit";
 import { useMemo, useState } from "react";
 import { ChevronLeft, ShieldCheck, Truck, Wrench } from "lucide-react";
+import { RouteError } from "@/components/site/RouteError";
 import { Reveal } from "@/components/motion/Reveal";
 import { Magnetic } from "@/components/motion/Parallax";
 import { useCart } from "@/lib/cart";
-import { formatCedi, type VariantSummary } from "@/lib/catalog-types";
+import {
+  formatCedi,
+  variantOptionsLabel,
+  type DeviceDetail,
+  type VariantSummary,
+} from "@/lib/catalog-types";
+import { WHATSAPP_NUMBER } from "@/lib/paystack";
 import { getDevice } from "@/lib/catalog.functions";
 
 export const Route = createFileRoute("/shop/$seriesSlug/$deviceSlug")({
@@ -30,38 +38,65 @@ export const Route = createFileRoute("/shop/$seriesSlug/$deviceSlug")({
         { property: "og:type", content: "product" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
+      scripts: loaderData
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Product",
+                name: loaderData.name,
+                description,
+                image: loaderData.images.map((i) => i.url),
+                offers: {
+                  "@type": "AggregateOffer",
+                  priceCurrency: "GHS",
+                  lowPrice: Math.min(...loaderData.variants.map((v) => v.priceGhs)),
+                  highPrice: Math.max(...loaderData.variants.map((v) => v.priceGhs)),
+                  offerCount: loaderData.variants.length,
+                  availability: loaderData.variants.some((v) => v.stockQuantity > 0)
+                    ? "https://schema.org/InStock"
+                    : "https://schema.org/OutOfStock",
+                },
+              }),
+            },
+          ]
+        : [],
     };
   },
   notFoundComponent: () => (
     <div className="mx-auto max-w-2xl px-6 py-40 text-center">
       <h1 className="display-lg text-3xl text-ink">We don't have that one listed.</h1>
-      <Link to="/shop" className="mt-6 inline-block rounded-full bg-ink px-6 py-3 text-sm font-bold text-paper">
+      <Link
+        to="/shop"
+        className="mt-6 inline-block rounded-full bg-ink px-6 py-3 text-sm font-bold text-paper"
+      >
         Back to the shop
       </Link>
     </div>
   ),
   errorComponent: () => (
-    <div className="mx-auto max-w-2xl px-6 py-40 text-center">
-      <p className="text-lg text-muted-foreground">That page didn't load. Try again in a moment.</p>
-    </div>
+    <RouteError message="That page didn't load. Check your connection and try again." />
   ),
   component: DevicePage,
 });
 
 const uniq = <T,>(values: T[]) => Array.from(new Set(values));
 
-function optionButton(active: boolean, disabled: boolean) {
+function optionButton(active: boolean) {
   return `rounded-2xl border px-4 py-3 text-left text-sm transition-all duration-300 ${
-    disabled
-      ? "cursor-not-allowed border-ink/10 text-muted-foreground/50 line-through"
-      : active
-        ? "border-ink bg-ink text-paper"
-        : "border-ink/15 text-ink hover:border-ink"
+    active ? "border-ink bg-ink text-paper" : "border-ink/15 text-ink hover:border-ink"
   }`;
 }
 
+// Keyed by device so picking another model from the same route starts from a clean selection
+// (condition, storage, SIM and gallery state would otherwise carry over from the previous device).
 function DevicePage() {
   const device = Route.useLoaderData();
+  return <DeviceView key={device.id} device={device} />;
+}
+
+function DeviceView({ device }: { device: DeviceDetail }) {
   const { add } = useCart();
 
   const conditions = uniq(device.variants.map((v) => v.condition));
@@ -102,14 +137,14 @@ function DevicePage() {
       <div className="mt-6 grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         {/* GALLERY */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <div className="overflow-hidden rounded-[36px] border border-ink/10 bg-ink">
+          <div className="overflow-hidden rounded-[36px] border border-ink/10 bg-muted">
             {image ? (
               <img
                 src={image.url}
                 alt={image.alt ?? device.name}
                 width={1024}
                 height={1024}
-                className="aspect-square w-full object-cover"
+                className={`aspect-square w-full ${imageFit(image.url, "p-8")}`}
               />
             ) : (
               <div className="aspect-square w-full" />
@@ -127,7 +162,12 @@ function DevicePage() {
                     i === gallery ? "border-ink" : "border-ink/15"
                   }`}
                 >
-                  <img src={img.url} alt="" loading="lazy" className="size-full object-cover" />
+                  <img
+                    src={img.url}
+                    alt=""
+                    loading="lazy"
+                    className={`size-full ${imageFit(img.url, "p-1.5")}`}
+                  />
                 </button>
               ))}
             </div>
@@ -140,6 +180,11 @@ function DevicePage() {
             <h1 className="display-lg text-[clamp(2rem,5vw,3.5rem)] text-ink">{device.name}</h1>
             {device.description ? (
               <p className="mt-4 max-w-lg text-base text-muted-foreground">{device.description}</p>
+            ) : null}
+            {conditions.length === 1 ? (
+              <p className="mt-4">
+                <span className="sticker">{conditions[0] === "new" ? "Brand new" : "UK used"}</span>
+              </p>
             ) : null}
             <p className="mt-6 text-4xl font-extrabold tracking-[-0.04em] text-ink">
               {selected ? formatCedi(selected.priceGhs) : "Ask us"}
@@ -156,9 +201,12 @@ function DevicePage() {
                       key={c}
                       type="button"
                       onClick={() => setCondition(c)}
-                      className={optionButton(condition === c, false)}
+                      aria-pressed={condition === c}
+                      className={optionButton(condition === c)}
                     >
-                      <span className="block font-bold">{c === "new" ? "Brand new" : "UK used"}</span>
+                      <span className="block font-bold">
+                        {c === "new" ? "Brand new" : "UK used"}
+                      </span>
                       <span className="block text-xs opacity-70">
                         {c === "new" ? "Sealed · 12-month warranty" : "Graded · 3-month cover"}
                       </span>
@@ -177,7 +225,8 @@ function DevicePage() {
                       key={String(s)}
                       type="button"
                       onClick={() => setStorage(s)}
-                      className={optionButton(activeStorage === s, false)}
+                      aria-pressed={activeStorage === s}
+                      className={optionButton(activeStorage === s)}
                     >
                       <span className="font-bold">{s ?? "Standard"}</span>
                     </button>
@@ -195,10 +244,15 @@ function DevicePage() {
                       key={String(s)}
                       type="button"
                       onClick={() => setSim(s)}
-                      className={optionButton(activeSim === s, false)}
+                      aria-pressed={activeSim === s}
+                      className={optionButton(activeSim === s)}
                     >
                       <span className="font-bold">
-                        {s === "esim" ? "eSIM only" : s === "physical" ? "Physical SIM" : "Standard"}
+                        {s === "esim"
+                          ? "eSIM only"
+                          : s === "physical"
+                            ? "Physical SIM"
+                            : "Standard"}
                       </span>
                     </button>
                   ))}
@@ -208,14 +262,30 @@ function DevicePage() {
 
             <div className="flex items-center gap-3">
               <Magnetic>
-                <button
-                  type="button"
-                  disabled={!selected || !inStock}
-                  onClick={() => selected && add(selected.id)}
-                  className="rounded-full bg-primary px-8 py-4 text-sm font-bold tracking-[0.1em] text-ink uppercase transition-transform duration-300 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  {inStock ? "Add to bag" : "Out of stock"}
-                </button>
+                {inStock ? (
+                  <button
+                    type="button"
+                    onClick={() => selected && add(selected.id)}
+                    className="min-h-12 rounded-full bg-primary px-8 py-4 text-sm font-bold tracking-[0.1em] text-ink uppercase transition-transform duration-300"
+                  >
+                    Add to bag
+                  </button>
+                ) : (
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                      `Hi M.tech, is the ${device.name}${
+                        selected
+                          ? ` (${variantOptionsLabel({ condition: selected.condition, storageLabel: selected.storageLabel, simType: selected.simType, modelVariant: selected.modelVariant })})`
+                          : ""
+                      } available?`,
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-12 items-center rounded-full bg-primary px-8 py-4 text-sm font-bold tracking-[0.1em] text-ink uppercase transition-transform duration-300"
+                  >
+                    {selected ? "Ask if it's in stock" : "Ask us for a price"}
+                  </a>
+                )}
               </Magnetic>
               <Link
                 to="/trade-in"
@@ -239,7 +309,8 @@ function DevicePage() {
                 <Wrench className="size-4 text-ink" /> 42-point bench check on every used unit.
               </li>
               <li className="flex items-center gap-3">
-                <ShieldCheck className="size-4 text-ink" /> Paystack-secured payment, receipt by email.
+                <ShieldCheck className="size-4 text-ink" /> Paystack-secured payment, receipt by
+                email.
               </li>
             </ul>
 

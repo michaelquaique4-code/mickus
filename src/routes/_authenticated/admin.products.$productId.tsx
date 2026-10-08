@@ -43,7 +43,10 @@ export const Route = createFileRoute("/_authenticated/admin/products/$productId"
   head: () => ({
     meta: [
       { title: "Product detail | M.tech admin" },
-      { name: "description", content: "Orders, inventory, discounts and delivery for a single product." },
+      {
+        name: "description",
+        content: "Orders, inventory, discounts and delivery for a single product.",
+      },
       { property: "og:title", content: "Product detail | M.tech admin" },
       { property: "og:description", content: "Internal product management console." },
       { property: "og:type", content: "website" },
@@ -114,13 +117,18 @@ function ProductDetailPage() {
   const archive = useServerFn(archiveProductFn);
 
   if (loading) {
-    return <p className="mx-auto max-w-[1400px] px-6 pt-40 text-muted-foreground">Loading product…</p>;
+    return (
+      <p className="mx-auto max-w-[1400px] px-6 pt-40 text-muted-foreground">Loading product…</p>
+    );
   }
   if (!product) {
     return (
       <div className="mx-auto max-w-[1400px] px-6 pb-24 pt-40">
         <p className="text-lg font-extrabold text-ink">Product not found.</p>
-        <Link to="/admin/products" className="mt-4 inline-block text-sm underline underline-offset-4">
+        <Link
+          to="/admin/products"
+          className="mt-4 inline-block text-sm underline underline-offset-4"
+        >
           Back to products
         </Link>
       </div>
@@ -167,7 +175,9 @@ function ProductDetailPage() {
           </button>
           <StatusToggle
             status={product.status}
-            onChange={(s) => run(() => setStatus({ data: { id: product.id, status: s } }), "Status updated.")}
+            onChange={(s) =>
+              run(() => setStatus({ data: { id: product.id, status: s } }), "Status updated.")
+            }
           />
           <OverflowMenu
             onDuplicate={() =>
@@ -200,7 +210,9 @@ function ProductDetailPage() {
                 NEW
               </span>
             ) : null}
-            {tab === t ? <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-full bg-primary" /> : null}
+            {tab === t ? (
+              <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-full bg-primary" />
+            ) : null}
           </button>
         ))}
       </div>
@@ -208,7 +220,9 @@ function ProductDetailPage() {
       <div className="mt-8">
         {tab === "Orders" ? <OrdersTab product={product} run={run} /> : null}
         {tab === "Inventory" ? <InventoryTab product={product} run={run} /> : null}
-        {tab === "Customize Product" ? <CustomizeTab product={product} run={run} publicUrl={publicUrl} /> : null}
+        {tab === "Customize Product" ? (
+          <CustomizeTab product={product} run={run} publicUrl={publicUrl} />
+        ) : null}
         {tab === "Discount Codes" ? <DiscountsTab product={product} run={run} /> : null}
         {tab === "Delivery" ? <DeliveryTab product={product} run={run} /> : null}
         {tab === "After Purchase" ? <AfterPurchaseTab product={product} run={run} /> : null}
@@ -248,7 +262,13 @@ function StatusToggle({
   );
 }
 
-function OverflowMenu({ onDuplicate, onArchive }: { onDuplicate: () => void; onArchive: () => void }) {
+function OverflowMenu({
+  onDuplicate,
+  onArchive,
+}: {
+  onDuplicate: () => void;
+  onArchive: () => void;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <div className="relative">
@@ -299,7 +319,10 @@ function OrdersTab({ product, run }: { product: ProductDetail; run: Run }) {
 
   const orders = product.orders.filter((o) => {
     if (status !== "all" && o.status !== status) return false;
-    if (q && !`${o.customerName} ${o.orderNumber} ${o.email}`.toLowerCase().includes(q.toLowerCase()))
+    if (
+      q &&
+      !`${o.customerName} ${o.orderNumber} ${o.email}`.toLowerCase().includes(q.toLowerCase())
+    )
       return false;
     return true;
   });
@@ -340,7 +363,11 @@ function OrdersTab({ product, run }: { product: ProductDetail; run: Run }) {
               className="w-full rounded-full border border-ink/15 bg-card py-2 pl-9 pr-4 text-sm outline-none focus:border-ink"
             />
           </div>
-          <select value={status} onChange={(e) => setStatus(e.target.value)} className="w-40 rounded-full border border-ink/15 bg-card px-4 py-2 text-sm">
+          <select
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+            className="w-40 rounded-full border border-ink/15 bg-card px-4 py-2 text-sm"
+          >
             <option value="all">All statuses</option>
             {["pending", "processing", "shipped", "delivered", "cancelled"].map((s) => (
               <option key={s} value={s}>
@@ -357,7 +384,9 @@ function OrdersTab({ product, run }: { product: ProductDetail; run: Run }) {
 
         <div className="mt-4 overflow-hidden rounded-[28px] border border-ink/10 bg-card">
           {orders.length === 0 ? (
-            <p className="p-10 text-center text-sm text-muted-foreground">No orders for this product yet.</p>
+            <p className="p-10 text-center text-sm text-muted-foreground">
+              No orders for this product yet.
+            </p>
           ) : (
             orders.map((o) => (
               <button
@@ -402,7 +431,9 @@ function OrdersTab({ product, run }: { product: ProductDetail; run: Run }) {
         <div className="grid grid-cols-2 gap-4">
           <div className="rounded-[28px] bg-ink p-6 text-paper">
             <p className="eyebrow text-primary">Units sold</p>
-            <p className="mt-3 text-4xl font-extrabold tracking-[-0.04em] text-primary">{product.unitsSold}</p>
+            <p className="mt-3 text-4xl font-extrabold tracking-[-0.04em] text-primary">
+              {product.unitsSold}
+            </p>
           </div>
           <div className="rounded-[28px] border border-ink/10 bg-card p-6">
             <p className="eyebrow text-ink">Revenue</p>
@@ -443,7 +474,9 @@ function OrdersTab({ product, run }: { product: ProductDetail; run: Run }) {
                         {i.name}
                         {i.options ? ` · ${i.options}` : ""} × {i.quantity}
                       </span>
-                      <span className="text-muted-foreground">{formatGhs(i.price * i.quantity)}</span>
+                      <span className="text-muted-foreground">
+                        {formatGhs(i.price * i.quantity)}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -476,11 +509,17 @@ function OrdersTab({ product, run }: { product: ProductDetail; run: Run }) {
                   {["Received", "Processing", "Delivered"].map((step, idx) => {
                     const order = ["pending", "processing", "delivered"];
                     const reached =
-                      order.indexOf(selected.status) >= idx || selected.status === "shipped" ? true : idx === 0;
+                      order.indexOf(selected.status) >= idx || selected.status === "shipped"
+                        ? true
+                        : idx === 0;
                     return (
                       <li key={step} className="flex items-center gap-3 text-sm">
-                        <span className={`size-2.5 rounded-full ${reached ? "bg-emerald-500" : "bg-ink/15"}`} />
-                        <span className={reached ? "text-ink" : "text-muted-foreground"}>{step}</span>
+                        <span
+                          className={`size-2.5 rounded-full ${reached ? "bg-emerald-500" : "bg-ink/15"}`}
+                        />
+                        <span className={reached ? "text-ink" : "text-muted-foreground"}>
+                          {step}
+                        </span>
                         <span className="ml-auto text-xs text-muted-foreground">
                           {idx === 0 ? new Date(selected.createdAt).toLocaleString("en-GB") : ""}
                         </span>
@@ -538,14 +577,17 @@ function InventoryTab({ product, run }: { product: ProductDetail; run: Run }) {
   const patch = useServerFn(patchVariant);
   const saveOption = useServerFn(upsertProductOption);
   const deleteOption = useServerFn(removeProductOption);
-  const [optionModal, setOptionModal] = useState<{ id: string | null; name: string; values: string[] } | null>(
-    null,
-  );
+  const [optionModal, setOptionModal] = useState<{
+    id: string | null;
+    name: string;
+    values: string[];
+  } | null>(null);
   const [filter, setFilter] = useState("");
   const [checked, setChecked] = useState<string[]>([]);
 
   const variants = useMemo(
-    () => product.variants.filter((v) => variantLabel(v).toLowerCase().includes(filter.toLowerCase())),
+    () =>
+      product.variants.filter((v) => variantLabel(v).toLowerCase().includes(filter.toLowerCase())),
     [product.variants, filter],
   );
 
@@ -583,7 +625,13 @@ function InventoryTab({ product, run }: { product: ProductDetail; run: Run }) {
                 <button
                   type="button"
                   className="text-ink underline underline-offset-4"
-                  onClick={() => setOptionModal({ id: o.id, name: o.name, values: o.values.length ? o.values : [""] })}
+                  onClick={() =>
+                    setOptionModal({
+                      id: o.id,
+                      name: o.name,
+                      values: o.values.length ? o.values : [""],
+                    })
+                  }
                 >
                   Edit
                 </button>
@@ -668,7 +716,9 @@ function InventoryTab({ product, run }: { product: ProductDetail; run: Run }) {
                       aria-label={`Select ${variantLabel(v)}`}
                       checked={checked.includes(v.id)}
                       onChange={(e) =>
-                        setChecked((c) => (e.target.checked ? [...c, v.id] : c.filter((x) => x !== v.id)))
+                        setChecked((c) =>
+                          e.target.checked ? [...c, v.id] : c.filter((x) => x !== v.id),
+                        )
                       }
                     />
                   </td>
@@ -693,7 +743,9 @@ function InventoryTab({ product, run }: { product: ProductDetail; run: Run }) {
                       <select
                         aria-label="Quantity mode"
                         value={v.unlimitedStock ? "unlimited" : "limited"}
-                        onChange={(e) => save(v.id, { unlimitedStock: e.target.value === "unlimited" })}
+                        onChange={(e) =>
+                          save(v.id, { unlimitedStock: e.target.value === "unlimited" })
+                        }
                         className="rounded-lg border border-ink/15 px-2 py-1"
                       >
                         <option value="unlimited">Unlimited</option>
@@ -721,7 +773,9 @@ function InventoryTab({ product, run }: { product: ProductDetail; run: Run }) {
                       placeholder="Not set"
                       className="w-20 rounded-lg border border-ink/15 px-2 py-1"
                       onBlur={(e) =>
-                        save(v.id, { lowStockThreshold: e.target.value === "" ? null : Number(e.target.value) })
+                        save(v.id, {
+                          lowStockThreshold: e.target.value === "" ? null : Number(e.target.value),
+                        })
                       }
                     />
                   </td>
@@ -734,7 +788,9 @@ function InventoryTab({ product, run }: { product: ProductDetail; run: Run }) {
                         placeholder="Min"
                         className="w-16 rounded-lg border border-ink/15 px-2 py-1"
                         onBlur={(e) =>
-                          save(v.id, { minOrder: e.target.value === "" ? null : Number(e.target.value) })
+                          save(v.id, {
+                            minOrder: e.target.value === "" ? null : Number(e.target.value),
+                          })
                         }
                       />
                       <input
@@ -744,7 +800,9 @@ function InventoryTab({ product, run }: { product: ProductDetail; run: Run }) {
                         placeholder="Max"
                         className="w-16 rounded-lg border border-ink/15 px-2 py-1"
                         onBlur={(e) =>
-                          save(v.id, { maxOrder: e.target.value === "" ? null : Number(e.target.value) })
+                          save(v.id, {
+                            maxOrder: e.target.value === "" ? null : Number(e.target.value),
+                          })
                         }
                       />
                     </div>
@@ -779,7 +837,10 @@ function InventoryTab({ product, run }: { product: ProductDetail; run: Run }) {
       </section>
 
       {optionModal ? (
-        <Modal title={optionModal.id ? "Edit option" : "Add option"} onClose={() => setOptionModal(null)}>
+        <Modal
+          title={optionModal.id ? "Edit option" : "Add option"}
+          onClose={() => setOptionModal(null)}
+        >
           <label className="text-xs font-bold tracking-[0.12em] text-muted-foreground uppercase">
             Option name
           </label>
@@ -889,7 +950,9 @@ function CustomizeTab({
           {images[index]?.url ? (
             <img src={images[index].url} alt={product.name} className="size-full object-cover" />
           ) : (
-            <div className="grid size-full place-items-center text-sm text-muted-foreground">No image</div>
+            <div className="grid size-full place-items-center text-sm text-muted-foreground">
+              No image
+            </div>
           )}
           {images.length > 1 ? (
             <>
@@ -1117,8 +1180,10 @@ function DiscountsTab({ product, run }: { product: ProductDetail; run: Run }) {
                 <div>
                   <p className="font-bold tracking-[-0.01em] text-ink">{d.code}</p>
                   <p className="text-xs text-muted-foreground">
-                    {d.discountType === "fixed" ? formatGhs(d.discountValue) : `${d.discountValue}%`} off ·{" "}
-                    {d.usageCount} used{d.maxClaims ? ` / ${d.maxClaims}` : ""}
+                    {d.discountType === "fixed"
+                      ? formatGhs(d.discountValue)
+                      : `${d.discountValue}%`}{" "}
+                    off · {d.usageCount} used{d.maxClaims ? ` / ${d.maxClaims}` : ""}
                   </p>
                 </div>
                 <div className="flex gap-3 text-xs">
@@ -1159,7 +1224,10 @@ function DiscountsTab({ product, run }: { product: ProductDetail; run: Run }) {
       )}
 
       {draft ? (
-        <Modal title={draft.id ? "Edit discount code" : "New discount code"} onClose={() => setDraft(null)}>
+        <Modal
+          title={draft.id ? "Edit discount code" : "New discount code"}
+          onClose={() => setDraft(null)}
+        >
           <label className="text-xs font-bold tracking-[0.12em] text-muted-foreground uppercase">
             Discount code
           </label>
@@ -1175,7 +1243,9 @@ function DiscountsTab({ product, run }: { product: ProductDetail; run: Run }) {
           <select
             className={`${field} mt-2`}
             value={draft.discountType}
-            onChange={(e) => setDraft({ ...draft, discountType: e.target.value as "fixed" | "percentage" })}
+            onChange={(e) =>
+              setDraft({ ...draft, discountType: e.target.value as "fixed" | "percentage" })
+            }
           >
             <option value="fixed">Fixed amount</option>
             <option value="percentage">Percentage</option>
@@ -1328,9 +1398,11 @@ function DeliveryTab({ product, run }: { product: ProductDetail; run: Run }) {
   const saveSettings = useServerFn(saveAfterPurchase);
   const saveZone = useServerFn(upsertDeliveryZone);
   const deleteZone = useServerFn(removeDeliveryZone);
-  const [editingZone, setEditingZone] = useState<{ id: string | null; name: string; feeGhs: number } | null>(
-    null,
-  );
+  const [editingZone, setEditingZone] = useState<{
+    id: string | null;
+    name: string;
+    feeGhs: number;
+  } | null>(null);
   const s = product.settings;
 
   const persist = (patch: Partial<typeof s>) =>
@@ -1403,7 +1475,9 @@ function DeliveryTab({ product, run }: { product: ProductDetail; run: Run }) {
                   aria-label="Fee"
                   className="w-28 rounded-xl border border-ink/15 px-3 py-2 text-sm"
                   value={editingZone.feeGhs}
-                  onChange={(e) => setEditingZone({ ...editingZone, feeGhs: Number(e.target.value) })}
+                  onChange={(e) =>
+                    setEditingZone({ ...editingZone, feeGhs: Number(e.target.value) })
+                  }
                 />
                 <button
                   type="button"
@@ -1556,7 +1630,10 @@ function AfterPurchaseTab({ product, run }: { product: ProductDetail; run: Run }
       </label>
       <div className="mt-2 flex flex-wrap gap-2">
         {form.emails.map((email) => (
-          <span key={email} className="flex items-center gap-2 rounded-full bg-ink/5 px-3 py-1.5 text-sm text-ink">
+          <span
+            key={email}
+            className="flex items-center gap-2 rounded-full bg-ink/5 px-3 py-1.5 text-sm text-ink"
+          >
             {email}
             {editing ? (
               <button
@@ -1714,8 +1791,15 @@ function PhotoManager({ product, run }: { product: ProductDetail; run: Run }) {
   return (
     <div className="mt-6 border-t border-ink/10 pt-5">
       <div className="flex items-center justify-between">
-        <p className="text-xs font-bold tracking-[0.12em] text-muted-foreground uppercase">Photos</p>
-        <button type="button" className={btn} disabled={busy} onClick={() => inputRef.current?.click()}>
+        <p className="text-xs font-bold tracking-[0.12em] text-muted-foreground uppercase">
+          Photos
+        </p>
+        <button
+          type="button"
+          className={btn}
+          disabled={busy}
+          onClick={() => inputRef.current?.click()}
+        >
           {busy ? "Uploading…" : "Add photos"}
         </button>
         <input
@@ -1730,8 +1814,16 @@ function PhotoManager({ product, run }: { product: ProductDetail; run: Run }) {
       {product.images.length ? (
         <div className="mt-4 grid grid-cols-4 gap-2">
           {product.images.map((img) => (
-            <div key={img.id} className="group relative aspect-square overflow-hidden rounded-xl border border-ink/10">
-              <img src={img.url} alt={img.alt ?? product.name} className="size-full object-cover" loading="lazy" />
+            <div
+              key={img.id}
+              className="group relative aspect-square overflow-hidden rounded-xl border border-ink/10"
+            >
+              <img
+                src={img.url}
+                alt={img.alt ?? product.name}
+                className="size-full object-cover"
+                loading="lazy"
+              />
               <button
                 type="button"
                 aria-label="Remove photo"
@@ -1744,7 +1836,9 @@ function PhotoManager({ product, run }: { product: ProductDetail; run: Run }) {
           ))}
         </div>
       ) : (
-        <p className="mt-3 text-sm text-muted-foreground">No photos yet — add a few to show in the shop.</p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          No photos yet — add a few to show in the shop.
+        </p>
       )}
     </div>
   );

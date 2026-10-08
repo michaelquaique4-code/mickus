@@ -6,6 +6,8 @@ import { lovable } from "@/integrations/lovable";
 import { MtechMark } from "@/components/brand/MtechMark";
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: (search: Record<string, unknown>): { denied?: boolean } =>
+    search.denied === true || search.denied === "true" ? { denied: true } : {},
   head: () => ({
     meta: [
       { title: "Team sign in — M.tech Electronics" },
@@ -19,17 +21,26 @@ export const Route = createFileRoute("/auth")({
   component: AuthPage,
 });
 
+const inputClass =
+  "w-full rounded-2xl border border-paper/20 bg-transparent px-4 py-3 text-sm text-paper placeholder:text-paper/40 outline-none focus:border-primary";
+
 function AuthPage() {
   const navigate = useNavigate();
+  const { denied } = Route.useSearch();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(
+    denied ? "That account doesn't have staff access. Ask an admin to add your role." : null,
+  );
 
   useEffect(() => {
+    // Send people who are already signed in on to the console; the console re-checks their role,
+    // and bounces non-staff back here with ?denied, so skip the redirect in that case to avoid a loop.
+    if (denied) return;
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_IN" && session) navigate({ to: "/admin/recommerce" });
     });
@@ -37,7 +48,7 @@ function AuthPage() {
       if (s.session) navigate({ to: "/admin/recommerce" });
     });
     return () => data.subscription.unsubscribe();
-  }, [navigate]);
+  }, [navigate, denied]);
 
   async function submit() {
     setBusy(true);
@@ -61,11 +72,38 @@ function AuthPage() {
           password,
         });
         if (e) throw e;
+        if (denied) navigate({ to: "/admin/recommerce", search: {} });
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function forgotPassword() {
+    setError(null);
+    setMessage(null);
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+      setError("Type your email above first, then tap “Forgot password?”.");
+      return;
+    }
+    const { error: e } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    if (e) setError(e.message);
+    else setMessage("If that email has an account, a reset link is on its way.");
+  }
+
+  async function google() {
+    setError(null);
+    try {
+      const result = await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: window.location.origin,
+      });
+      if (result?.error) throw result.error;
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Google sign-in failed. Please try again.");
     }
   }
 
@@ -80,14 +118,22 @@ function AuthPage() {
         </h1>
         <p className="mt-3 text-sm text-paper/60">Staff access to the recommerce console.</p>
 
-        <div className="mt-8 space-y-3">
+        <form
+          className="mt-8 space-y-3"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!busy && email && password.length >= 6) void submit();
+          }}
+        >
           {mode === "signup" ? (
             <input
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="Full name"
+              aria-label="Full name"
+              autoComplete="name"
               maxLength={80}
-              className="w-full rounded-2xl border border-paper/20 bg-transparent px-4 py-3 text-sm text-paper placeholder:text-paper/40 outline-none focus:border-primary"
+              className={inputClass}
             />
           ) : null}
           <input
@@ -95,36 +141,55 @@ function AuthPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Email"
+            aria-label="Email"
+            autoComplete="email"
             maxLength={255}
-            className="w-full rounded-2xl border border-paper/20 bg-transparent px-4 py-3 text-sm text-paper placeholder:text-paper/40 outline-none focus:border-primary"
+            className={inputClass}
           />
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Password"
+            aria-label="Password"
+            autoComplete={mode === "signin" ? "current-password" : "new-password"}
             maxLength={100}
-            className="w-full rounded-2xl border border-paper/20 bg-transparent px-4 py-3 text-sm text-paper placeholder:text-paper/40 outline-none focus:border-primary"
+            className={inputClass}
           />
 
-          {error ? <p className="text-sm text-[oklch(0.72_0.17_15)]">{error}</p> : null}
-          {message ? <p className="text-sm text-primary">{message}</p> : null}
+          {error ? (
+            <p role="alert" className="text-sm text-[oklch(0.72_0.17_15)]">
+              {error}
+            </p>
+          ) : null}
+          {message ? (
+            <p role="status" className="text-sm text-primary">
+              {message}
+            </p>
+          ) : null}
 
           <button
-            type="button"
+            type="submit"
             disabled={busy || !email || password.length < 6}
-            onClick={submit}
             className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-ink disabled:opacity-40"
           >
             {busy ? <Loader2 className="size-4 animate-spin" /> : null}
             {mode === "signin" ? "Sign in" : "Create account"}
           </button>
 
+          {mode === "signin" ? (
+            <button
+              type="button"
+              onClick={() => void forgotPassword()}
+              className="min-h-11 w-full text-xs font-semibold tracking-[0.14em] text-paper/60 uppercase hover:text-primary"
+            >
+              Forgot password?
+            </button>
+          ) : null}
+
           <button
             type="button"
-            onClick={() =>
-              lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin })
-            }
+            onClick={() => void google()}
             className="inline-flex w-full items-center justify-center rounded-full border border-paper/25 px-6 py-3 text-sm font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
           >
             Continue with Google
@@ -137,7 +202,7 @@ function AuthPage() {
           >
             {mode === "signin" ? "Need an account?" : "Already have one? Sign in"}
           </button>
-        </div>
+        </form>
       </div>
     </section>
   );

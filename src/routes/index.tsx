@@ -2,12 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { MtechBag, MtechMark } from "@/components/brand/MtechMark";
 import { Reveal, RevealWords } from "@/components/motion/Reveal";
-import { CountUp, Magnetic, Parallax, useScrollY } from "@/components/motion/Parallax";
+import { CountUp, Magnetic, Parallax } from "@/components/motion/Parallax";
 import { Marquee } from "@/components/site/Marquee";
 import { SeriesCard } from "@/components/site/CatalogCards";
 import { SocialEmbed, socialPosts } from "@/components/site/SocialEmbeds";
 import { getSeriesList } from "@/lib/catalog.functions";
-import { INSTAGRAM_URL, TIKTOK_URL } from "@/lib/paystack";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, TIKTOK_HANDLE, TIKTOK_URL } from "@/lib/paystack";
 
 import heroPhone from "@/assets/product-phone-pro.jpg";
 
@@ -28,24 +28,28 @@ export const Route = createFileRoute("/")({
     ],
   }),
   loader: () => getSeriesList(),
-  errorComponent: () => null,
-  component: Index,
+  // A failed catalog fetch must not blank the whole home page, so degrade to an empty "on the bench" list.
+  errorComponent: () => <Index series={[]} />,
+  component: HomePage,
 });
 
-function Index() {
-  const scrollY = useScrollY();
-  const featured = Route.useLoaderData().slice(0, 6);
+function HomePage() {
+  return <Index series={Route.useLoaderData()} />;
+}
 
+function Index({ series }: { series: Awaited<ReturnType<typeof getSeriesList>> }) {
+  const featured = series.slice(0, 6);
 
   return (
     <>
       {/* HERO */}
       <section className="relative overflow-hidden bg-ink pb-24 pt-36 text-paper sm:pt-44">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 top-10 h-[520px] w-[520px] rounded-full bg-primary/20 blur-[120px]"
-          style={{ transform: `translateY(${scrollY * 0.18}px)` }}
-        />
+        <Parallax
+          speed={0.18}
+          className="pointer-events-none absolute -right-24 top-10 h-[520px] w-[520px]"
+        >
+          <div aria-hidden="true" className="size-full rounded-full bg-primary/20 blur-[120px]" />
+        </Parallax>
         <MtechMark
           aria-hidden="true"
           className="pointer-events-none absolute -left-10 bottom-[-60px] h-[420px] w-auto text-paper/[0.04]"
@@ -54,7 +58,7 @@ function Index() {
         <div className="relative mx-auto grid w-full max-w-[1400px] gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>
             <Reveal className="flex items-center gap-3" delay={80}>
-              <span className="sticker">Mickus Tech Electrons</span>
+              <span className="sticker">Mickus Tech Electronics</span>
               <span className="text-xs tracking-[0.2em] text-paper/60 uppercase">
                 Delivery only · Nationwide
               </span>
@@ -199,7 +203,9 @@ function Index() {
                 ].map((s, i) => (
                   <Reveal key={s.n} delay={i * 110} from="right">
                     <div className="flex items-start gap-4 rounded-3xl bg-ink/8 px-5 py-4 backdrop-blur-sm">
-                      <span className="text-sm font-extrabold tracking-[-0.02em] text-ink/45">{s.n}</span>
+                      <span className="text-sm font-extrabold tracking-[-0.02em] text-ink/45">
+                        {s.n}
+                      </span>
                       <div>
                         <p className="text-base font-extrabold tracking-[-0.03em]">{s.t}</p>
                         <p className="mt-1 text-sm text-ink/70">{s.b}</p>
@@ -233,6 +239,15 @@ function Index() {
           ))}
         </div>
 
+        {featured.length === 0 ? (
+          <p className="mt-10 text-muted-foreground">
+            The bench is being restocked.{" "}
+            <Link to="/contact" className="underline">
+              Ask us
+            </Link>{" "}
+            what's coming in.
+          </p>
+        ) : null}
       </section>
 
       {/* NUMBERS */}
@@ -264,7 +279,7 @@ function Index() {
           <div>
             <p className="eyebrow text-muted-foreground">Straight from the bench</p>
             <h2 className="display-lg mt-3 text-[clamp(1.75rem,4vw,3rem)] text-ink">
-              Live from TikTok &amp; Instagram
+              On TikTok &amp; Instagram
             </h2>
           </div>
           <div className="flex gap-4 text-sm font-semibold text-ink">
@@ -287,20 +302,60 @@ function Index() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {socialPosts.slice(0, 4).map((post, i) => (
-            <Reveal
-              key={post.url}
-              delay={i * 90}
-              className={i % 2 === 1 ? "lg:translate-y-8" : undefined}
-            >
-              <div className="overflow-hidden rounded-[28px] border border-ink/10 bg-card p-3">
-                <SocialEmbed post={post} />
-                <p className="px-1 py-3 text-sm text-muted-foreground">{post.caption}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        {socialPosts.length > 0 ? (
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {socialPosts.slice(0, 4).map((post, i) => (
+              <Reveal
+                key={post.url}
+                delay={i * 90}
+                className={i % 2 === 1 ? "lg:translate-y-8" : undefined}
+              >
+                <div className="overflow-hidden rounded-[28px] border border-ink/10 bg-card p-3">
+                  <SocialEmbed post={post} />
+                  <p className="px-1 py-3 text-sm text-muted-foreground">{post.caption}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {[
+              {
+                name: "TikTok",
+                handle: `@${TIKTOK_HANDLE}`,
+                url: TIKTOK_URL,
+                body: "Unboxings, grading tests and delivery runs — the bench, on video.",
+                tone: "bg-ink text-paper",
+              },
+              {
+                name: "Instagram",
+                handle: `@${INSTAGRAM_HANDLE}`,
+                url: INSTAGRAM_URL,
+                body: "Real photos of the exact units we have in right now.",
+                tone: "bg-primary text-ink",
+              },
+            ].map((card, i) => (
+              <Reveal key={card.name} delay={i * 100}>
+                <a
+                  href={card.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`group flex min-h-48 flex-col justify-between rounded-[32px] p-8 ${card.tone}`}
+                >
+                  <div>
+                    <p className="eyebrow opacity-70">{card.name}</p>
+                    <p className="mt-3 text-3xl font-extrabold tracking-[-0.04em]">{card.handle}</p>
+                    <p className="mt-3 max-w-sm text-base opacity-80">{card.body}</p>
+                  </div>
+                  <span className="mt-8 inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] uppercase">
+                    Follow
+                    <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" />
+                  </span>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+        )}
       </section>
     </>
   );

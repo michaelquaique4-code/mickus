@@ -1,0 +1,872 @@
+{
+  "generated": "2026-10-08",
+  "tradein_source": "https://www.apple.com/shop/browse/overlay/tradein_landing/iphone_values",
+  "models": [
+    {
+      "name": "iPhone 11",
+      "slug": "iphone-11",
+      "series": "iPhone 11",
+      "line": "iPhone",
+      "release_date": "2019-09-20",
+      "year": 2019,
+      "storages_gb": [
+        64,
+        128,
+        256
+      ],
+      "colors": [
+        "Purple",
+        "Yellow",
+        "Green",
+        "Black",
+        "White",
+        "(PRODUCT)RED"
+      ],
+      "display": "6.1\" Liquid Retina HD",
+      "chip": "A13 Bionic",
+      "us_launch_price_usd": 699,
+      "apple_tradein_usd": 100,
+      "image": "/catalogue/apple/iphone-11.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 11 Pro",
+      "slug": "iphone-11-pro",
+      "series": "iPhone 11",
+      "line": "iPhone",
+      "release_date": "2019-09-20",
+      "year": 2019,
+      "storages_gb": [
+        64,
+        256,
+        512
+      ],
+      "colors": [
+        "Midnight Green",
+        "Space Gray",
+        "Silver",
+        "Gold"
+      ],
+      "display": "5.8\" Super Retina XDR",
+      "chip": "A13 Bionic",
+      "us_launch_price_usd": 999,
+      "apple_tradein_usd": 125,
+      "image": "/catalogue/apple/iphone-11-pro.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 11 Pro Max",
+      "slug": "iphone-11-pro-max",
+      "series": "iPhone 11",
+      "line": "iPhone",
+      "release_date": "2019-09-20",
+      "year": 2019,
+      "storages_gb": [
+        64,
+        256,
+        512
+      ],
+      "colors": [
+        "Midnight Green",
+        "Space Gray",
+        "Silver",
+        "Gold"
+      ],
+      "display": "6.5\" Super Retina XDR",
+      "chip": "A13 Bionic",
+      "us_launch_price_usd": 1099,
+      "apple_tradein_usd": 140,
+      "image": "/catalogue/apple/iphone-11-pro-max.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone SE (2nd generation)",
+      "slug": "iphone-se-2nd-generation",
+      "series": "iPhone SE",
+      "line": "iPhone",
+      "release_date": "2020-04-24",
+      "year": 2020,
+      "storages_gb": [
+        64,
+        128,
+        256
+      ],
+      "colors": [
+        "Black",
+        "White",
+        "(PRODUCT)RED"
+      ],
+      "display": "4.7\" Retina HD",
+      "chip": "A13 Bionic",
+      "us_launch_price_usd": 399,
+      "apple_tradein_usd": 40,
+      "image": "/catalogue/apple/iphone-se-2nd-generation.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 12 mini",
+      "slug": "iphone-12-mini",
+      "series": "iPhone 12",
+      "line": "iPhone",
+      "release_date": "2020-11-13",
+      "year": 2020,
+      "storages_gb": [
+        64,
+        128,
+        256
+      ],
+      "colors": [
+        "Black",
+        "White",
+        "(PRODUCT)RED",
+        "Green",
+        "Blue",
+        "Purple"
+      ],
+      "display": "5.4\" Super Retina XDR",
+      "chip": "A14 Bionic",
+      "us_launch_price_usd": 699,
+      "apple_tradein_usd": 80,
+      "image": "/catalogue/apple/iphone-12-mini.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 12",
+      "slug": "iphone-12",
+      "series": "iPhone 12",
+      "line": "iPhone",
+      "release_date": "2020-10-23",
+      "year": 2020,
+      "storages_gb": [
+        64,
+        128,
+        256
+      ],
+      "colors": [
+        "Black",
+        "White",
+        "(PRODUCT)RED",
+        "Green",
+        "Blue",
+        "Purple"
+      ],
+      "display": "6.1\" Super Retina XDR",
+      "chip": "A14 Bionic",
+      "us_launch_price_usd": 799,
+      "apple_tradein_usd": 120,
+      "image": "/catalogue/apple/iphone-12.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 12 Pro",
+      "slug": "iphone-12-pro",
+      "series": "iPhone 12",
+      "line": "iPhone",
+      "release_date": "2020-10-23",
+      "year": 2020,
+      "storages_gb": [
+        128,
+        256,
+        512
+      ],
+      "colors": [
+        "Graphite",
+        "Silver",
+        "Gold",
+        "Pacific Blue"
+      ],
+      "display": "6.1\" Super Retina XDR",
+      "chip": "A14 Bionic",
+      "us_launch_price_usd": 999,
+      "apple_tradein_usd": 165,
+      "image": "/catalogue/apple/iphone-12-pro.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 12 Pro Max",
+      "slug": "iphone-12-pro-max",
+      "series": "iPhone 12",
+      "line": "iPhone",
+      "release_date": "2020-11-13",
+      "year": 2020,
+      "storages_gb": [
+        128,
+        256,
+        512
+      ],
+      "colors": [
+        "Graphite",
+        "Silver",
+        "Gold",
+        "Pacific Blue"
+      ],
+      "display": "6.7\" Super Retina XDR",
+      "chip": "A14 Bionic",
+      "us_launch_price_usd": 1099,
+      "apple_tradein_usd": 210,
+      "image": "/catalogue/apple/iphone-12-pro-max.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 13 mini",
+      "slug": "iphone-13-mini",
+      "series": "iPhone 13",
+      "line": "iPhone",
+      "release_date": "2021-09-24",
+      "year": 2021,
+      "storages_gb": [
+        128,
+        256,
+        512
+      ],
+      "colors": [
+        "Pink",
+        "Blue",
+        "Midnight",
+        "Starlight",
+        "(PRODUCT)RED",
+        "Green"
+      ],
+      "display": "5.4\" Super Retina XDR",
+      "chip": "A15 Bionic",
+      "us_launch_price_usd": 699,
+      "apple_tradein_usd": 145,
+      "image": "/catalogue/apple/iphone-13-mini.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 13",
+      "slug": "iphone-13",
+      "series": "iPhone 13",
+      "line": "iPhone",
+      "release_date": "2021-09-24",
+      "year": 2021,
+      "storages_gb": [
+        128,
+        256,
+        512
+      ],
+      "colors": [
+        "Pink",
+        "Blue",
+        "Midnight",
+        "Starlight",
+        "(PRODUCT)RED",
+        "Green"
+      ],
+      "display": "6.1\" Super Retina XDR",
+      "chip": "A15 Bionic",
+      "us_launch_price_usd": 799,
+      "apple_tradein_usd": 175,
+      "image": "/catalogue/apple/iphone-13.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 13 Pro",
+      "slug": "iphone-13-pro",
+      "series": "iPhone 13",
+      "line": "iPhone",
+      "release_date": "2021-09-24",
+      "year": 2021,
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Sierra Blue",
+        "Graphite",
+        "Gold",
+        "Silver",
+        "Alpine Green"
+      ],
+      "display": "6.1\" Super Retina XDR ProMotion",
+      "chip": "A15 Bionic",
+      "us_launch_price_usd": 999,
+      "apple_tradein_usd": 255,
+      "image": "/catalogue/apple/iphone-13-pro.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 13 Pro Max",
+      "slug": "iphone-13-pro-max",
+      "series": "iPhone 13",
+      "line": "iPhone",
+      "release_date": "2021-09-24",
+      "year": 2021,
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Sierra Blue",
+        "Graphite",
+        "Gold",
+        "Silver",
+        "Alpine Green"
+      ],
+      "display": "6.7\" Super Retina XDR ProMotion",
+      "chip": "A15 Bionic",
+      "us_launch_price_usd": 1099,
+      "apple_tradein_usd": 320,
+      "image": "/catalogue/apple/iphone-13-pro-max.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone SE (3rd generation)",
+      "slug": "iphone-se-3rd-generation",
+      "series": "iPhone SE",
+      "line": "iPhone",
+      "release_date": "2022-03-18",
+      "year": 2022,
+      "storages_gb": [
+        64,
+        128,
+        256
+      ],
+      "colors": [
+        "Midnight",
+        "Starlight",
+        "(PRODUCT)RED"
+      ],
+      "display": "4.7\" Retina HD",
+      "chip": "A15 Bionic",
+      "us_launch_price_usd": 429,
+      "apple_tradein_usd": 75,
+      "image": "/catalogue/apple/iphone-se-3rd-generation.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 14",
+      "slug": "iphone-14",
+      "series": "iPhone 14",
+      "line": "iPhone",
+      "release_date": "2022-09-16",
+      "year": 2022,
+      "storages_gb": [
+        128,
+        256,
+        512
+      ],
+      "colors": [
+        "Blue",
+        "Purple",
+        "Midnight",
+        "Starlight",
+        "(PRODUCT)RED",
+        "Yellow"
+      ],
+      "display": "6.1\" Super Retina XDR",
+      "chip": "A15 Bionic",
+      "us_launch_price_usd": 799,
+      "apple_tradein_usd": 195,
+      "image": "/catalogue/apple/iphone-14.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 14 Plus",
+      "slug": "iphone-14-plus",
+      "series": "iPhone 14",
+      "line": "iPhone",
+      "release_date": "2022-10-07",
+      "year": 2022,
+      "storages_gb": [
+        128,
+        256,
+        512
+      ],
+      "colors": [
+        "Blue",
+        "Purple",
+        "Midnight",
+        "Starlight",
+        "(PRODUCT)RED",
+        "Yellow"
+      ],
+      "display": "6.7\" Super Retina XDR",
+      "chip": "A15 Bionic",
+      "us_launch_price_usd": 899,
+      "apple_tradein_usd": 210,
+      "image": "/catalogue/apple/iphone-14-plus.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 14 Pro",
+      "slug": "iphone-14-pro",
+      "series": "iPhone 14",
+      "line": "iPhone",
+      "release_date": "2022-09-16",
+      "year": 2022,
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Deep Purple",
+        "Gold",
+        "Silver",
+        "Space Black"
+      ],
+      "display": "6.1\" Super Retina XDR ProMotion",
+      "chip": "A16 Bionic",
+      "us_launch_price_usd": 999,
+      "apple_tradein_usd": 285,
+      "image": "/catalogue/apple/iphone-14-pro.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 14 Pro Max",
+      "slug": "iphone-14-pro-max",
+      "series": "iPhone 14",
+      "line": "iPhone",
+      "release_date": "2022-09-16",
+      "year": 2022,
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Deep Purple",
+        "Gold",
+        "Silver",
+        "Space Black"
+      ],
+      "display": "6.7\" Super Retina XDR ProMotion",
+      "chip": "A16 Bionic",
+      "us_launch_price_usd": 1099,
+      "apple_tradein_usd": 360,
+      "image": "/catalogue/apple/iphone-14-pro-max.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 15",
+      "slug": "iphone-15",
+      "series": "iPhone 15",
+      "line": "iPhone",
+      "release_date": "2023-09-22",
+      "year": 2023,
+      "storages_gb": [
+        128,
+        256,
+        512
+      ],
+      "colors": [
+        "Pink",
+        "Yellow",
+        "Green",
+        "Blue",
+        "Black"
+      ],
+      "display": "6.1\" Super Retina XDR",
+      "chip": "A16 Bionic",
+      "us_launch_price_usd": 799,
+      "apple_tradein_usd": 305,
+      "image": "/catalogue/apple/iphone-15.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 15 Plus",
+      "slug": "iphone-15-plus",
+      "series": "iPhone 15",
+      "line": "iPhone",
+      "release_date": "2023-09-22",
+      "year": 2023,
+      "storages_gb": [
+        128,
+        256,
+        512
+      ],
+      "colors": [
+        "Pink",
+        "Yellow",
+        "Green",
+        "Blue",
+        "Black"
+      ],
+      "display": "6.7\" Super Retina XDR",
+      "chip": "A16 Bionic",
+      "us_launch_price_usd": 899,
+      "apple_tradein_usd": 315,
+      "image": "/catalogue/apple/iphone-15-plus.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 15 Pro",
+      "slug": "iphone-15-pro",
+      "series": "iPhone 15",
+      "line": "iPhone",
+      "release_date": "2023-09-22",
+      "year": 2023,
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Natural Titanium",
+        "Blue Titanium",
+        "White Titanium",
+        "Black Titanium"
+      ],
+      "display": "6.1\" Super Retina XDR ProMotion",
+      "chip": "A17 Pro",
+      "us_launch_price_usd": 999,
+      "apple_tradein_usd": 370,
+      "image": "/catalogue/apple/iphone-15-pro.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 15 Pro Max",
+      "slug": "iphone-15-pro-max",
+      "series": "iPhone 15",
+      "line": "iPhone",
+      "release_date": "2023-09-22",
+      "year": 2023,
+      "storages_gb": [
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Natural Titanium",
+        "Blue Titanium",
+        "White Titanium",
+        "Black Titanium"
+      ],
+      "display": "6.7\" Super Retina XDR ProMotion",
+      "chip": "A17 Pro",
+      "us_launch_price_usd": 1199,
+      "apple_tradein_usd": 455,
+      "image": "/catalogue/apple/iphone-15-pro-max.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 16e",
+      "slug": "iphone-16e",
+      "series": "iPhone 16",
+      "line": "iPhone",
+      "release_date": "2025-02-28",
+      "year": 2025,
+      "storages_gb": [
+        128,
+        256,
+        512
+      ],
+      "colors": [
+        "Black",
+        "White"
+      ],
+      "display": "6.1\" Super Retina XDR",
+      "chip": "A18",
+      "us_launch_price_usd": 599,
+      "apple_tradein_usd": 270,
+      "image": "/catalogue/apple/iphone-16e.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 16",
+      "slug": "iphone-16",
+      "series": "iPhone 16",
+      "line": "iPhone",
+      "release_date": "2024-09-20",
+      "year": 2024,
+      "storages_gb": [
+        128,
+        256,
+        512
+      ],
+      "colors": [
+        "Black",
+        "White",
+        "Pink",
+        "Teal",
+        "Ultramarine"
+      ],
+      "display": "6.1\" Super Retina XDR",
+      "chip": "A18",
+      "us_launch_price_usd": 799,
+      "apple_tradein_usd": 430,
+      "image": "/catalogue/apple/iphone-16.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 16 Plus",
+      "slug": "iphone-16-plus",
+      "series": "iPhone 16",
+      "line": "iPhone",
+      "release_date": "2024-09-20",
+      "year": 2024,
+      "storages_gb": [
+        128,
+        256,
+        512
+      ],
+      "colors": [
+        "Black",
+        "White",
+        "Pink",
+        "Teal",
+        "Ultramarine"
+      ],
+      "display": "6.7\" Super Retina XDR",
+      "chip": "A18",
+      "us_launch_price_usd": 899,
+      "apple_tradein_usd": 430,
+      "image": "/catalogue/apple/iphone-16-plus.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 16 Pro",
+      "slug": "iphone-16-pro",
+      "series": "iPhone 16",
+      "line": "iPhone",
+      "release_date": "2024-09-20",
+      "year": 2024,
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Black Titanium",
+        "White Titanium",
+        "Natural Titanium",
+        "Desert Titanium"
+      ],
+      "display": "6.3\" Super Retina XDR ProMotion",
+      "chip": "A18 Pro",
+      "us_launch_price_usd": 999,
+      "apple_tradein_usd": 510,
+      "image": "/catalogue/apple/iphone-16-pro.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 16 Pro Max",
+      "slug": "iphone-16-pro-max",
+      "series": "iPhone 16",
+      "line": "iPhone",
+      "release_date": "2024-09-20",
+      "year": 2024,
+      "storages_gb": [
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Black Titanium",
+        "White Titanium",
+        "Natural Titanium",
+        "Desert Titanium"
+      ],
+      "display": "6.9\" Super Retina XDR ProMotion",
+      "chip": "A18 Pro",
+      "us_launch_price_usd": 1199,
+      "apple_tradein_usd": 610,
+      "image": "/catalogue/apple/iphone-16-pro-max.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 17e",
+      "slug": "iphone-17e",
+      "series": "iPhone 17",
+      "line": "iPhone",
+      "release_date": "2026-03-11",
+      "year": 2026,
+      "storages_gb": [
+        256,
+        512
+      ],
+      "colors": [],
+      "display": null,
+      "chip": null,
+      "us_launch_price_usd": null,
+      "apple_tradein_usd": null,
+      "image": "/catalogue/apple/iphone-17e.webp",
+      "source": "apple.com compare page lists 256GB and 512GB; colours, display, chip and price not verified"
+    },
+    {
+      "name": "iPhone 17",
+      "slug": "iphone-17",
+      "series": "iPhone 17",
+      "line": "iPhone",
+      "release_date": "2025-09-19",
+      "year": 2025,
+      "storages_gb": [
+        256,
+        512
+      ],
+      "colors": [
+        "Black",
+        "White",
+        "Mist Blue",
+        "Sage",
+        "Lavender"
+      ],
+      "display": "6.3\" Super Retina XDR ProMotion",
+      "chip": "A19",
+      "us_launch_price_usd": 799,
+      "apple_tradein_usd": 585,
+      "image": "/catalogue/apple/iphone-17.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone Air",
+      "slug": "iphone-air",
+      "series": "iPhone 17",
+      "line": "iPhone",
+      "release_date": "2025-09-19",
+      "year": 2025,
+      "storages_gb": [
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Space Black",
+        "Cloud White",
+        "Light Gold",
+        "Sky Blue"
+      ],
+      "display": "6.5\" Super Retina XDR ProMotion",
+      "chip": "A19 Pro",
+      "us_launch_price_usd": 999,
+      "apple_tradein_usd": 585,
+      "image": "/catalogue/apple/iphone-air.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 17 Pro",
+      "slug": "iphone-17-pro",
+      "series": "iPhone 17",
+      "line": "iPhone",
+      "release_date": "2025-09-19",
+      "year": 2025,
+      "storages_gb": [
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Silver",
+        "Cosmic Orange",
+        "Deep Blue"
+      ],
+      "display": "6.3\" Super Retina XDR ProMotion",
+      "chip": "A19 Pro",
+      "us_launch_price_usd": 1099,
+      "apple_tradein_usd": 785,
+      "image": "/catalogue/apple/iphone-17-pro.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 17 Pro Max",
+      "slug": "iphone-17-pro-max",
+      "series": "iPhone 17",
+      "line": "iPhone",
+      "release_date": "2025-09-19",
+      "year": 2025,
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Silver",
+        "Cosmic Orange",
+        "Deep Blue"
+      ],
+      "display": "6.9\" Super Retina XDR ProMotion",
+      "chip": "A19 Pro",
+      "us_launch_price_usd": 1199,
+      "apple_tradein_usd": 885,
+      "image": "/catalogue/apple/iphone-17-pro-max.webp",
+      "source": "from_memory"
+    },
+    {
+      "name": "iPhone 18 Pro",
+      "slug": "iphone-18-pro",
+      "series": "iPhone 18",
+      "line": "iPhone",
+      "release_date": "2026-09-25",
+      "year": 2026,
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Black",
+        "Silver",
+        "Glacier",
+        "Burgundy"
+      ],
+      "display": "6.3\" all-screen OLED",
+      "chip": "A20 Pro",
+      "us_launch_price_usd": 1199,
+      "apple_tradein_usd": null,
+      "image": "/catalogue/apple/iphone-18-pro.webp",
+      "source": "Apple product pages (apple.com) (specs page; $1,199 from Apple's financing footnote); release date approximate"
+    },
+    {
+      "name": "iPhone 18 Pro Max",
+      "slug": "iphone-18-pro-max",
+      "series": "iPhone 18",
+      "line": "iPhone",
+      "release_date": "2026-09-25",
+      "year": 2026,
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Black",
+        "Silver",
+        "Glacier",
+        "Burgundy"
+      ],
+      "display": "6.9\" all-screen OLED",
+      "chip": "A20 Pro",
+      "us_launch_price_usd": null,
+      "apple_tradein_usd": null,
+      "image": "/catalogue/apple/iphone-18-pro-max.webp",
+      "source": "Apple product pages (apple.com) (specs page); US price not shown; release date approximate"
+    },
+    {
+      "name": "iPhone Duo",
+      "slug": "iphone-duo",
+      "series": "iPhone 18",
+      "line": "iPhone",
+      "release_date": "2026-09-25",
+      "year": 2026,
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Night Sky",
+        "Star White"
+      ],
+      "display": "7.6\" inner / 5.4\" outer foldable OLED",
+      "chip": "A20 Pro",
+      "us_launch_price_usd": null,
+      "apple_tradein_usd": null,
+      "image": "/catalogue/apple/iphone-duo.webp",
+      "source": "Apple product pages (apple.com) (specs page); foldable; US price not shown; release date approximate"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { imageFit } from "@/lib/image-fit";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -88,6 +89,7 @@ function SignInView() {
         });
         if (e) throw e;
         if (optIn) {
+          // The account already exists at this point, so a failed opt-in must not read as a failed sign-up.
           await subscribe({
             data: {
               email: form.email.trim(),
@@ -95,9 +97,10 @@ function SignInView() {
               fullName: form.name.trim() || null,
               source: "signup",
             },
-          });
+          }).catch(() => undefined);
         }
-        if (!data.session) setNotice("Check your inbox to confirm your email, then come back here.");
+        if (!data.session)
+          setNotice("Check your inbox to confirm your email, then come back here.");
       } else {
         const { error: e } = await supabase.auth.signInWithPassword({
           email: form.email.trim(),
@@ -110,6 +113,20 @@ function SignInView() {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function forgotPassword() {
+    setError(null);
+    setNotice(null);
+    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
+      setError("Type your email above first, then tap “Forgot password?”.");
+      return;
+    }
+    const { error: e } = await supabase.auth.resetPasswordForEmail(form.email.trim(), {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    if (e) setError(e.message);
+    else setNotice("If that email has an account, a reset link is on its way.");
   }
 
   return (
@@ -142,13 +159,20 @@ function SignInView() {
             {mode === "signup" ? "Create your account" : "Welcome back"}
           </h2>
 
-          <div className="mt-6 space-y-3">
+          <form
+            className="mt-6 space-y-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!busy && form.email && form.password.length >= 6) void submit();
+            }}
+          >
             {mode === "signup" ? (
               <>
                 <input
                   className={field}
                   placeholder="Full name"
                   aria-label="Full name"
+                  autoComplete="name"
                   maxLength={80}
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -157,6 +181,9 @@ function SignInView() {
                   className={field}
                   placeholder="Phone number"
                   aria-label="Phone number"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   maxLength={24}
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -168,6 +195,7 @@ function SignInView() {
               type="email"
               placeholder="Email"
               aria-label="Email"
+              autoComplete="email"
               maxLength={160}
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -177,6 +205,7 @@ function SignInView() {
               type="password"
               placeholder="Password"
               aria-label="Password"
+              autoComplete={mode === "signup" ? "new-password" : "current-password"}
               maxLength={100}
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
@@ -196,18 +225,35 @@ function SignInView() {
               </label>
             ) : null}
 
-            {error ? <p className="text-sm text-[oklch(0.72_0.17_15)]">{error}</p> : null}
-            {notice ? <p className="text-sm text-primary">{notice}</p> : null}
+            {error ? (
+              <p role="alert" className="text-sm text-[oklch(0.72_0.17_15)]">
+                {error}
+              </p>
+            ) : null}
+            {notice ? (
+              <p role="status" className="text-sm text-primary">
+                {notice}
+              </p>
+            ) : null}
 
             <button
-              type="button"
+              type="submit"
               disabled={busy || !form.email || form.password.length < 6}
-              onClick={() => void submit()}
               className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary py-4 text-sm font-bold tracking-[0.12em] text-ink uppercase transition-transform duration-300 hover:scale-[1.02] disabled:opacity-40"
             >
               {busy ? <Loader2 className="size-4 animate-spin" /> : null}
               {mode === "signup" ? "Create account" : "Sign in"}
             </button>
+
+            {mode === "signin" ? (
+              <button
+                type="button"
+                onClick={() => void forgotPassword()}
+                className="min-h-11 w-full text-xs font-semibold tracking-[0.14em] text-paper/60 uppercase hover:text-primary"
+              >
+                Forgot password?
+              </button>
+            ) : null}
 
             <button
               type="button"
@@ -226,9 +272,11 @@ function SignInView() {
               onClick={() => setMode(mode === "signup" ? "signin" : "signup")}
               className="w-full pt-2 text-xs font-semibold tracking-[0.14em] text-paper/50 uppercase hover:text-primary"
             >
-              {mode === "signup" ? "Already have an account? Sign in" : "New here? Create an account"}
+              {mode === "signup"
+                ? "Already have an account? Sign in"
+                : "New here? Create an account"}
             </button>
-          </div>
+          </form>
         </div>
       </Reveal>
     </div>
@@ -245,13 +293,17 @@ function OrdersView({ email }: { email: string }) {
   const orders = useQuery({ queryKey: ["my-orders"], queryFn: () => fetchOrders() });
 
   const optIn = useMutation({
-    mutationFn: () =>
-      subscribe({ data: { email, phone: null, fullName: null, source: "footer" } }),
+    mutationFn: () => subscribe({ data: { email, phone: null, fullName: null, source: "footer" } }),
     onSuccess: () => toast.success("You're on the list — we'll keep you posted."),
   });
 
   const money = useMemo(
-    () => new Intl.NumberFormat("en-GH", { style: "currency", currency: "GHS", maximumFractionDigits: 0 }),
+    () =>
+      new Intl.NumberFormat("en-GH", {
+        style: "currency",
+        currency: "GHS",
+        maximumFractionDigits: 0,
+      }),
     [],
   );
 
@@ -292,6 +344,25 @@ function OrdersView({ email }: { email: string }) {
       {orders.isLoading ? (
         <div className="mt-16 grid place-items-center">
           <Loader2 className="size-5 animate-spin text-ink/40" />
+        </div>
+      ) : orders.isError ? (
+        <div
+          role="alert"
+          className="mt-12 rounded-[32px] border border-ink/10 bg-card p-10 text-center"
+        >
+          <h2 className="text-xl font-extrabold tracking-[-0.03em] text-ink">
+            We couldn't load your orders
+          </h2>
+          <p className="mx-auto mt-3 max-w-sm text-sm text-muted-foreground">
+            Your orders are safe — this is just a connection hiccup.
+          </p>
+          <button
+            type="button"
+            onClick={() => void orders.refetch()}
+            className="mt-6 rounded-full bg-ink px-6 py-3 text-xs font-bold tracking-[0.12em] text-paper uppercase"
+          >
+            Try again
+          </button>
         </div>
       ) : list.length === 0 ? (
         <div className="mt-12 rounded-[32px] border border-ink/10 bg-card p-10 text-center">
@@ -363,7 +434,7 @@ function OrdersView({ email }: { email: string }) {
                         <img
                           src={it.imageUrl}
                           alt=""
-                          className="size-12 rounded-xl object-cover"
+                          className={`size-12 rounded-xl bg-muted ${imageFit(it.imageUrl, "p-0.5")}`}
                           loading="lazy"
                         />
                       ) : (

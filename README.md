@@ -14,11 +14,37 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Needs Node.js 20+ and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
+cp .env.example .env   # then fill in the values
 npm run dev
 ```
+
+Checks to run before every deploy:
+
+```sh
+npx tsc --noEmit && npm run lint && npm run build
+```
+
+## Configuration
+
+See `.env.example`. The server needs `SUPABASE_SERVICE_ROLE_KEY`, `PAYSTACK_SECRET_KEY` and
+`LOVABLE_API_KEY`; `SITE_URL` is optional (it sets the Paystack return address).
+
+## Payments (Paystack)
+
+- Set the webhook URL in the Paystack dashboard to `https://<your-domain>/api/public/paystack-webhook`.
+  It confirms payments even if the customer closes the tab before returning to the site.
+- Delivery is a flat fee set by `DELIVERY_FEE_GHS` in `src/lib/catalog-types.ts`; it is shown in the
+  bag and charged at checkout.
+
+## Database
+
+Migrations live in `supabase/migrations`. Apply new ones to your Supabase project before deploying
+code that depends on them.
+
+## Open work
+
+See `CHECKLIST.md`.

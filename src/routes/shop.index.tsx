@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { RouteError } from "@/components/site/RouteError";
 import { Reveal } from "@/components/motion/Reveal";
 import { SeriesCard } from "@/components/site/CatalogCards";
 import { getSeriesList } from "@/lib/catalog.functions";
@@ -12,7 +13,10 @@ export const Route = createFileRoute("/shop/")({
         content:
           "Browse every series we stock — iPhone 17 down to XR, Apple Watch, iPad and PlayStation 5. Brand new and UK used, priced in cedis and delivered.",
       },
-      { property: "og:title", content: "Shop iPhone, Apple Watch, iPad & PS5 | M.tech Electronics" },
+      {
+        property: "og:title",
+        content: "Shop iPhone, Apple Watch, iPad & PS5 | M.tech Electronics",
+      },
       {
         property: "og:description",
         content: "Every series on the bench, priced in cedis. Brand new and UK used.",
@@ -23,11 +27,7 @@ export const Route = createFileRoute("/shop/")({
   }),
   loader: () => getSeriesList(),
   errorComponent: () => (
-    <div className="mx-auto max-w-2xl px-6 py-40 text-center">
-      <p className="text-lg text-muted-foreground">
-        The catalog didn't load. Refresh and it usually sorts itself out.
-      </p>
-    </div>
+    <RouteError message="The catalog didn't load. Check your connection and try again." />
   ),
   component: ShopPage,
 });
@@ -58,7 +58,10 @@ function ShopPage() {
 
       {series.length === 0 ? (
         <p className="mt-16 text-center text-muted-foreground">
-          The catalog is being restocked. <Link to="/contact" className="underline">Talk to us</Link>{" "}
+          The catalog is being restocked.{" "}
+          <Link to="/contact" className="underline">
+            Talk to us
+          </Link>{" "}
           and we'll source it.
         </p>
       ) : null}

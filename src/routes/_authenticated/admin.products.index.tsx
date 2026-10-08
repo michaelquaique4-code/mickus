@@ -10,7 +10,10 @@ export const Route = createFileRoute("/_authenticated/admin/products/")({
   head: () => ({
     meta: [
       { title: "Products | M.tech admin" },
-      { name: "description", content: "Manage M.tech product listings, variants, stock and orders." },
+      {
+        name: "description",
+        content: "Manage M.tech product listings, variants, stock and orders.",
+      },
       { property: "og:title", content: "Products | M.tech admin" },
       { property: "og:description", content: "Internal product management console." },
       { property: "og:type", content: "website" },
@@ -57,7 +60,8 @@ function ProductsPage() {
         if (statusFilter !== "all" && p.status !== statusFilter) return false;
         if (category !== "all" && p.seriesName !== category) return false;
         if (stockFilter !== "all" && p.stockStatus !== stockFilter) return false;
-        if (query && !`${p.name} ${p.seriesName}`.toLowerCase().includes(query.toLowerCase())) return false;
+        if (query && !`${p.name} ${p.seriesName}`.toLowerCase().includes(query.toLowerCase()))
+          return false;
         return true;
       }),
     [products, statusFilter, category, stockFilter, query],
@@ -233,7 +237,10 @@ function ProductsPage() {
               {filtered.map((p) => {
                 const meta = stockStatusMeta(p.stockStatus);
                 return (
-                  <tr key={p.id} className="border-b border-ink/5 last:border-0 hover:bg-ink/[0.03]">
+                  <tr
+                    key={p.id}
+                    className="border-b border-ink/5 last:border-0 hover:bg-ink/[0.03]"
+                  >
                     <td className="p-4">
                       <Link
                         to="/admin/products/$productId"
@@ -242,7 +249,12 @@ function ProductsPage() {
                       >
                         <span className="size-10 overflow-hidden rounded-xl bg-ink/5">
                           {p.imageUrl ? (
-                            <img src={p.imageUrl} alt="" loading="lazy" className="size-full object-cover" />
+                            <img
+                              src={p.imageUrl}
+                              alt=""
+                              loading="lazy"
+                              className="size-full object-cover"
+                            />
                           ) : null}
                         </span>
                         {p.name}
@@ -258,7 +270,9 @@ function ProductsPage() {
                     </td>
                     <td className="p-4 text-ink">{p.unlimited ? "Unlimited" : p.totalStock}</td>
                     <td className="p-4">
-                      <span className={`flex items-center gap-2 text-xs font-semibold ${meta.text}`}>
+                      <span
+                        className={`flex items-center gap-2 text-xs font-semibold ${meta.text}`}
+                      >
                         <span className={`size-2 rounded-full ${meta.dot}`} /> {meta.label}
                       </span>
                     </td>

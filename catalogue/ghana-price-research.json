@@ -1,0 +1,3153 @@
+{
+ "researched_on": "2026-10-08",
+ "usd_to_ghs": {
+  "rate": 11.82,
+  "source": "https://wise.com/gb/currency-converter/usd-to-ghs-rate",
+  "date": "2026-10-08 (mid-market; page shows no timestamp; 30-day range 11.415-11.816). Other sources seen: GoldPricez 11.45, TradersUnion 11.4769 (14 Jul 2026)"
+ },
+ "models": [
+  {
+   "name": "iPhone 11",
+   "new": {
+    "median_ghs": 2800,
+    "n_base_storage": 1,
+    "observations": [
+     {
+      "price_ghs": 2800,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 3200,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 2460,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 3500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 2150,
+    "n_base_storage": 5,
+    "observations": [
+     {
+      "price_ghs": 2300,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 1900,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2160,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 1900,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2200,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "medium"
+  },
+  {
+   "name": "iPhone 11 Pro",
+   "new": {
+    "median_ghs": null,
+    "n_base_storage": 0,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": 2700,
+    "n_base_storage": 8,
+    "observations": [
+     {
+      "price_ghs": 2700,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2650,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2450,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2200,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3200,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "name": "iPhone 11 Pro Max",
+   "new": {
+    "median_ghs": 3350,
+    "n_base_storage": 2,
+    "observations": [
+     {
+      "price_ghs": 3200,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3500,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4200,
+      "storage": "512",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 3950,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 3900,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 2850,
+    "n_base_storage": 3,
+    "observations": [
+     {
+      "price_ghs": 2890,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2500,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2850,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3499,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 3170,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-11-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "confidence": "low"
+  },
+  {
+   "name": "iPhone 12 mini",
+   "new": {
+    "median_ghs": 2200,
+    "n_base_storage": 4,
+    "observations": [
+     {
+      "price_ghs": 2400,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2000,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2050,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2390,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2450,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-mini",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 2300,
+    "n_base_storage": 5,
+    "observations": [
+     {
+      "price_ghs": 1950,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2500,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2300,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2300,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2750,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "medium"
+  },
+  {
+   "name": "iPhone 12",
+   "new": {
+    "median_ghs": 2700,
+    "n_base_storage": 2,
+    "observations": [
+     {
+      "price_ghs": 2900,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2500,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2700,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 3150,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 3000,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 2500,
+    "n_base_storage": 3,
+    "observations": [
+     {
+      "price_ghs": 2500,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2500,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2750,
+      "storage": "64",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2650,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 3400,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "confidence": "low"
+  },
+  {
+   "name": "iPhone 12 Pro",
+   "new": {
+    "median_ghs": 3600,
+    "n_base_storage": 4,
+    "observations": [
+     {
+      "price_ghs": 3890,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3450,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3600,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3550,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 3350,
+    "n_base_storage": 7,
+    "observations": [
+     {
+      "price_ghs": 3350,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3250,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3350,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3290,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3200,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "medium"
+  },
+  {
+   "name": "iPhone 12 Pro Max",
+   "new": {
+    "median_ghs": 4900,
+    "n_base_storage": 3,
+    "observations": [
+     {
+      "price_ghs": 4600,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4900,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5600,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 5720,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 4150,
+    "n_base_storage": 3,
+    "observations": [
+     {
+      "price_ghs": 4100,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4150,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4600,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 5000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-12-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "confidence": "low"
+  },
+  {
+   "name": "iPhone 13 mini",
+   "new": {
+    "median_ghs": 3050,
+    "n_base_storage": 8,
+    "observations": [
+     {
+      "price_ghs": 3050,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3090,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2750,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3199,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3050,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 2950,
+    "n_base_storage": 11,
+    "observations": [
+     {
+      "price_ghs": 3100,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3900,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2950,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2700,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-mini",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "name": "iPhone 13",
+   "new": {
+    "median_ghs": 3950,
+    "n_base_storage": 4,
+    "observations": [
+     {
+      "price_ghs": 3399,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3950,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3950,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4700,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4800,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 3500,
+    "n_base_storage": 12,
+    "observations": [
+     {
+      "price_ghs": 3500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3400,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3400,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3400,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "name": "iPhone 13 Pro",
+   "new": {
+    "median_ghs": 4800,
+    "n_base_storage": 3,
+    "observations": [
+     {
+      "price_ghs": 4800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4750,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4999,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 5555,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 4500,
+    "n_base_storage": 7,
+    "observations": [
+     {
+      "price_ghs": 4500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4700,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4420,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3850,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "medium"
+  },
+  {
+   "name": "iPhone 13 Pro Max",
+   "new": {
+    "median_ghs": 5600,
+    "n_base_storage": 1,
+    "observations": [
+     {
+      "price_ghs": 5600,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5800,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 7500,
+      "storage": "512",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 6300,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 6500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 4850,
+    "n_base_storage": 6,
+    "observations": [
+     {
+      "price_ghs": 6200,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4680,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4680,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5000,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-13-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "medium"
+  },
+  {
+   "name": "iPhone 14",
+   "new": {
+    "median_ghs": 4550,
+    "n_base_storage": 8,
+    "observations": [
+     {
+      "price_ghs": 4700,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4400,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4100,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 3900,
+    "n_base_storage": 11,
+    "observations": [
+     {
+      "price_ghs": 3850,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4250,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4699,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3700,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3900,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "name": "iPhone 14 Plus",
+   "new": {
+    "median_ghs": 5500,
+    "n_base_storage": 6,
+    "observations": [
+     {
+      "price_ghs": 4900,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4950,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6000,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 4600,
+    "n_base_storage": 10,
+    "observations": [
+     {
+      "price_ghs": 4999,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4599,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2555,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4450,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4450,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "name": "iPhone 14 Pro",
+   "new": {
+    "median_ghs": 6300,
+    "n_base_storage": 4,
+    "observations": [
+     {
+      "price_ghs": 6600,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6300,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6300,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6000,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6400,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 6000,
+    "n_base_storage": 7,
+    "observations": [
+     {
+      "price_ghs": 5800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6000,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6400,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6300,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "medium"
+  },
+  {
+   "name": "iPhone 14 Pro Max",
+   "new": {
+    "median_ghs": 7600,
+    "n_base_storage": 7,
+    "observations": [
+     {
+      "price_ghs": 7600,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8400,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6690,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 7200,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 6600,
+    "n_base_storage": 4,
+    "observations": [
+     {
+      "price_ghs": 3999,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6550,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6630,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 7500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-14-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "confidence": "medium"
+  },
+  {
+   "name": "iPhone 15",
+   "new": {
+    "median_ghs": 6000,
+    "n_base_storage": 8,
+    "observations": [
+     {
+      "price_ghs": 6199,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6200,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6100,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5400,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 5700,
+    "n_base_storage": 10,
+    "observations": [
+     {
+      "price_ghs": 5555,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6000,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5250,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5700,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5750,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "name": "iPhone 15 Plus",
+   "new": {
+    "median_ghs": 6200,
+    "n_base_storage": 3,
+    "observations": [
+     {
+      "price_ghs": 6200,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5690,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 9000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-plus",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 6000,
+    "n_base_storage": 14,
+    "observations": [
+     {
+      "price_ghs": 5899,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5900,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6499,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6600,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5000,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high",
+   "note": "One refurbished 128GB listing (6499) excluded"
+  },
+  {
+   "name": "iPhone 15 Pro",
+   "new": {
+    "median_ghs": 7100,
+    "n_base_storage": 2,
+    "observations": [
+     {
+      "price_ghs": 7250,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6950,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 9000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 8000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 11500,
+      "storage": "1TB",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 7200,
+    "n_base_storage": 11,
+    "observations": [
+     {
+      "price_ghs": 5300,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 7300,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 7200,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 7400,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "name": "iPhone 15 Pro Max",
+   "new": {
+    "median_ghs": 10000,
+    "n_base_storage": 4,
+    "observations": [
+     {
+      "price_ghs": 9800,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 12400,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 9999,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 9500,
+      "storage": "512",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro-max",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 8800,
+    "n_base_storage": 10,
+    "observations": [
+     {
+      "price_ghs": 9000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 9000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-15-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high",
+   "note": "Also shopwice.com/product/apple-iphone-15-pro-max lists 256GB new at GHS 14,700 (12-month warranty), a retailer price well above Jiji."
+  },
+  {
+   "name": "iPhone 16",
+   "new": {
+    "median_ghs": 8700,
+    "n_base_storage": 10,
+    "observations": [
+     {
+      "price_ghs": 8600,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10000,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8200,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 7400,
+    "n_base_storage": 9,
+    "observations": [
+     {
+      "price_ghs": 7900,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 7350,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 7200,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8000,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 7300,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "name": "iPhone 16 Plus",
+   "new": {
+    "median_ghs": 10500,
+    "n_base_storage": 3,
+    "observations": [
+     {
+      "price_ghs": 8200,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 12500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-plus",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 11800,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-plus",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 8000,
+    "n_base_storage": 11,
+    "observations": [
+     {
+      "price_ghs": 7000,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8200,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 7000,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 7999,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-plus",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "name": "iPhone 16 Pro",
+   "new": {
+    "median_ghs": 9800,
+    "n_base_storage": 3,
+    "observations": [
+     {
+      "price_ghs": 9700,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 9800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 12000,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 17000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 9500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 8100,
+    "n_base_storage": 6,
+    "observations": [
+     {
+      "price_ghs": 8200,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 7999,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8700,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8050,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "medium",
+   "note": "Very wide spread; 3,800 used and 16,700-17,000 new look like outliers"
+  },
+  {
+   "name": "iPhone 16 Pro Max",
+   "new": {
+    "median_ghs": 13500,
+    "n_base_storage": 5,
+    "observations": [
+     {
+      "price_ghs": 14500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 13500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 13500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 12500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 14500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 8200,
+    "n_base_storage": 11,
+    "observations": [
+     {
+      "price_ghs": 7000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8050,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8300,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8200,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "name": "iPhone 16e",
+   "new": {
+    "median_ghs": 5600,
+    "n_base_storage": 14,
+    "observations": [
+     {
+      "price_ghs": 4999,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16e",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6500,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16e",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3700,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16e",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6300,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16e",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5800,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16e",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 5600,
+    "n_base_storage": 3,
+    "observations": [
+     {
+      "price_ghs": 3333,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16e",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5600,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16e",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6200,
+      "storage": "128",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16e",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-16e",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "confidence": "high",
+   "note": "Wide spread on new (3,500-6,500)"
+  },
+  {
+   "name": "iPhone 17",
+   "new": {
+    "median_ghs": 10750,
+    "n_base_storage": 14,
+    "observations": [
+     {
+      "price_ghs": 10300,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10700,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 12500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10800,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 9700,
+    "n_base_storage": 2,
+    "observations": [
+     {
+      "price_ghs": 9900,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 9500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 7000,
+      "storage": "512",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "confidence": "high",
+   "note": "6,000 and 6,500 new look like outliers; median is robust"
+  },
+  {
+   "name": "iPhone Air",
+   "new": {
+    "median_ghs": 10950,
+    "n_base_storage": 8,
+    "observations": [
+     {
+      "price_ghs": 10490,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-air",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10670,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-air",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10900,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-air",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 11000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-air",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 11000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-air",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 10100,
+    "n_base_storage": 6,
+    "observations": [
+     {
+      "price_ghs": 9300,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-air",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10999,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-air",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10200,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-air",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-air",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-air",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high",
+   "note": "Two listings marked Locked (7,999 and 7,200) excluded"
+  },
+  {
+   "name": "iPhone 17 Pro",
+   "new": {
+    "median_ghs": 15900,
+    "n_base_storage": 12,
+    "observations": [
+     {
+      "price_ghs": 14350,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 14999,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 16900,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 16600,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 14700,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 11850,
+    "n_base_storage": 2,
+    "observations": [
+     {
+      "price_ghs": 9750,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 13999,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 9000,
+      "storage": "512",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 14700,
+      "storage": "512",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     },
+     {
+      "price_ghs": 9500,
+      "storage": "512",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "name": "iPhone 17 Pro Max",
+   "new": {
+    "median_ghs": 15600,
+    "n_base_storage": 9,
+    "observations": [
+     {
+      "price_ghs": 15500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 15600,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 16900,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 15500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 15350,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 10500,
+    "n_base_storage": 5,
+    "observations": [
+     {
+      "price_ghs": 10000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 15200,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 14900,
+      "storage": "256",
+      "source": "https://jiji.com.gh/mobile-phones/apple-iphone-17-pro-max",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "name": "MacBook Air M1",
+   "new": {
+    "median_ghs": null,
+    "n_base_storage": 0,
+    "observations": [
+     {
+      "price_ghs": 14999,
+      "storage": "512",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m1",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 6750,
+    "n_base_storage": 7,
+    "observations": [
+     {
+      "price_ghs": 7500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m1",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6800,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m1",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6750,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m1",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m1",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m1",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "medium",
+   "note": "8GB RAM / 256GB base. Only one new listing (512GB)."
+  },
+  {
+   "name": "MacBook Air M2",
+   "new": {
+    "median_ghs": 14250,
+    "n_base_storage": 6,
+    "observations": [
+     {
+      "price_ghs": 8700,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m2",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 12999,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m2",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 14500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m2",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 14000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m2",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 15000,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m2",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 8700,
+    "n_base_storage": 8,
+    "observations": [
+     {
+      "price_ghs": 8500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m2",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 12999,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m2",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 9500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m2",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 10500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m2",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 8500,
+      "storage": "256",
+      "source": "https://jiji.com.gh/computers-and-laptops/apple-macbook-air-m2",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "medium",
+   "note": "8GB RAM / 256GB base; listings labelled M2 Ultra / M2 Pro excluded. New prices very spread (8,700-16,000)."
+  },
+  {
+   "name": "Apple Watch Series 9",
+   "new": {
+    "median_ghs": 4500,
+    "n_base_storage": 3,
+    "observations": [
+     {
+      "price_ghs": 3600,
+      "storage": "41mm",
+      "source": "https://jiji.com.gh/smart-watches/apple-watch-series-9",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 6200,
+      "storage": "45mm",
+      "source": "https://jiji.com.gh/smart-watches/apple-watch-series-9",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4500,
+      "storage": "41mm",
+      "source": "https://jiji.com.gh/smart-watches/apple-watch-series-9",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 3000,
+    "n_base_storage": 7,
+    "observations": [
+     {
+      "price_ghs": 2500,
+      "storage": "45mm",
+      "source": "https://jiji.com.gh/smart-watches/apple-watch-series-9",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4000,
+      "storage": "45mm",
+      "source": "https://jiji.com.gh/smart-watches/apple-watch-series-9",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3000,
+      "storage": "41mm",
+      "source": "https://jiji.com.gh/smart-watches/apple-watch-series-9",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2700,
+      "storage": "41mm",
+      "source": "https://jiji.com.gh/smart-watches/apple-watch-series-9",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 3450,
+      "storage": "45mm",
+      "source": "https://jiji.com.gh/smart-watches/apple-watch-series-9",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "medium",
+   "note": "Sizes and GPS-vs-cellular mixed; iCloud-locked listings and a GHS 100 clone (T900) excluded."
+  },
+  {
+   "name": "iPad (10th generation)",
+   "new": {
+    "median_ghs": 4700,
+    "n_base_storage": 8,
+    "observations": [
+     {
+      "price_ghs": 4500,
+      "storage": "64",
+      "source": "https://jiji.com.gh/tablets/apple-ipad-2022",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4880,
+      "storage": "64",
+      "source": "https://jiji.com.gh/tablets/apple-ipad-2022",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5300,
+      "storage": "64",
+      "source": "https://jiji.com.gh/tablets/apple-ipad-2022",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 7000,
+      "storage": "64",
+      "source": "https://jiji.com.gh/tablets/apple-ipad-2022",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4550,
+      "storage": "64",
+      "source": "https://jiji.com.gh/tablets/apple-ipad-2022",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 4650,
+    "n_base_storage": 4,
+    "observations": [
+     {
+      "price_ghs": 4700,
+      "storage": "64",
+      "source": "https://jiji.com.gh/tablets/apple-ipad-2022",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 5100,
+      "storage": "64",
+      "source": "https://jiji.com.gh/tablets/apple-ipad-2022",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4600,
+      "storage": "64",
+      "source": "https://jiji.com.gh/tablets/apple-ipad-2022",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4000,
+      "storage": "64",
+      "source": "https://jiji.com.gh/tablets/apple-ipad-2022",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 4200,
+      "storage": "256",
+      "source": "https://jiji.com.gh/tablets/apple-ipad-2022",
+      "seen": "2026-10-08",
+      "note": "non-base storage, not in median"
+     }
+    ]
+   },
+   "confidence": "medium",
+   "note": "Listed as iPad (2022) = 10th gen. One refurbished (2,700) excluded."
+  },
+  {
+   "name": "AirPods Pro 3",
+   "new": {
+    "median_ghs": 2800,
+    "n_base_storage": 2,
+    "observations": [
+     {
+      "price_ghs": 2850,
+      "storage": "n/a",
+      "source": "https://jiji.com.gh/headphones/apple-airpods",
+      "seen": "2026-10-08",
+      "note": ""
+     },
+     {
+      "price_ghs": 2750,
+      "storage": "n/a",
+      "source": "https://jiji.com.gh/headphones/apple-airpods",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": null,
+    "n_base_storage": 0,
+    "observations": []
+   },
+   "confidence": "low",
+   "note": "Only 2 listings; other AirPods listings at GHS 100-300 are clones/accessories and were ignored."
+  },
+  {
+   "name": "AirPods Max",
+   "new": {
+    "median_ghs": 5300,
+    "n_base_storage": 1,
+    "observations": [
+     {
+      "price_ghs": 5300,
+      "storage": "n/a",
+      "source": "https://jiji.com.gh/headphones/apple-airpods",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "used": {
+    "median_ghs": 2300,
+    "n_base_storage": 1,
+    "observations": [
+     {
+      "price_ghs": 2300,
+      "storage": "n/a",
+      "source": "https://jiji.com.gh/headphones/apple-airpods",
+      "seen": "2026-10-08",
+      "note": ""
+     }
+    ]
+   },
+   "confidence": "low",
+   "note": "Single listing each; generation (original vs USB-C) not stated."
+  },
+  {
+   "name": "iPhone SE (2nd gen)",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "iPhone SE (3rd gen)",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "iPhone 17e",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "iPhone 18 Pro",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "iPhone 18 Pro Max",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "Apple Watch Series 6",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "Apple Watch Series 7",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "Apple Watch Series 8",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "Apple Watch Series 10",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "Apple Watch Series 11",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "Apple Watch SE 2",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "Apple Watch SE 3",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "Apple Watch Ultra",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "Apple Watch Ultra 2",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "Apple Watch Ultra 3",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "iPad (9th generation)",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "iPad (A16)",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "iPad Air (M2)",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "iPad Air (M3)",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "iPad Pro (M4)",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "iPad Pro (M5)",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "iPad mini (6)",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "iPad mini (7)",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "MacBook Air M3",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "MacBook Air M4",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "MacBook Pro 14 M1 Pro",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "MacBook Pro 16 M1 Pro",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "MacBook Pro 14 M3",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "MacBook Pro 16 M3",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "MacBook Pro 14 M4",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "MacBook Pro 16 M4",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "AirPods 2",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "AirPods 3",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "AirPods 4",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "AirPods Pro 1",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  },
+  {
+   "name": "AirPods Pro 2",
+   "new": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "used": {
+    "median_ghs": null,
+    "observations": []
+   },
+   "confidence": "none"
+  }
+ ],
+ "notes": "All observations come from public Jiji Ghana (jiji.com.gh) category pages fetched on 2026-10-08. Jiji shows asking prices from individual sellers and shops, so they are not verified retail prices, and pages do not show listing dates (seen = fetch date). Each page returned only about 20 listings. median_ghs is the median of ALL fetched listings of that condition at the model base storage (n_base_storage), rounded to nearest 50; observations shows up to 5 of them (plus non-base ones if fewer than 5, flagged). Jiji Brand New vs Used is seller-declared; used is mostly UK-used. Outliers (bait prices, locked/iCloud units, clones) exist; the median mitigates but treat low-confidence values with caution. Null: iPhone SE 2/3 (Jiji SE page mixes generations), iPhone 17e and 18 series (not found/not attempted), Apple Watch other than Series 9 (slugs 404, not pursued), iPad other than 10th gen, MacBook Air M3/M4 and all MacBook Pro (slugs 404, not pursued), AirPods 2/3/4/Pro 1/Pro 2 (Jiji AirPods listings at GHS 100-300 are clones/accessories and were not used). Other retailers (telefonika, compughana, melcom, jumia, tonaton) were not fetched; phoneaqua.com price pages looked auto-generated and were not used. One retailer data point: shopwice.com lists iPhone 15 Pro Max 256GB new at GHS 14,700."
+}
