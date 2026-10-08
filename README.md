@@ -25,13 +25,20 @@ npm run dev
 Checks to run before every deploy:
 
 ```sh
-npx tsc --noEmit && npm run lint && npm run build
+npx tsc --noEmit && npm run lint && npm test && npm run build
 ```
 
 ## Configuration
 
 See `.env.example`. The server needs `SUPABASE_SERVICE_ROLE_KEY`, `PAYSTACK_SECRET_KEY` and
 `LOVABLE_API_KEY`; `SITE_URL` is optional (it sets the Paystack return address).
+
+## Product finder
+
+`/finder` ("Help me choose") reads the shopper's budget, condition and category, shortlists what is in stock,
+and asks the Lovable AI to pick the best three. If the AI is unavailable (no key, out of credit, error) it
+falls back to a plain-rules ranking, so shoppers always get an answer. Logic lives in `src/lib/finder-match.ts`
+(rules, tested) and `src/lib/finder.server.ts` (database + AI).
 
 ## Payments (Paystack)
 

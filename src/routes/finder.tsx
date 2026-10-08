@@ -32,9 +32,9 @@ export const Route = createFileRoute("/finder")({
 });
 
 const examples = [
-  "A phone with a great camera under GHS 6,000, UK used is fine",
+  "A phone with a great camera under GHS 8,000, UK used is fine",
+  "Brand new iPhone around GHS 20,000",
   "Laptop for university, light, long battery",
-  "Gift for my dad, simple and reliable",
 ];
 
 function FinderPage() {
@@ -58,6 +58,8 @@ function FinderPage() {
           e instanceof Error && e.message.startsWith("Too many")
             ? e.message
             : "Couldn't get recommendations just now. Please try again.",
+        source: "basic",
+        note: null,
       });
     } finally {
       setBusy(false);
@@ -141,6 +143,9 @@ function FinderPage() {
           ) : (
             <>
               {result.summary ? <p className="text-lg text-ink">{result.summary}</p> : null}
+              {result.note ? (
+                <p className="mt-1 text-xs text-muted-foreground">{result.note}</p>
+              ) : null}
               {result.picks.length === 0 ? (
                 <p className="mt-4 text-sm text-muted-foreground">
                   Nothing in stock matches that right now.{" "}
@@ -209,6 +214,20 @@ function FinderPage() {
                   </Reveal>
                 ))}
               </div>
+              <p className="mt-10 text-sm text-muted-foreground">
+                Not quite right?{" "}
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                    `Hi M.tech, I used Help me choose. I'm looking for: ${need.trim()}`,
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-ink underline decoration-primary decoration-2 underline-offset-4"
+                >
+                  Tell us on WhatsApp
+                </a>{" "}
+                and we'll find it for you.
+              </p>
             </>
           )}
         </div>

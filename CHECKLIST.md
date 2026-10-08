@@ -1,6 +1,6 @@
 # M.tech website — checklist
 
-Status as of 2026-10-08 (fourth pass: Apple catalogue, images, trade-in). `[x]` done in code, `[ ]` still to do. Everything left is either a setting only you can change, content only you have, or a test that needs the live services.
+Status as of 2026-10-08 (fifth pass: product finder). `[x]` done in code, `[ ]` still to do. Everything left is either a setting only you can change, content only you have, or a test that needs the live services.
 
 ## 1. Before going live (needs you)
 
@@ -16,6 +16,14 @@ Status as of 2026-10-08 (fourth pass: Apple catalogue, images, trade-in). `[x]` 
 - [ ] Confirm the GH₵60 delivery fee is the number you want (`DELIVERY_FEE_GHS` in `src/lib/catalog-types.ts`).
 - [ ] Give at least one account the admin or staff role and test the admin console signed in.
 - [ ] Test "Forgot password?" on `/account` and `/auth` with a real email.
+
+## 1b. Product finder (Help me choose)
+
+- [ ] Merge the `product-finder` branch, then deploy.
+- [ ] Confirm the AI key is available where the site runs. Lovable creates and manages `LOVABLE_API_KEY` for the project itself; on any other host you must set it. Without it the finder still works (plain-rules matching), it just isn't "smart".
+- [ ] Test it for real on the live site with 5 questions, for example: _"UK used phone under GHS 8,000"_, _"brand new iPhone around 20,000"_, _"laptop for university"_, _"gift for my dad"_, _"AirPods under 3,000"_. Check the results are in stock, in budget and make sense.
+- [ ] The finder only recommends items with stock above 0. Until you add stock to the new catalogue models, it will mostly suggest the iPhone 18 Pro / Pro Max and whatever you already stocked.
+- [ ] If answers say "Smart matching is busy", the AI is failing or out of credit. Check Lovable credits. Optional: set `FINDER_MODEL` to try another model (default `openai/gpt-6-astra`; Lovable's docs also list Gemini and Claude models).
 
 ## 2. Content only you can supply
 
@@ -47,8 +55,7 @@ Status as of 2026-10-08 (fourth pass: Apple catalogue, images, trade-in). `[x]` 
 ## 3. Still open (optional)
 
 - [ ] Replace the in-memory rate limiter with edge or database rate limiting if abuse shows up.
-- [ ] Confirm the AI finder model name in `src/lib/finder.server.ts` is valid and the key has credit.
-- [ ] Add automated tests (there are none yet), starting with checkout totals and payment verification.
+- [ ] Add more automated tests. The finder now has 14 (`npm test`); next are checkout totals and payment verification.
 - [ ] Load a licensed webfont if you want the exact SF Pro / Helvetica Neue look on every device (Windows and Android now fall back to Segoe UI / Roboto).
 
 ## 4. Re-test after changes
@@ -126,3 +133,12 @@ Status as of 2026-10-08 (fourth pass: Apple catalogue, images, trade-in). `[x]` 
 - [x] Real Ghana prices researched from public sites (Jiji): 34 models with data; the rest derived and clearly flagged.
 - [x] Migration tested on a local Postgres and proven safe to run twice.
 - [x] Real iPhone 18 Pro / Pro Max prices from your lists (new list wins, old list fills gaps), a Colour picker on product pages, and a migration to load them.
+
+**Fifth pass (2026-10-08): product finder**
+
+- [x] Finder reads budget ("under GHS 6,000", "6k", "between 3000 and 5000", "around 10,000"), new / UK used, and category (phone, laptop, watch, tablet, earbuds, console).
+- [x] Shortlists stock before the AI sees it (60 best lines instead of the whole catalogue), so it is faster, cheaper and less likely to invent things.
+- [x] Never recommends out-of-stock items; shows colour, storage and SIM for each pick.
+- [x] Works without the AI: plain-rules fallback when there is no key, no credit, or the AI errors.
+- [x] "Tell us on WhatsApp" hand-off that pre-fills what the shopper typed.
+- [x] 14 automated tests (budget parsing, ranking, fallback, ignoring made-up AI answers). Run with `npm test`.
