@@ -39,7 +39,8 @@ export type InternalDeviceResult = {
   lines: BreakdownLine[];
   finalGhs: number;
   finalUsd: number;
-  authenticityFlag: "genuine_likely" | "replacement_likely" | "replacement_confirmed" | "unverified";
+  authenticityFlag:
+    "genuine_likely" | "replacement_likely" | "replacement_confirmed" | "unverified";
   authenticityNote: string | null;
 };
 
@@ -192,7 +193,9 @@ export async function computeEstimate(input: EstimateInput): Promise<InternalEst
   const [{ data: marketRows }, { data: repairRows }] = await Promise.all([
     supabaseAdmin
       .from("market_values")
-      .select("id, device_model_id, storage_gb, ghana_market_value_ghs, apple_benchmark_usd, effective_date")
+      .select(
+        "id, device_model_id, storage_gb, ghana_market_value_ghs, apple_benchmark_usd, effective_date",
+      )
       .in("device_model_id", modelIds)
       .order("effective_date", { ascending: false }),
     supabaseAdmin
@@ -247,8 +250,7 @@ export async function computeEstimate(input: EstimateInput): Promise<InternalEst
     targetPriceGhs,
     targetPriceUsd: targetPriceGhs === null ? null : round2(targetPriceGhs / usdToGhs),
     deltaGhs: targetPriceGhs === null ? null : round2(targetPriceGhs - payoutGhs),
-    deltaUsd:
-      targetPriceGhs === null ? null : round2((targetPriceGhs - payoutGhs) / usdToGhs),
+    deltaUsd: targetPriceGhs === null ? null : round2((targetPriceGhs - payoutGhs) / usdToGhs),
     payoutMode: input.payoutMode,
   };
 
@@ -266,13 +268,35 @@ export async function computeEstimate(input: EstimateInput): Promise<InternalEst
   };
 }
 
+type PricingModel = {
+  id: string;
+  brand: string;
+  model_name: string;
+  release_date: string;
+  original_msrp_usd: number | null;
+};
+type PricingOption = {
+  type: string;
+  value: number;
+  repairType: string | null;
+  category: string;
+};
+type PricingMarketRow = {
+  id: string;
+  device_model_id: string;
+  storage_gb: number;
+  ghana_market_value_ghs: number;
+  apple_benchmark_usd: number | null;
+  effective_date: string;
+};
+
 function priceDevice(
   d: TradeInDeviceInput,
   ctx: {
     rules: RuleRow;
-    modelMap: Map<string, any>;
-    optionMap: Map<string, any>;
-    latestMarket: Map<string, any>;
+    modelMap: Map<string, PricingModel>;
+    optionMap: Map<string, PricingOption>;
+    latestMarket: Map<string, PricingMarketRow>;
     repairMap: Map<string, number>;
     usdToGhs: number;
   },
@@ -421,7 +445,12 @@ export async function persistQuote(
       } as never,
       breakdown: {
         payout_rate: est.payoutRate,
-        devices: est.devices.map((d) => ({ label: d.label, grade: d.grade, lines: d.lines, final_ghs: d.finalGhs })),
+        devices: est.devices.map((d) => ({
+          label: d.label,
+          grade: d.grade,
+          lines: d.lines,
+          final_ghs: d.finalGhs,
+        })),
       } as never,
       business_rules_version: est.rules.id,
       exchange_rate_id: est.exchangeRateId,
@@ -437,7 +466,7 @@ export async function persistQuote(
 
   if (error || !quote) throw new Error("Could not save your booking. Please try again.");
 
-  await supabaseAdmin.from("trade_in_devices").insert(
+  const { error: devicesError } = await supabaseAdmin.from("trade_in_devices").insert(
     est.devices.map((d) => ({
       quote_id: quote.id,
       device_model_id: d.deviceModelId,
@@ -454,6 +483,11 @@ export async function persistQuote(
       estimated_value_usd: d.finalUsd,
     })),
   );
+  if (devicesError) {
+    // A quote with no device rows is useless to staff, so undo it instead of confirming a half-saved booking.
+    await supabaseAdmin.from("quotes").delete().eq("id", quote.id);
+    throw new Error("Could not save your booking. Please try again.");
+  }
 
   return {
     quoteNumber: quote.quote_number,

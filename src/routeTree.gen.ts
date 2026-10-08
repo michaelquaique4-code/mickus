@@ -9,54 +9,38 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TradeInRouteImport } from './routes/trade-in'
-import { Route as FinderRouteImport } from './routes/finder'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as CartRouteImport } from './routes/cart'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AccountRouteImport } from './routes/account'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ShopIndexRouteImport } from './routes/shop.index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountRouteImport } from './routes/account'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DeliveryWarrantyRouteImport } from './routes/delivery-warranty'
+import { Route as FinderRouteImport } from './routes/finder'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TradeInRouteImport } from './routes/trade-in'
 import { Route as CheckoutCallbackRouteImport } from './routes/checkout.callback'
+import { Route as ShopIndexRouteImport } from './routes/shop.index'
+import { Route as AuthenticatedAdminContactsRouteImport } from './routes/_authenticated/admin.contacts'
+import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin.dashboard'
+import { Route as AuthenticatedAdminRecommerceRouteImport } from './routes/_authenticated/admin.recommerce'
+import { Route as ApiPublicPaystackWebhookRouteImport } from './routes/api/public/paystack-webhook'
 import { Route as ShopSeriesSlugIndexRouteImport } from './routes/shop.$seriesSlug.index'
 import { Route as ShopSeriesSlugDeviceSlugRouteImport } from './routes/shop.$seriesSlug.$deviceSlug'
-import { Route as AuthenticatedAdminRecommerceRouteImport } from './routes/_authenticated/admin.recommerce'
-import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin.dashboard'
-import { Route as AuthenticatedAdminContactsRouteImport } from './routes/_authenticated/admin.contacts'
 import { Route as AuthenticatedAdminProductsIndexRouteImport } from './routes/_authenticated/admin.products.index'
-import { Route as ApiPublicProductImageSplatRouteImport } from './routes/api/public/product-image.$'
 import { Route as AuthenticatedAdminProductsProductIdRouteImport } from './routes/_authenticated/admin.products.$productId'
+import { Route as ApiPublicProductImageSplatRouteImport } from './routes/api/public/product-image.$'
 
-const TradeInRoute = TradeInRouteImport.update({
-  id: '/trade-in',
-  path: '/trade-in',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FinderRoute = FinderRouteImport.update({
-  id: '/finder',
-  path: '/finder',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CartRoute = CartRouteImport.update({
-  id: '/cart',
-  path: '/cart',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -64,18 +48,54 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShopIndexRoute = ShopIndexRouteImport.update({
-  id: '/shop/',
-  path: '/shop/',
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeliveryWarrantyRoute = DeliveryWarrantyRouteImport.update({
+  id: '/delivery-warranty',
+  path: '/delivery-warranty',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinderRoute = FinderRouteImport.update({
+  id: '/finder',
+  path: '/finder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TradeInRoute = TradeInRouteImport.update({
+  id: '/trade-in',
+  path: '/trade-in',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutCallbackRoute = CheckoutCallbackRouteImport.update({
@@ -83,6 +103,35 @@ const CheckoutCallbackRoute = CheckoutCallbackRouteImport.update({
   path: '/checkout/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopIndexRoute = ShopIndexRouteImport.update({
+  id: '/shop/',
+  path: '/shop/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminContactsRoute =
+  AuthenticatedAdminContactsRouteImport.update({
+    id: '/admin/contacts',
+    path: '/admin/contacts',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminDashboardRoute =
+  AuthenticatedAdminDashboardRouteImport.update({
+    id: '/admin/dashboard',
+    path: '/admin/dashboard',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminRecommerceRoute =
+  AuthenticatedAdminRecommerceRouteImport.update({
+    id: '/admin/recommerce',
+    path: '/admin/recommerce',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiPublicPaystackWebhookRoute =
+  ApiPublicPaystackWebhookRouteImport.update({
+    id: '/api/public/paystack-webhook',
+    path: '/api/public/paystack-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ShopSeriesSlugIndexRoute = ShopSeriesSlugIndexRouteImport.update({
   id: '/shop/$seriesSlug/',
   path: '/shop/$seriesSlug/',
@@ -94,28 +143,16 @@ const ShopSeriesSlugDeviceSlugRoute =
     path: '/shop/$seriesSlug/$deviceSlug',
     getParentRoute: () => rootRouteImport,
   } as any)
-const AuthenticatedAdminRecommerceRoute =
-  AuthenticatedAdminRecommerceRouteImport.update({
-    id: '/admin/recommerce',
-    path: '/admin/recommerce',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAdminDashboardRoute =
-  AuthenticatedAdminDashboardRouteImport.update({
-    id: '/admin/dashboard',
-    path: '/admin/dashboard',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedAdminContactsRoute =
-  AuthenticatedAdminContactsRouteImport.update({
-    id: '/admin/contacts',
-    path: '/admin/contacts',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
 const AuthenticatedAdminProductsIndexRoute =
   AuthenticatedAdminProductsIndexRouteImport.update({
     id: '/admin/products/',
     path: '/admin/products/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminProductsProductIdRoute =
+  AuthenticatedAdminProductsProductIdRouteImport.update({
+    id: '/admin/products/$productId',
+    path: '/admin/products/$productId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const ApiPublicProductImageSplatRoute =
@@ -123,12 +160,6 @@ const ApiPublicProductImageSplatRoute =
     id: '/api/public/product-image/$',
     path: '/api/public/product-image/$',
     getParentRoute: () => rootRouteImport,
-  } as any)
-const AuthenticatedAdminProductsProductIdRoute =
-  AuthenticatedAdminProductsProductIdRouteImport.update({
-    id: '/admin/products/$productId',
-    path: '/admin/products/$productId',
-    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -138,13 +169,18 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
+  '/delivery-warranty': typeof DeliveryWarrantyRoute
   '/finder': typeof FinderRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trade-in': typeof TradeInRoute
   '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop/': typeof ShopIndexRoute
   '/admin/contacts': typeof AuthenticatedAdminContactsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
+  '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
   '/shop/$seriesSlug/': typeof ShopSeriesSlugIndexRoute
   '/admin/products/$productId': typeof AuthenticatedAdminProductsProductIdRoute
@@ -158,13 +194,18 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
+  '/delivery-warranty': typeof DeliveryWarrantyRoute
   '/finder': typeof FinderRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trade-in': typeof TradeInRoute
   '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop': typeof ShopIndexRoute
   '/admin/contacts': typeof AuthenticatedAdminContactsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
+  '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
   '/shop/$seriesSlug': typeof ShopSeriesSlugIndexRoute
   '/admin/products/$productId': typeof AuthenticatedAdminProductsProductIdRoute
@@ -180,13 +221,18 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
+  '/delivery-warranty': typeof DeliveryWarrantyRoute
   '/finder': typeof FinderRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trade-in': typeof TradeInRoute
   '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop/': typeof ShopIndexRoute
   '/_authenticated/admin/contacts': typeof AuthenticatedAdminContactsRoute
   '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/_authenticated/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
+  '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
   '/shop/$seriesSlug/': typeof ShopSeriesSlugIndexRoute
   '/_authenticated/admin/products/$productId': typeof AuthenticatedAdminProductsProductIdRoute
@@ -202,13 +248,18 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact'
+    | '/delivery-warranty'
     | '/finder'
+    | '/privacy'
+    | '/reset-password'
+    | '/sitemap.xml'
     | '/trade-in'
     | '/checkout/callback'
     | '/shop/'
     | '/admin/contacts'
     | '/admin/dashboard'
     | '/admin/recommerce'
+    | '/api/public/paystack-webhook'
     | '/shop/$seriesSlug/$deviceSlug'
     | '/shop/$seriesSlug/'
     | '/admin/products/$productId'
@@ -222,13 +273,18 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact'
+    | '/delivery-warranty'
     | '/finder'
+    | '/privacy'
+    | '/reset-password'
+    | '/sitemap.xml'
     | '/trade-in'
     | '/checkout/callback'
     | '/shop'
     | '/admin/contacts'
     | '/admin/dashboard'
     | '/admin/recommerce'
+    | '/api/public/paystack-webhook'
     | '/shop/$seriesSlug/$deviceSlug'
     | '/shop/$seriesSlug'
     | '/admin/products/$productId'
@@ -243,13 +299,18 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact'
+    | '/delivery-warranty'
     | '/finder'
+    | '/privacy'
+    | '/reset-password'
+    | '/sitemap.xml'
     | '/trade-in'
     | '/checkout/callback'
     | '/shop/'
     | '/_authenticated/admin/contacts'
     | '/_authenticated/admin/dashboard'
     | '/_authenticated/admin/recommerce'
+    | '/api/public/paystack-webhook'
     | '/shop/$seriesSlug/$deviceSlug'
     | '/shop/$seriesSlug/'
     | '/_authenticated/admin/products/$productId'
@@ -265,10 +326,15 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CartRoute: typeof CartRoute
   ContactRoute: typeof ContactRoute
+  DeliveryWarrantyRoute: typeof DeliveryWarrantyRoute
   FinderRoute: typeof FinderRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TradeInRoute: typeof TradeInRoute
   CheckoutCallbackRoute: typeof CheckoutCallbackRoute
   ShopIndexRoute: typeof ShopIndexRoute
+  ApiPublicPaystackWebhookRoute: typeof ApiPublicPaystackWebhookRoute
   ShopSeriesSlugDeviceSlugRoute: typeof ShopSeriesSlugDeviceSlugRoute
   ShopSeriesSlugIndexRoute: typeof ShopSeriesSlugIndexRoute
   ApiPublicProductImageSplatRoute: typeof ApiPublicProductImageSplatRoute
@@ -276,53 +342,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/trade-in': {
-      id: '/trade-in'
-      path: '/trade-in'
-      fullPath: '/trade-in'
-      preLoaderRoute: typeof TradeInRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/finder': {
-      id: '/finder'
-      path: '/finder'
-      fullPath: '/finder'
-      preLoaderRoute: typeof FinderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cart': {
-      id: '/cart'
-      path: '/cart'
-      fullPath: '/cart'
-      preLoaderRoute: typeof CartRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -332,11 +356,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delivery-warranty': {
+      id: '/delivery-warranty'
+      path: '/delivery-warranty'
+      fullPath: '/delivery-warranty'
+      preLoaderRoute: typeof DeliveryWarrantyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finder': {
+      id: '/finder'
+      path: '/finder'
+      fullPath: '/finder'
+      preLoaderRoute: typeof FinderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trade-in': {
+      id: '/trade-in'
+      path: '/trade-in'
+      fullPath: '/trade-in'
+      preLoaderRoute: typeof TradeInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout/callback': {
+      id: '/checkout/callback'
+      path: '/checkout/callback'
+      fullPath: '/checkout/callback'
+      preLoaderRoute: typeof CheckoutCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop/': {
@@ -346,11 +447,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/checkout/callback': {
-      id: '/checkout/callback'
-      path: '/checkout/callback'
-      fullPath: '/checkout/callback'
-      preLoaderRoute: typeof CheckoutCallbackRouteImport
+    '/_authenticated/admin/contacts': {
+      id: '/_authenticated/admin/contacts'
+      path: '/admin/contacts'
+      fullPath: '/admin/contacts'
+      preLoaderRoute: typeof AuthenticatedAdminContactsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/dashboard': {
+      id: '/_authenticated/admin/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AuthenticatedAdminDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/recommerce': {
+      id: '/_authenticated/admin/recommerce'
+      path: '/admin/recommerce'
+      fullPath: '/admin/recommerce'
+      preLoaderRoute: typeof AuthenticatedAdminRecommerceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/paystack-webhook': {
+      id: '/api/public/paystack-webhook'
+      path: '/api/public/paystack-webhook'
+      fullPath: '/api/public/paystack-webhook'
+      preLoaderRoute: typeof ApiPublicPaystackWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop/$seriesSlug/': {
@@ -367,32 +489,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopSeriesSlugDeviceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/admin/recommerce': {
-      id: '/_authenticated/admin/recommerce'
-      path: '/admin/recommerce'
-      fullPath: '/admin/recommerce'
-      preLoaderRoute: typeof AuthenticatedAdminRecommerceRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/admin/dashboard': {
-      id: '/_authenticated/admin/dashboard'
-      path: '/admin/dashboard'
-      fullPath: '/admin/dashboard'
-      preLoaderRoute: typeof AuthenticatedAdminDashboardRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/admin/contacts': {
-      id: '/_authenticated/admin/contacts'
-      path: '/admin/contacts'
-      fullPath: '/admin/contacts'
-      preLoaderRoute: typeof AuthenticatedAdminContactsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/admin/products/': {
       id: '/_authenticated/admin/products/'
       path: '/admin/products'
       fullPath: '/admin/products/'
       preLoaderRoute: typeof AuthenticatedAdminProductsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/products/$productId': {
+      id: '/_authenticated/admin/products/$productId'
+      path: '/admin/products/$productId'
+      fullPath: '/admin/products/$productId'
+      preLoaderRoute: typeof AuthenticatedAdminProductsProductIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/public/product-image/$': {
@@ -401,13 +509,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/product-image/$'
       preLoaderRoute: typeof ApiPublicProductImageSplatRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/admin/products/$productId': {
-      id: '/_authenticated/admin/products/$productId'
-      path: '/admin/products/$productId'
-      fullPath: '/admin/products/$productId'
-      preLoaderRoute: typeof AuthenticatedAdminProductsProductIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
     }
   }
 }
@@ -440,10 +541,15 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CartRoute: CartRoute,
   ContactRoute: ContactRoute,
+  DeliveryWarrantyRoute: DeliveryWarrantyRoute,
   FinderRoute: FinderRoute,
+  PrivacyRoute: PrivacyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TradeInRoute: TradeInRoute,
   CheckoutCallbackRoute: CheckoutCallbackRoute,
   ShopIndexRoute: ShopIndexRoute,
+  ApiPublicPaystackWebhookRoute: ApiPublicPaystackWebhookRoute,
   ShopSeriesSlugDeviceSlugRoute: ShopSeriesSlugDeviceSlugRoute,
   ShopSeriesSlugIndexRoute: ShopSeriesSlugIndexRoute,
   ApiPublicProductImageSplatRoute: ApiPublicProductImageSplatRoute,

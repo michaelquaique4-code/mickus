@@ -6,11 +6,11 @@
 
 @theme {
   --font-sans:
-    "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial,
-    sans-serif;
+    "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
   --font-display:
-    "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial,
-    sans-serif;
+    "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
 
   /* Brand palette (M.tech guideline sheet) */
   --color-supernova: oklch(0.86 0.176 92);
@@ -110,6 +110,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* Must be set on the root as well as body, or the viewport still scrolls sideways. */
+    overflow-x: clip;
   }
 
   body {
@@ -117,6 +119,13 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    /* Slide-in reveals and the rotated marquee overshoot the viewport; never let them scroll the page sideways. */
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
   }
 
   ::selection {

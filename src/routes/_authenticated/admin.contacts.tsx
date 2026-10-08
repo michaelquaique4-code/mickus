@@ -21,7 +21,11 @@ export const Route = createFileRoute("/_authenticated/admin/contacts")({
   component: ContactsPage,
 });
 
-const sourceLabel: Record<string, string> = { signup: "Account", checkout: "Checkout", footer: "Website" };
+const sourceLabel: Record<string, string> = {
+  signup: "Account",
+  checkout: "Checkout",
+  footer: "Website",
+};
 
 function ContactsPage() {
   const qc = useQueryClient();
@@ -47,7 +51,7 @@ function ContactsPage() {
     },
   });
 
-  const rows = list.data ?? [];
+  const rows = useMemo(() => list.data ?? [], [list.data]);
   const shown = useMemo(() => {
     const s = q.trim().toLowerCase();
     return rows.filter(
@@ -61,7 +65,10 @@ function ContactsPage() {
   const stats = [
     { label: "Total contacts", value: rows.length },
     { label: "Subscribed", value: rows.filter((r) => r.is_subscribed).length },
-    { label: "New this month", value: rows.filter((r) => new Date(r.created_at).getTime() >= monthStart).length },
+    {
+      label: "New this month",
+      value: rows.filter((r) => new Date(r.created_at).getTime() >= monthStart).length,
+    },
   ];
 
   function exportCsv() {
@@ -69,7 +76,14 @@ function ContactsPage() {
     const csv = [
       ["Name", "Email", "Phone", "Source", "Subscribed", "Joined"].join(","),
       ...shown.map((r) =>
-        [r.full_name, r.email, r.phone, sourceLabel[r.source] ?? r.source, r.is_subscribed ? "yes" : "no", r.created_at.slice(0, 10)]
+        [
+          r.full_name,
+          r.email,
+          r.phone,
+          sourceLabel[r.source] ?? r.source,
+          r.is_subscribed ? "yes" : "no",
+          r.created_at.slice(0, 10),
+        ]
           .map(esc)
           .join(","),
       ),
@@ -100,7 +114,9 @@ function ContactsPage() {
       <div className="mt-8 grid gap-3 sm:grid-cols-3">
         {stats.map((s) => (
           <div key={s.label} className="rounded-[24px] border border-ink/10 bg-card p-5">
-            <p className="text-xs font-bold tracking-[0.12em] text-muted-foreground uppercase">{s.label}</p>
+            <p className="text-xs font-bold tracking-[0.12em] text-muted-foreground uppercase">
+              {s.label}
+            </p>
             <p className="mt-2 text-3xl font-extrabold tracking-[-0.04em] text-ink">{s.value}</p>
           </div>
         ))}
@@ -136,7 +152,9 @@ function ContactsPage() {
             <Loader2 className="size-5 animate-spin text-ink/40" />
           </div>
         ) : list.isError ? (
-          <p className="p-8 text-sm text-ink">Couldn't load contacts. You may not have staff access.</p>
+          <p className="p-8 text-sm text-ink">
+            Couldn't load contacts. You may not have staff access.
+          </p>
         ) : !shown.length ? (
           <p className="p-8 text-sm text-muted-foreground">No contacts yet.</p>
         ) : (
@@ -159,7 +177,9 @@ function ContactsPage() {
                   <td className="p-3 text-ink">{r.email}</td>
                   <td className="p-3 text-ink">{r.phone || "—"}</td>
                   <td className="p-3 text-muted-foreground">{sourceLabel[r.source] ?? r.source}</td>
-                  <td className="p-3 text-muted-foreground">{new Date(r.created_at).toLocaleDateString("en-GB")}</td>
+                  <td className="p-3 text-muted-foreground">
+                    {new Date(r.created_at).toLocaleDateString("en-GB")}
+                  </td>
                   <td className="p-3">
                     <button
                       type="button"

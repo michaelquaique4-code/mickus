@@ -37,9 +37,17 @@ export const Route = createFileRoute("/trade-in")({
 });
 
 const ghs = (n: number) =>
-  new Intl.NumberFormat("en-GH", { style: "currency", currency: "GHS", maximumFractionDigits: 0 }).format(n);
+  new Intl.NumberFormat("en-GH", {
+    style: "currency",
+    currency: "GHS",
+    maximumFractionDigits: 0,
+  }).format(n);
 const usd = (n: number) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(n);
 
 type Draft = TradeInDeviceInput;
 
@@ -70,14 +78,16 @@ function TradeInPage() {
   const [error, setError] = useState<string | null>(null);
   const [contact, setContact] = useState({ name: "", phone: "", whatsapp: "" });
 
-  const catalog: EstimatorCatalog = catalogQuery.data ?? { devices: [], conditions: [] };
+  const catalog: EstimatorCatalog = useMemo(
+    () => catalogQuery.data ?? { devices: [], conditions: [] },
+    [catalogQuery.data],
+  );
 
   const estimateFn = useServerFn(getEstimate);
   const bookFn = useServerFn(bookTradeIn);
 
   const estimateMutation = useMutation({
-    mutationFn: () =>
-      estimateFn({ data: { devices: drafts, targetDeviceId, payoutMode } }),
+    mutationFn: () => estimateFn({ data: { devices: drafts, targetDeviceId, payoutMode } }),
     onSuccess: (data) => {
       setEstimate(data);
       setError(null);
@@ -107,8 +117,11 @@ function TradeInPage() {
   const readyStep0 = drafts.every((d) => d.deviceModelId);
   const readyStep1 = drafts.every((d) => d.storageGb > 0);
 
-  const update = (i: number, patch: Partial<Draft>) =>
+  // Any change to the devices or payout choice invalidates a booking made against the old numbers.
+  const update = (i: number, patch: Partial<Draft>) => {
+    setBooked(null);
     setDrafts((prev) => prev.map((d, idx) => (idx === i ? { ...d, ...patch } : d)));
+  };
 
   const conditionGroups = useMemo(() => {
     const map = new Map<string, typeof catalog.conditions>();
@@ -117,7 +130,7 @@ function TradeInPage() {
       map.get(c.group_key)!.push(c);
     }
     return Array.from(map.entries());
-  }, [catalog.conditions]);
+  }, [catalog]);
 
   return (
     <>
@@ -147,7 +160,11 @@ function TradeInPage() {
                 <span
                   className={cn(
                     "grid size-6 place-items-center rounded-full text-[11px]",
-                    i < step ? "bg-ink text-paper" : i === step ? "bg-primary text-ink" : "bg-ink/10 text-ink/50",
+                    i < step
+                      ? "bg-ink text-paper"
+                      : i === step
+                        ? "bg-primary text-ink"
+                        : "bg-ink/10 text-ink/50",
                   )}
                 >
                   {i < step ? <Check className="size-3" /> : i + 1}
@@ -164,6 +181,22 @@ function TradeInPage() {
           </div>
         </div>
 
+        {catalogQuery.isError ? (
+          <p
+            role="alert"
+            className="mb-6 rounded-2xl border border-ink/10 bg-ink/5 px-4 py-3 text-sm text-ink"
+          >
+            We couldn't load the device list.{" "}
+            <button
+              type="button"
+              className="font-semibold underline"
+              onClick={() => void catalogQuery.refetch()}
+            >
+              Try again
+            </button>
+          </p>
+        ) : null}
+
         {catalogQuery.isLoading ? (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <Loader2 className="size-4 animate-spin" /> Loading the device list…
@@ -171,7 +204,12 @@ function TradeInPage() {
         ) : null}
 
         {error ? (
-          <p className="mb-6 rounded-2xl border border-ink/10 bg-ink/5 px-4 py-3 text-sm text-ink">{error}</p>
+          <p
+            role="alert"
+            className="mb-6 rounded-2xl border border-ink/10 bg-ink/5 px-4 py-3 text-sm text-ink"
+          >
+            {error}
+          </p>
         ) : null}
 
         {/* STEP 0 */}
@@ -190,7 +228,10 @@ function TradeInPage() {
                     {drafts.length > 1 ? (
                       <button
                         type="button"
-                        onClick={() => setDrafts((p) => p.filter((_, idx) => idx !== i))}
+                        onClick={() => {
+                          setBooked(null);
+                          setDrafts((p) => p.filter((_, idx) => idx !== i));
+                        }}
                         className="inline-flex items-center gap-1 text-xs font-semibold text-ink/60 hover:text-ink"
                       >
                         <Trash2 className="size-3.5" /> Remove
@@ -198,6 +239,7 @@ function TradeInPage() {
                     ) : null}
                   </div>
                   <select
+                    aria-label={`Device ${i + 1}`}
                     value={d.deviceModelId}
                     onChange={(e) =>
                       update(i, { deviceModelId: e.target.value, storageGb: 0, color: "" })
@@ -218,7 +260,10 @@ function TradeInPage() {
             {drafts.length < 5 ? (
               <button
                 type="button"
-                onClick={() => setDrafts((p) => [...p, emptyDraft()])}
+                onClick={() => {
+                  setBooked(null);
+                  setDrafts((p) => [...p, emptyDraft()]);
+                }}
                 className="mt-4 inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-primary/25"
               >
                 <Plus className="size-4" /> Add another device
@@ -240,14 +285,19 @@ function TradeInPage() {
               {drafts.map((d, i) => {
                 const model = catalog.devices.find((m) => m.id === d.deviceModelId);
                 return (
-                  <div key={i} className="rounded-[28px] border border-ink/10 bg-white/60 p-5 sm:p-7">
+                  <div
+                    key={i}
+                    className="rounded-[28px] border border-ink/10 bg-white/60 p-5 sm:p-7"
+                  >
                     <p className="text-lg font-extrabold tracking-[-0.03em] text-ink">
                       {model ? `${model.brand} ${model.model_name}` : `Device ${i + 1}`}
                     </p>
 
                     <div className="mt-5 grid gap-4 sm:grid-cols-2">
                       <label className="block">
-                        <span className="text-xs font-bold tracking-[0.16em] text-ink/50 uppercase">Storage</span>
+                        <span className="text-xs font-bold tracking-[0.16em] text-ink/50 uppercase">
+                          Storage
+                        </span>
                         <select
                           value={d.storageGb || ""}
                           onChange={(e) => update(i, { storageGb: Number(e.target.value) })}
@@ -262,7 +312,9 @@ function TradeInPage() {
                         </select>
                       </label>
                       <label className="block">
-                        <span className="text-xs font-bold tracking-[0.16em] text-ink/50 uppercase">Colour</span>
+                        <span className="text-xs font-bold tracking-[0.16em] text-ink/50 uppercase">
+                          Colour
+                        </span>
                         <select
                           value={d.color}
                           onChange={(e) => update(i, { color: e.target.value })}
@@ -291,6 +343,7 @@ function TradeInPage() {
                                 key={opt.id}
                                 type="button"
                                 title={opt.helper ?? undefined}
+                                aria-pressed={on}
                                 onClick={() =>
                                   update(i, {
                                     conditionCodes: on
@@ -342,7 +395,9 @@ function TradeInPage() {
                         <select
                           value={d.batteryReplaced}
                           onChange={(e) =>
-                            update(i, { batteryReplaced: e.target.value as Draft["batteryReplaced"] })
+                            update(i, {
+                              batteryReplaced: e.target.value as Draft["batteryReplaced"],
+                            })
                           }
                           className="mt-2 w-full rounded-2xl border border-ink/15 bg-paper px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-ink"
                         >
@@ -369,14 +424,20 @@ function TradeInPage() {
               {(
                 [
                   { key: "upgrade", title: "Upgrade", body: "Put it towards a new device." },
-                  { key: "store_credit", title: "Store credit", body: "Full value, spend anytime." },
+                  {
+                    key: "store_credit",
+                    title: "Store credit",
+                    body: "Full value, spend anytime.",
+                  },
                   { key: "cash", title: "Cash out", body: "Mobile money or transfer." },
                 ] as const
               ).map((opt) => (
                 <button
                   key={opt.key}
                   type="button"
+                  aria-pressed={payoutMode === opt.key}
                   onClick={() => {
+                    setBooked(null);
                     setPayoutMode(opt.key);
                     if (opt.key !== "upgrade") setTargetDeviceId(null);
                   }}
@@ -400,7 +461,10 @@ function TradeInPage() {
                 </span>
                 <select
                   value={targetDeviceId ?? ""}
-                  onChange={(e) => setTargetDeviceId(e.target.value || null)}
+                  onChange={(e) => {
+                    setBooked(null);
+                    setTargetDeviceId(e.target.value || null);
+                  }}
                   className="mt-2 w-full rounded-2xl border border-ink/15 bg-paper px-4 py-3 text-base font-semibold text-ink outline-none focus:border-ink"
                 >
                   <option value="">Choose a device…</option>
@@ -418,13 +482,18 @@ function TradeInPage() {
         {/* STEP 3 */}
         {step === 3 && estimate ? (
           <Reveal>
-            <h2 className="display-lg text-[clamp(1.6rem,4vw,2.6rem)] text-ink">Here's where you land.</h2>
+            <h2 className="display-lg text-[clamp(1.6rem,4vw,2.6rem)] text-ink">
+              Here's where you land.
+            </h2>
 
             <div className="mt-8 grid gap-5 lg:grid-cols-[1.2fr_1fr]">
               <div className="rounded-[28px] border border-ink/10 bg-white/60 p-6 sm:p-8">
                 <ul className="space-y-4">
                   {estimate.devices.map((d) => (
-                    <li key={d.label} className="flex items-baseline justify-between gap-4 border-b border-ink/8 pb-4">
+                    <li
+                      key={d.label}
+                      className="flex items-baseline justify-between gap-4 border-b border-ink/8 pb-4"
+                    >
                       <span className="text-sm font-semibold text-ink">{d.label}</span>
                       <span className="text-right">
                         <span className="block text-lg font-extrabold tracking-[-0.03em] text-ink">
@@ -479,7 +548,12 @@ function TradeInPage() {
                     <p className="text-sm font-bold">Booked — {booked.quoteNumber}</p>
                     <p className="mt-2 text-sm">
                       We'll message you to arrange pickup. Your quote holds until{" "}
-                      {new Date(booked.expiresAt).toLocaleDateString()}.
+                      {new Date(booked.expiresAt).toLocaleDateString("en-GB", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                      .
                     </p>
                   </div>
                 ) : (
@@ -488,6 +562,8 @@ function TradeInPage() {
                       value={contact.name}
                       onChange={(e) => setContact((c) => ({ ...c, name: e.target.value }))}
                       placeholder="Your name"
+                      aria-label="Your name"
+                      autoComplete="name"
                       maxLength={80}
                       className="w-full rounded-2xl border border-paper/20 bg-transparent px-4 py-3 text-sm text-paper placeholder:text-paper/40 outline-none focus:border-primary"
                     />
@@ -495,6 +571,10 @@ function TradeInPage() {
                       value={contact.phone}
                       onChange={(e) => setContact((c) => ({ ...c, phone: e.target.value }))}
                       placeholder="Phone number"
+                      aria-label="Phone number"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
                       maxLength={24}
                       className="w-full rounded-2xl border border-paper/20 bg-transparent px-4 py-3 text-sm text-paper placeholder:text-paper/40 outline-none focus:border-primary"
                     />
@@ -502,6 +582,9 @@ function TradeInPage() {
                       value={contact.whatsapp}
                       onChange={(e) => setContact((c) => ({ ...c, whatsapp: e.target.value }))}
                       placeholder="WhatsApp (optional)"
+                      aria-label="WhatsApp number (optional)"
+                      type="tel"
+                      inputMode="tel"
                       maxLength={24}
                       className="w-full rounded-2xl border border-paper/20 bg-transparent px-4 py-3 text-sm text-paper placeholder:text-paper/40 outline-none focus:border-primary"
                     />
@@ -509,12 +592,16 @@ function TradeInPage() {
                       <button
                         type="button"
                         disabled={
-                          bookMutation.isPending || contact.name.trim().length < 2 || contact.phone.trim().length < 7
+                          bookMutation.isPending ||
+                          contact.name.trim().length < 2 ||
+                          contact.phone.trim().length < 7
                         }
                         onClick={() => bookMutation.mutate()}
                         className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-ink transition-transform duration-300 disabled:opacity-40"
                       >
-                        {bookMutation.isPending ? <Loader2 className="size-4 animate-spin" /> : null}
+                        {bookMutation.isPending ? (
+                          <Loader2 className="size-4 animate-spin" />
+                        ) : null}
                         Book your trade-in
                       </button>
                     </Magnetic>

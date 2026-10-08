@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
+export function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 export function useScrollProgress() {
   const [progress, setProgress] = useState(0);
 
@@ -80,7 +86,9 @@ export function Parallax({
 
   return (
     <div ref={ref} className={cn(className)}>
-      <div style={{ transform: `translate3d(0, ${offset.toFixed(2)}px, 0)`, willChange: "transform" }}>
+      <div
+        style={{ transform: `translate3d(0, ${offset.toFixed(2)}px, 0)`, willChange: "transform" }}
+      >
         {children}
       </div>
     </div>
@@ -98,7 +106,7 @@ export function Magnetic({ children, className }: { children: ReactNode; classNa
       style={{ transition: "transform 420ms cubic-bezier(0.16,1,0.3,1)" }}
       onPointerMove={(event) => {
         const node = ref.current;
-        if (!node) return;
+        if (!node || prefersReducedMotion() || event.pointerType === "touch") return;
         const rect = node.getBoundingClientRect();
         const x = event.clientX - rect.left - rect.width / 2;
         const y = event.clientY - rect.top - rect.height / 2;
@@ -134,6 +142,11 @@ export function CountUp({
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
+    if (prefersReducedMotion()) {
+      setValue(to);
+      return;
+    }
+    let frame = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
@@ -141,19 +154,23 @@ export function CountUp({
       const tick = (now: number) => {
         const t = Math.min(1, (now - start) / duration);
         setValue(Math.round(to * (1 - Math.pow(1 - t, 3))));
-        if (t < 1) requestAnimationFrame(tick);
+        if (t < 1) frame = requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     });
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [to, duration]);
+
+  const format = (n: number) => `${prefix}${n.toLocaleString("en-GH")}${suffix}`;
 
   return (
     <span ref={ref}>
-      {prefix}
-      {value.toLocaleString()}
-      {suffix}
+      <span aria-hidden="true">{format(value)}</span>
+      <span className="sr-only">{format(to)}</span>
     </span>
   );
 }

@@ -25,7 +25,11 @@ export function AdminNav() {
   return (
     <div className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/85 backdrop-blur-xl">
       <div className="mx-auto flex w-full max-w-[1500px] items-center gap-3 px-4 py-3 sm:px-6">
-        <Link to="/admin/dashboard" className="flex items-center gap-2" aria-label="M.tech admin home">
+        <Link
+          to="/admin/dashboard"
+          className="flex items-center gap-2"
+          aria-label="M.tech admin home"
+        >
           <span className="grid size-8 place-items-center rounded-full bg-ink text-primary">
             <MtechMark className="h-4 w-auto" />
           </span>
@@ -34,7 +38,10 @@ export function AdminNav() {
           </span>
         </Link>
 
-        <nav className="ml-2 flex flex-1 items-center gap-1 overflow-x-auto" aria-label="Admin sections">
+        <nav
+          className="ml-2 flex flex-1 items-center gap-1 overflow-x-auto"
+          aria-label="Admin sections"
+        >
           {links.map((l) => (
             <Link
               key={l.to}

@@ -32,20 +32,58 @@ export const Route = createFileRoute("/_authenticated/admin/recommerce")({
   component: AdminRecommerce,
 });
 
-const ghs = (n: number) =>
-  new Intl.NumberFormat("en-GH", { style: "currency", currency: "GHS", maximumFractionDigits: 0 }).format(
-    Number(n || 0),
-  );
+type Overview = Awaited<ReturnType<typeof getAdminOverview>>;
+type ModelRow = Overview["models"][number];
+type RulesRow = Overview["rules"][number];
+type QuoteDetail = Awaited<ReturnType<typeof getQuoteDetail>>;
+type MarketInput = {
+  deviceModelId: string;
+  storageGb: number;
+  ghanaMarketValueGhs: number;
+  appleBenchmarkUsd: number | null;
+  source: string | null;
+  notes: string | null;
+};
+type RepairInput = {
+  deviceModelId: string;
+  repairType: string;
+  costGhs: number;
+  vendor: string | null;
+};
+type ModelInput = {
+  brand: string;
+  family: string;
+  modelName: string;
+  releaseDate: string;
+  originalMsrpUsd: number;
+  storageOptions: number[];
+  colors: string[];
+};
+type RulesInput = {
+  versionLabel: string;
+  marginByAgeTier: Record<string, number>;
+  conditionDeductions: Record<string, number>;
+  storageUplift: Record<string, number>;
+  batteryDegradationCurve: Record<string, number[]>;
+  warrantyReservePct: number;
+  targetRoiPct: number;
+  inventoryAdjustmentPct: number;
+  cashOutRate: number;
+  storeCreditRate: number;
+};
+type BreakdownLine = { label: string; amountGhs: number };
+/** `breakdown` is stored as JSON, so give the parts the console reads a shape. */
+const breakdownOf = (value: unknown) =>
+  (value ?? {}) as { grade?: string; lines?: BreakdownLine[] };
 
-const tabs = [
-  "Dashboard",
-  "Quotes",
-  "Devices",
-  "Market",
-  "Repairs",
-  "Rules",
-  "Reporting",
-] as const;
+const ghs = (n: number) =>
+  new Intl.NumberFormat("en-GH", {
+    style: "currency",
+    currency: "GHS",
+    maximumFractionDigits: 0,
+  }).format(Number(n || 0));
+
+const tabs = ["Dashboard", "Quotes", "Devices", "Market", "Repairs", "Rules", "Reporting"] as const;
 type Tab = (typeof tabs)[number];
 
 function AdminRecommerce() {
@@ -76,28 +114,38 @@ function AdminRecommerce() {
     mutationFn: useServerFn(setQuoteStatus),
     onSuccess: invalidate,
   });
-  const marketMut = useMutation({ mutationFn: useServerFn(saveMarketValue), onSuccess: invalidate });
+  const marketMut = useMutation({
+    mutationFn: useServerFn(saveMarketValue),
+    onSuccess: invalidate,
+  });
   const repairMut = useMutation({ mutationFn: useServerFn(saveRepairCost), onSuccess: invalidate });
   const modelMut = useMutation({ mutationFn: useServerFn(saveDeviceModel), onSuccess: invalidate });
-  const toggleMut = useMutation({ mutationFn: useServerFn(toggleDeviceModel), onSuccess: invalidate });
-  const rulesMut = useMutation({ mutationFn: useServerFn(saveBusinessRules), onSuccess: invalidate });
-  const overrideMut = useMutation({ mutationFn: useServerFn(logManagerOverride), onSuccess: invalidate });
+  const toggleMut = useMutation({
+    mutationFn: useServerFn(toggleDeviceModel),
+    onSuccess: invalidate,
+  });
+  const rulesMut = useMutation({
+    mutationFn: useServerFn(saveBusinessRules),
+    onSuccess: invalidate,
+  });
+  const overrideMut = useMutation({
+    mutationFn: useServerFn(logManagerOverride),
+    onSuccess: invalidate,
+  });
 
   const data = overview.data;
   const models = data?.models ?? [];
-  const quotes = data?.quotes ?? [];
-  const activeRules = (data?.rules ?? []).find((r: any) => r.is_active) ?? (data?.rules ?? [])[0];
+  const quotes = useMemo(() => data?.quotes ?? [], [data?.quotes]);
+  const activeRules = (data?.rules ?? []).find((r) => r.is_active) ?? (data?.rules ?? [])[0];
 
   const stats = useMemo(() => {
     const today = new Date().toDateString();
-    const todays = quotes.filter((q: any) => new Date(q.created_at).toDateString() === today);
-    const week = quotes.filter(
-      (q: any) => Date.now() - new Date(q.created_at).getTime() < 7 * 864e5,
-    );
+    const todays = quotes.filter((q) => new Date(q.created_at).toDateString() === today);
+    const week = quotes.filter((q) => Date.now() - new Date(q.created_at).getTime() < 7 * 864e5);
     const margin =
       week.length > 0
         ? week.reduce(
-            (s: number, q: any) =>
+            (s: number, q) =>
               s +
               (Number(q.calculated_offer_ghs) > 0
                 ? 1 - Number(q.published_customer_price_ghs) / Number(q.calculated_offer_ghs)
@@ -107,12 +155,12 @@ function AdminRecommerce() {
         : 0;
     return {
       today: todays.length,
-      pending: quotes.filter((q: any) => q.status === "submitted").length,
+      pending: quotes.filter((q) => q.status === "submitted").length,
       week: week.length,
-      volume: week.reduce((s: number, q: any) => s + Number(q.published_customer_price_ghs || 0), 0),
+      volume: week.reduce((s: number, q) => s + Number(q.published_customer_price_ghs || 0), 0),
       margin,
       expiring: quotes.filter(
-        (q: any) =>
+        (q) =>
           q.status === "submitted" && new Date(q.expires_at).getTime() - Date.now() < 2 * 864e5,
       ).length,
     };
@@ -192,7 +240,9 @@ function AdminRecommerce() {
               { label: "Expiring in 48h", value: String(stats.expiring) },
             ].map((c) => (
               <div key={c.label} className="rounded-3xl border border-paper/10 bg-paper/5 p-6">
-                <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">{c.label}</p>
+                <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">
+                  {c.label}
+                </p>
                 <p className="mt-3 text-3xl font-extrabold tracking-[-0.04em]">{c.value}</p>
               </div>
             ))}
@@ -204,13 +254,24 @@ function AdminRecommerce() {
             <table className="w-full min-w-[900px] text-left text-sm">
               <thead className="bg-paper/5 text-xs tracking-[0.14em] text-paper/50 uppercase">
                 <tr>
-                  {["Quote", "Customer", "Target", "Mode", "Internal", "Published", "Status", ""].map((h) => (
-                    <th key={h} className="px-4 py-3 font-bold">{h}</th>
+                  {[
+                    "Quote",
+                    "Customer",
+                    "Target",
+                    "Mode",
+                    "Internal",
+                    "Published",
+                    "Status",
+                    "",
+                  ].map((h) => (
+                    <th key={h} className="px-4 py-3 font-bold">
+                      {h}
+                    </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {quotes.map((q: any) => (
+                {quotes.map((q) => (
                   <tr key={q.id} className="border-t border-paper/8">
                     <td className="px-4 py-3 font-mono text-xs">{q.quote_number}</td>
                     <td className="px-4 py-3">
@@ -227,15 +288,19 @@ function AdminRecommerce() {
                       <select
                         value={q.status}
                         onChange={(e) =>
-                          statusMut.mutate({ data: { quoteId: q.id, status: e.target.value as never } })
+                          statusMut.mutate({
+                            data: { quoteId: q.id, status: e.target.value as never },
+                          })
                         }
                         className="rounded-full border border-paper/20 bg-transparent px-3 py-1 text-xs"
                       >
-                        {["draft", "submitted", "verified", "accepted", "declined", "expired"].map((s) => (
-                          <option key={s} value={s} className="text-ink">
-                            {s}
-                          </option>
-                        ))}
+                        {["draft", "submitted", "verified", "accepted", "declined", "expired"].map(
+                          (s) => (
+                            <option key={s} value={s} className="text-ink">
+                              {s}
+                            </option>
+                          ),
+                        )}
                       </select>
                     </td>
                     <td className="px-4 py-3">
@@ -282,12 +347,14 @@ function AdminRecommerce() {
                 <thead className="bg-paper/5 text-xs tracking-[0.14em] text-paper/50 uppercase">
                   <tr>
                     {["Brand", "Model", "Released", "MSRP", "Storage", "Active"].map((h) => (
-                      <th key={h} className="px-4 py-3 font-bold">{h}</th>
+                      <th key={h} className="px-4 py-3 font-bold">
+                        {h}
+                      </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {models.map((m: any) => (
+                  {models.map((m) => (
                     <tr key={m.id} className="border-t border-paper/8">
                       <td className="px-4 py-3">{m.brand}</td>
                       <td className="px-4 py-3 font-semibold">{m.model_name}</td>
@@ -299,7 +366,9 @@ function AdminRecommerce() {
                       <td className="px-4 py-3">
                         <button
                           type="button"
-                          onClick={() => toggleMut.mutate({ data: { id: m.id, isActive: !m.is_active } })}
+                          onClick={() =>
+                            toggleMut.mutate({ data: { id: m.id, isActive: !m.is_active } })
+                          }
                           className={cn(
                             "rounded-full px-3 py-1 text-xs font-bold",
                             m.is_active ? "bg-primary text-ink" : "bg-paper/10 text-paper/60",
@@ -313,7 +382,10 @@ function AdminRecommerce() {
                 </tbody>
               </table>
             </div>
-            <NewModelForm onSave={(p) => modelMut.mutate({ data: p })} saving={modelMut.isPending} />
+            <NewModelForm
+              onSave={(p) => modelMut.mutate({ data: p })}
+              saving={modelMut.isPending}
+            />
           </div>
         ) : null}
 
@@ -323,14 +395,18 @@ function AdminRecommerce() {
               <table className="w-full min-w-[700px] text-left text-sm">
                 <thead className="bg-paper/5 text-xs tracking-[0.14em] text-paper/50 uppercase">
                   <tr>
-                    {["Device", "Storage", "Benchmark USD", "Ghana GHS", "Source", "Effective"].map((h) => (
-                      <th key={h} className="px-4 py-3 font-bold">{h}</th>
-                    ))}
+                    {["Device", "Storage", "Benchmark USD", "Ghana GHS", "Source", "Effective"].map(
+                      (h) => (
+                        <th key={h} className="px-4 py-3 font-bold">
+                          {h}
+                        </th>
+                      ),
+                    )}
                   </tr>
                 </thead>
                 <tbody>
-                  {(data?.market ?? []).map((r: any) => {
-                    const m = models.find((x: any) => x.id === r.device_model_id);
+                  {(data?.market ?? []).map((r) => {
+                    const m = models.find((x) => x.id === r.device_model_id);
                     return (
                       <tr key={r.id} className="border-t border-paper/8">
                         <td className="px-4 py-3">{m ? `${m.brand} ${m.model_name}` : "—"}</td>
@@ -364,13 +440,15 @@ function AdminRecommerce() {
                 <thead className="bg-paper/5 text-xs tracking-[0.14em] text-paper/50 uppercase">
                   <tr>
                     {["Device", "Repair", "Cost GHS", "Vendor"].map((h) => (
-                      <th key={h} className="px-4 py-3 font-bold">{h}</th>
+                      <th key={h} className="px-4 py-3 font-bold">
+                        {h}
+                      </th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {(data?.repairs ?? []).map((r: any) => {
-                    const m = models.find((x: any) => x.id === r.device_model_id);
+                  {(data?.repairs ?? []).map((r) => {
+                    const m = models.find((x) => x.id === r.device_model_id);
                     return (
                       <tr key={r.id} className="border-t border-paper/8">
                         <td className="px-4 py-3">{m ? `${m.brand} ${m.model_name}` : "—"}</td>
@@ -412,20 +490,22 @@ function AdminRecommerce() {
               ];
               return buckets.map((b) => {
                 const rows = quotes.filter(
-                  (q: any) => Date.now() - new Date(q.created_at).getTime() < b.ms,
+                  (q) => Date.now() - new Date(q.created_at).getTime() < b.ms,
                 );
                 const payout = rows.reduce(
-                  (s: number, q: any) => s + Number(q.published_customer_price_ghs || 0),
+                  (s: number, q) => s + Number(q.published_customer_price_ghs || 0),
                   0,
                 );
                 const internal = rows.reduce(
-                  (s: number, q: any) => s + Number(q.calculated_offer_ghs || 0),
+                  (s: number, q) => s + Number(q.calculated_offer_ghs || 0),
                   0,
                 );
-                const accepted = rows.filter((q: any) => q.status === "accepted").length;
+                const accepted = rows.filter((q) => q.status === "accepted").length;
                 return (
                   <div key={b.label} className="rounded-3xl border border-paper/10 bg-paper/5 p-6">
-                    <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">{b.label}</p>
+                    <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">
+                      {b.label}
+                    </p>
                     <p className="mt-3 text-3xl font-extrabold tracking-[-0.04em]">{rows.length}</p>
                     <p className="mt-1 text-xs text-paper/50">quotes</p>
                     <dl className="mt-5 space-y-1 text-sm">
@@ -451,8 +531,11 @@ function AdminRecommerce() {
                 Manager overrides
               </p>
               <ul className="mt-4 space-y-2 text-sm">
-                {(data?.overrides ?? []).map((o: any) => (
-                  <li key={o.id} className="flex flex-wrap justify-between gap-3 border-b border-paper/8 pb-2">
+                {(data?.overrides ?? []).map((o) => (
+                  <li
+                    key={o.id}
+                    className="flex flex-wrap justify-between gap-3 border-b border-paper/8 pb-2"
+                  >
                     <span className="text-paper/70">{o.reason}</span>
                     <span>
                       {ghs(o.original_offer)} → {ghs(o.approved_offer)}{" "}
@@ -477,8 +560,13 @@ function QuoteInspector({
   onOverride,
   saving,
 }: {
-  detail: any;
-  onOverride: (p: { quoteId: string; originalOffer: number; approvedOffer: number; reason: string }) => void;
+  detail: QuoteDetail | undefined;
+  onOverride: (p: {
+    quoteId: string;
+    originalOffer: number;
+    approvedOffer: number;
+    reason: string;
+  }) => void;
   saving: boolean;
 }) {
   const [approved, setApproved] = useState("");
@@ -490,39 +578,46 @@ function QuoteInspector({
     <div className="grid gap-6 lg:grid-cols-2">
       <div>
         <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">Breakdown</p>
-        {(detail.devices ?? []).map((d: any) => (
-          <div key={d.id} className="mt-4 rounded-2xl border border-paper/10 p-4">
-            <p className="font-semibold">{d.device_label}</p>
-            <p className="text-xs text-paper/45">
-              Grade {d.breakdown?.grade ?? "—"} · battery {d.reported_battery_health_pct ?? "—"}%
-            </p>
-            <ul className="mt-3 space-y-1 text-sm">
-              {(d.breakdown?.lines ?? []).map((l: any, i: number) => (
-                <li key={i} className="flex justify-between">
-                  <span className="text-paper/60">{l.label}</span>
-                  <span className={l.amountGhs < 0 ? "text-paper/80" : "text-primary"}>
-                    {ghs(l.amountGhs)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 flex justify-between border-t border-paper/10 pt-2 text-sm font-bold">
-              <span>Final</span>
-              <span>{ghs(d.estimated_value_ghs)}</span>
-            </p>
-            <p className="mt-3 rounded-xl bg-paper/5 p-3 text-xs text-paper/60">
-              Authenticity: <strong className="text-paper">{d.battery_authenticity_flag}</strong>
-              {d.authenticity_note ? ` — ${d.authenticity_note}` : ""}
-            </p>
-          </div>
-        ))}
+        {(detail.devices ?? []).map((d) => {
+          const breakdown = breakdownOf(d.breakdown);
+          return (
+            <div key={d.id} className="mt-4 rounded-2xl border border-paper/10 p-4">
+              <p className="font-semibold">{d.device_label}</p>
+              <p className="text-xs text-paper/45">
+                Grade {breakdown.grade ?? "—"} · battery {d.reported_battery_health_pct ?? "—"}%
+              </p>
+              <ul className="mt-3 space-y-1 text-sm">
+                {(breakdown.lines ?? []).map((l, i) => (
+                  <li key={i} className="flex justify-between">
+                    <span className="text-paper/60">{l.label}</span>
+                    <span className={l.amountGhs < 0 ? "text-paper/80" : "text-primary"}>
+                      {ghs(l.amountGhs)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 flex justify-between border-t border-paper/10 pt-2 text-sm font-bold">
+                <span>Final</span>
+                <span>{ghs(d.estimated_value_ghs)}</span>
+              </p>
+              <p className="mt-3 rounded-xl bg-paper/5 p-3 text-xs text-paper/60">
+                Authenticity: <strong className="text-paper">{d.battery_authenticity_flag}</strong>
+                {d.authenticity_note ? ` — ${d.authenticity_note}` : ""}
+              </p>
+            </div>
+          );
+        })}
       </div>
 
       <div>
-        <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">Manager override</p>
+        <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">
+          Manager override
+        </p>
         <p className="mt-3 text-sm text-paper/60">
           Recommended payout {ghs(quote.published_customer_price_ghs)} · rules version{" "}
-          <span className="font-mono text-xs">{String(quote.business_rules_version).slice(0, 8)}</span>
+          <span className="font-mono text-xs">
+            {String(quote.business_rules_version).slice(0, 8)}
+          </span>
         </p>
         <input
           value={approved}
@@ -568,8 +663,8 @@ function MarketForm({
   onSave,
   saving,
 }: {
-  models: any[];
-  onSave: (p: any) => void;
+  models: ModelRow[];
+  onSave: (p: MarketInput) => void;
   saving: boolean;
 }) {
   const [modelId, setModelId] = useState("");
@@ -581,9 +676,13 @@ function MarketForm({
 
   return (
     <div className={panelClass}>
-      <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">New market snapshot</p>
+      <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">
+        New market snapshot
+      </p>
       <select value={modelId} onChange={(e) => setModelId(e.target.value)} className={fieldClass}>
-        <option value="" className="text-ink">Device…</option>
+        <option value="" className="text-ink">
+          Device…
+        </option>
         {models.map((m) => (
           <option key={m.id} value={m.id} className="text-ink">
             {m.brand} {m.model_name}
@@ -591,16 +690,33 @@ function MarketForm({
         ))}
       </select>
       <select value={storage} onChange={(e) => setStorage(e.target.value)} className={fieldClass}>
-        <option value="" className="text-ink">Storage…</option>
+        <option value="" className="text-ink">
+          Storage…
+        </option>
         {((model?.storage_options as number[]) ?? []).map((s) => (
           <option key={s} value={s} className="text-ink">
             {s}GB
           </option>
         ))}
       </select>
-      <input value={value} onChange={(e) => setValue(e.target.value)} placeholder="Ghana market GHS" className={fieldClass} />
-      <input value={benchmark} onChange={(e) => setBenchmark(e.target.value)} placeholder="Benchmark USD (optional)" className={fieldClass} />
-      <input value={source} onChange={(e) => setSource(e.target.value)} placeholder="Source" className={fieldClass} />
+      <input
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        placeholder="Ghana market GHS"
+        className={fieldClass}
+      />
+      <input
+        value={benchmark}
+        onChange={(e) => setBenchmark(e.target.value)}
+        placeholder="Benchmark USD (optional)"
+        className={fieldClass}
+      />
+      <input
+        value={source}
+        onChange={(e) => setSource(e.target.value)}
+        placeholder="Source"
+        className={fieldClass}
+      />
       <button
         type="button"
         disabled={saving || !modelId || !storage || !value}
@@ -622,7 +738,15 @@ function MarketForm({
   );
 }
 
-function RepairForm({ models, onSave, saving }: { models: any[]; onSave: (p: any) => void; saving: boolean }) {
+function RepairForm({
+  models,
+  onSave,
+  saving,
+}: {
+  models: ModelRow[];
+  onSave: (p: RepairInput) => void;
+  saving: boolean;
+}) {
   const [modelId, setModelId] = useState("");
   const [type, setType] = useState("");
   const [cost, setCost] = useState("");
@@ -631,21 +755,43 @@ function RepairForm({ models, onSave, saving }: { models: any[]; onSave: (p: any
     <div className={panelClass}>
       <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">Add repair cost</p>
       <select value={modelId} onChange={(e) => setModelId(e.target.value)} className={fieldClass}>
-        <option value="" className="text-ink">Device…</option>
+        <option value="" className="text-ink">
+          Device…
+        </option>
         {models.map((m) => (
           <option key={m.id} value={m.id} className="text-ink">
             {m.brand} {m.model_name}
           </option>
         ))}
       </select>
-      <input value={type} onChange={(e) => setType(e.target.value)} placeholder="Repair type (e.g. screen)" className={fieldClass} />
-      <input value={cost} onChange={(e) => setCost(e.target.value)} placeholder="Cost GHS" className={fieldClass} />
-      <input value={vendor} onChange={(e) => setVendor(e.target.value)} placeholder="Vendor" className={fieldClass} />
+      <input
+        value={type}
+        onChange={(e) => setType(e.target.value)}
+        placeholder="Repair type (e.g. screen)"
+        className={fieldClass}
+      />
+      <input
+        value={cost}
+        onChange={(e) => setCost(e.target.value)}
+        placeholder="Cost GHS"
+        className={fieldClass}
+      />
+      <input
+        value={vendor}
+        onChange={(e) => setVendor(e.target.value)}
+        placeholder="Vendor"
+        className={fieldClass}
+      />
       <button
         type="button"
         disabled={saving || !modelId || type.length < 2 || !cost}
         onClick={() =>
-          onSave({ deviceModelId: modelId, repairType: type, costGhs: Number(cost), vendor: vendor || null })
+          onSave({
+            deviceModelId: modelId,
+            repairType: type,
+            costGhs: Number(cost),
+            vendor: vendor || null,
+          })
         }
         className="mt-4 w-full rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-ink disabled:opacity-40"
       >
@@ -655,7 +801,7 @@ function RepairForm({ models, onSave, saving }: { models: any[]; onSave: (p: any
   );
 }
 
-function NewModelForm({ onSave, saving }: { onSave: (p: any) => void; saving: boolean }) {
+function NewModelForm({ onSave, saving }: { onSave: (p: ModelInput) => void; saving: boolean }) {
   const [f, setF] = useState({
     brand: "",
     family: "",
@@ -665,17 +811,50 @@ function NewModelForm({ onSave, saving }: { onSave: (p: any) => void; saving: bo
     storage: "",
     colors: "",
   });
-  const set = (k: keyof typeof f) => (e: any) => setF({ ...f, [k]: e.target.value });
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setF({ ...f, [k]: e.target.value });
   return (
     <div className={panelClass}>
-      <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">Add device model</p>
+      <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">
+        Add device model
+      </p>
       <input value={f.brand} onChange={set("brand")} placeholder="Brand" className={fieldClass} />
-      <input value={f.family} onChange={set("family")} placeholder="Family" className={fieldClass} />
-      <input value={f.modelName} onChange={set("modelName")} placeholder="Model name" className={fieldClass} />
-      <input value={f.releaseDate} onChange={set("releaseDate")} placeholder="Release date YYYY-MM-DD" className={fieldClass} />
-      <input value={f.msrp} onChange={set("msrp")} placeholder="Original MSRP USD" className={fieldClass} />
-      <input value={f.storage} onChange={set("storage")} placeholder="Storage options e.g. 128,256" className={fieldClass} />
-      <input value={f.colors} onChange={set("colors")} placeholder="Colours e.g. Black,Silver" className={fieldClass} />
+      <input
+        value={f.family}
+        onChange={set("family")}
+        placeholder="Family"
+        className={fieldClass}
+      />
+      <input
+        value={f.modelName}
+        onChange={set("modelName")}
+        placeholder="Model name"
+        className={fieldClass}
+      />
+      <input
+        value={f.releaseDate}
+        onChange={set("releaseDate")}
+        placeholder="Release date YYYY-MM-DD"
+        className={fieldClass}
+      />
+      <input
+        value={f.msrp}
+        onChange={set("msrp")}
+        placeholder="Original MSRP USD"
+        className={fieldClass}
+      />
+      <input
+        value={f.storage}
+        onChange={set("storage")}
+        placeholder="Storage options e.g. 128,256"
+        className={fieldClass}
+      />
+      <input
+        value={f.colors}
+        onChange={set("colors")}
+        placeholder="Colours e.g. Black,Silver"
+        className={fieldClass}
+      />
       <button
         type="button"
         disabled={saving || !f.brand || !f.modelName || !/^\d{4}-\d{2}-\d{2}$/.test(f.releaseDate)}
@@ -690,7 +869,10 @@ function NewModelForm({ onSave, saving }: { onSave: (p: any) => void; saving: bo
               .split(",")
               .map((s) => Number(s.trim()))
               .filter((n) => n > 0),
-            colors: f.colors.split(",").map((c) => c.trim()).filter(Boolean),
+            colors: f.colors
+              .split(",")
+              .map((c) => c.trim())
+              .filter(Boolean),
           })
         }
         className="mt-4 w-full rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-ink disabled:opacity-40"
@@ -708,10 +890,10 @@ function RulesPanel({
   onSave,
   saving,
 }: {
-  rules: any[];
-  active: any;
+  rules: RulesRow[];
+  active: RulesRow | undefined;
   isAdmin: boolean;
-  onSave: (p: any) => void;
+  onSave: (p: RulesInput) => void;
   saving: boolean;
 }) {
   const [draft, setDraft] = useState(() => JSON.stringify(active ?? {}, null, 2));
@@ -731,7 +913,12 @@ function RulesPanel({
           spellCheck={false}
           className="mt-4 w-full rounded-2xl border border-paper/15 bg-ink/60 p-4 font-mono text-xs text-paper outline-none focus:border-primary"
         />
-        <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="New version label" className={fieldClass} />
+        <input
+          value={label}
+          onChange={(e) => setLabel(e.target.value)}
+          placeholder="New version label"
+          className={fieldClass}
+        />
         {err ? <p className="mt-2 text-sm text-primary">{err}</p> : null}
         <button
           type="button"
@@ -763,7 +950,9 @@ function RulesPanel({
       </div>
 
       <div className={panelClass}>
-        <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">Version history</p>
+        <p className="text-xs font-bold tracking-[0.16em] text-paper/45 uppercase">
+          Version history
+        </p>
         <ul className="mt-4 space-y-2 text-sm">
           {rules.map((r) => (
             <li key={r.id} className="flex justify-between border-b border-paper/8 pb-2">

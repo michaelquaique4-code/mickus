@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { prefersReducedMotion } from "@/components/motion/Parallax";
 import { formatCedi, type DeviceSummary, type SeriesSummary } from "@/lib/catalog-types";
 
 function useTilt() {
@@ -8,6 +9,7 @@ function useTilt() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const handlers = {
     onPointerMove: (e: React.PointerEvent) => {
+      if (e.pointerType === "touch" || prefersReducedMotion()) return;
       const rect = ref.current?.getBoundingClientRect();
       if (!rect) return;
       setTilt({
@@ -51,7 +53,7 @@ export function SeriesCard({ series }: { series: SeriesSummary }) {
           {series.heroImageUrl ? (
             <img
               src={series.heroImageUrl}
-              alt={series.name}
+              alt=""
               loading="lazy"
               width={1024}
               height={1024}
@@ -61,7 +63,9 @@ export function SeriesCard({ series }: { series: SeriesSummary }) {
           <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
           <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
             <div>
-              <h3 className="text-2xl font-extrabold tracking-[-0.04em] text-paper">{series.name}</h3>
+              <h3 className="text-2xl font-extrabold tracking-[-0.04em] text-paper">
+                {series.name}
+              </h3>
               {series.tagline ? <p className="text-sm text-paper/70">{series.tagline}</p> : null}
             </div>
             <ArrowUpRight className="size-5 shrink-0 text-primary transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" />
@@ -85,13 +89,7 @@ export function SeriesCard({ series }: { series: SeriesSummary }) {
   );
 }
 
-export function DeviceCard({
-  device,
-  seriesSlug,
-}: {
-  device: DeviceSummary;
-  seriesSlug: string;
-}) {
+export function DeviceCard({ device, seriesSlug }: { device: DeviceSummary; seriesSlug: string }) {
   const { ref, handlers, style } = useTilt();
   return (
     <div
@@ -104,11 +102,13 @@ export function DeviceCard({
         to="/shop/$seriesSlug/$deviceSlug"
         params={{ seriesSlug, deviceSlug: device.slug }}
         className="relative block aspect-square overflow-hidden bg-ink"
+        tabIndex={-1}
+        aria-hidden="true"
       >
         {device.imageUrl ? (
           <img
             src={device.imageUrl}
-            alt={device.name}
+            alt=""
             loading="lazy"
             width={1024}
             height={1024}
@@ -137,6 +137,8 @@ export function DeviceCard({
             to="/shop/$seriesSlug/$deviceSlug"
             params={{ seriesSlug, deviceSlug: device.slug }}
             className="rounded-full border border-ink/15 px-4 py-2 text-xs font-bold tracking-[0.14em] text-ink uppercase transition-colors hover:border-ink"
+            aria-label={`View ${device.name}`}
+            tabIndex={-1}
           >
             View
           </Link>

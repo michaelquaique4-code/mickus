@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowUpRight, Loader2 } from "lucide-react";
-import { toast } from "sonner";
 import { Reveal } from "@/components/motion/Reveal";
 import { findProducts } from "@/lib/finder.functions";
 import type { FinderResult } from "@/lib/finder-types";
@@ -14,9 +13,16 @@ export const Route = createFileRoute("/finder")({
   head: () => ({
     meta: [
       { title: "Help me choose — M.tech Electronics" },
-      { name: "description", content: "Tell us your budget and what you need — we'll match you with the right phone, laptop or console from our stock." },
+      {
+        name: "description",
+        content:
+          "Tell us your budget and what you need — we'll match you with the right phone, laptop or console from our stock.",
+      },
       { property: "og:title", content: "Help me choose — M.tech Electronics" },
-      { property: "og:description", content: "Describe what you need and get matched to devices we actually have in stock." },
+      {
+        property: "og:description",
+        content: "Describe what you need and get matched to devices we actually have in stock.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -32,7 +38,7 @@ const examples = [
 
 function FinderPage() {
   const find = useServerFn(findProducts);
-  const { add, setOpen } = useCart();
+  const { add } = useCart();
   const [need, setNeed] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<FinderResult | null>(null);
@@ -43,8 +49,15 @@ function FinderPage() {
     setResult(null);
     try {
       setResult(await find({ data: { need: need.trim() } }));
-    } catch {
-      setResult({ picks: [], summary: "", error: "Couldn't get recommendations just now. Please try again." });
+    } catch (e) {
+      setResult({
+        picks: [],
+        summary: "",
+        error:
+          e instanceof Error && e.message.startsWith("Too many")
+            ? e.message
+            : "Couldn't get recommendations just now. Please try again.",
+      });
     } finally {
       setBusy(false);
     }
@@ -75,6 +88,12 @@ function FinderPage() {
             aria-label="What do you need?"
             placeholder="Budget, what you'll use it for, new or UK used…"
             className="w-full resize-none bg-transparent text-lg text-paper outline-none placeholder:text-paper/40"
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                e.preventDefault();
+                void submit();
+              }
+            }}
           />
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-2">
@@ -104,35 +123,72 @@ function FinderPage() {
       {result ? (
         <div className="mt-10">
           {result.error ? (
-            <p className="rounded-2xl border border-ink/10 bg-card p-5 text-sm text-ink">
+            <p
+              role="alert"
+              className="rounded-2xl border border-ink/10 bg-card p-5 text-sm text-ink"
+            >
               {result.error}{" "}
-              <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="font-semibold underline">
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold underline"
+              >
                 WhatsApp us
               </a>
             </p>
           ) : (
             <>
               {result.summary ? <p className="text-lg text-ink">{result.summary}</p> : null}
+              {result.picks.length === 0 ? (
+                <p className="mt-4 text-sm text-muted-foreground">
+                  Nothing in stock matches that right now.{" "}
+                  <Link to="/shop" className="font-semibold text-ink underline">
+                    Browse the shop
+                  </Link>{" "}
+                  or{" "}
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-ink underline"
+                  >
+                    ask us on WhatsApp
+                  </a>
+                  .
+                </p>
+              ) : null}
               <div className="mt-6 grid gap-5 md:grid-cols-3">
                 {result.picks.map((p, i) => (
                   <Reveal key={p.variantId} delay={i * 90}>
                     <article className="flex h-full flex-col overflow-hidden rounded-[28px] border border-ink/10 bg-card">
                       {p.imageUrl ? (
-                        <img src={p.imageUrl} alt={p.deviceName} loading="lazy" className="aspect-square w-full object-cover" />
+                        <img
+                          src={p.imageUrl}
+                          alt={p.deviceName}
+                          loading="lazy"
+                          width={1024}
+                          height={1024}
+                          className="aspect-square w-full object-cover"
+                        />
                       ) : null}
                       <div className="flex flex-1 flex-col p-5">
-                        <span className="sticker self-start">{p.condition === "used" ? "UK used" : "New"}</span>
-                        <h2 className="mt-3 text-lg font-extrabold tracking-[-0.03em] text-ink">{p.deviceName}</h2>
+                        <span className="sticker self-start">
+                          {p.condition === "used" ? "UK used" : "New"}
+                        </span>
+                        <h2 className="mt-3 text-lg font-extrabold tracking-[-0.03em] text-ink">
+                          {p.deviceName}
+                        </h2>
                         <p className="text-xs text-muted-foreground">{p.storage}</p>
                         <p className="mt-3 flex-1 text-sm text-ink/80">{p.reason}</p>
-                        <p className="mt-4 text-lg font-extrabold text-ink">{formatCedi(p.priceGhs)}</p>
+                        <p className="mt-4 text-lg font-extrabold text-ink">
+                          {formatCedi(p.priceGhs)}
+                        </p>
                         <div className="mt-4 flex gap-2">
                           <button
                             type="button"
                             onClick={() => {
                               add(p.variantId);
-                              setOpen(true);
-                              toast.success("Added to bag.");
                             }}
                             className="flex-1 rounded-full bg-ink py-3 text-xs font-bold tracking-[0.12em] text-paper uppercase"
                           >

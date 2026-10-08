@@ -89,7 +89,11 @@ function ContactPage() {
             onSubmit={(e) => {
               e.preventDefault();
               const text = `Hi M.tech, I'm ${form.name.trim()} (${form.contact.trim()}). ${form.message.trim()}`;
-              window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+              window.open(
+                `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
+                "_blank",
+                "noopener",
+              );
             }}
           >
             <h2 className="eyebrow text-primary">Send a message</h2>

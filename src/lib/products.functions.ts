@@ -1,14 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertStaff } from "./staff";
 import type { ProductCard, ProductDetail } from "./products-types";
-
-async function assertStaff(context: { supabase: { from: (t: "user_roles") => any }; userId: string }) {
-  const { data } = await context.supabase.from("user_roles").select("role").eq("user_id", context.userId);
-  const roles = (data ?? []).map((r: { role: string }) => r.role);
-  if (!roles.includes("admin") && !roles.includes("staff")) throw new Error("Forbidden");
-  return roles as string[];
-}
 
 const nullableNum = z.number().nullable();
 const modeSchema = z.enum(["disabled", "optional", "required"]);
