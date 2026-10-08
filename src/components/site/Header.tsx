@@ -60,7 +60,7 @@ export function Header() {
         >
           <Link
             to="/"
-            className="group flex items-center gap-2"
+            className="group flex min-h-11 items-center gap-2"
             aria-label="M.tech Electronics home"
           >
             <span

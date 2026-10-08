@@ -24,7 +24,7 @@ export function Footer() {
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full bg-primary px-4 py-2 text-ink"
+                className="rounded-full bg-primary px-4 py-3 text-ink"
               >
                 WhatsApp {WHATSAPP_DISPLAY}
               </a>
@@ -32,7 +32,7 @@ export function Footer() {
                 href={TIKTOK_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-paper/25 px-4 py-2 text-paper transition-colors hover:border-primary hover:text-primary"
+                className="rounded-full border border-paper/25 px-4 py-3 text-paper transition-colors hover:border-primary hover:text-primary"
               >
                 TikTok @{TIKTOK_HANDLE}
               </a>
@@ -40,7 +40,7 @@ export function Footer() {
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-paper/25 px-4 py-2 text-paper transition-colors hover:border-primary hover:text-primary"
+                className="rounded-full border border-paper/25 px-4 py-3 text-paper transition-colors hover:border-primary hover:text-primary"
               >
                 Instagram @{INSTAGRAM_HANDLE}
               </a>
@@ -49,61 +49,61 @@ export function Footer() {
           <nav className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm" aria-label="Footer">
             <Link
               to="/shop"
-              className="inline-block py-2 text-paper/70 transition-colors hover:text-primary"
+              className="inline-flex min-h-11 items-center text-paper/70 transition-colors hover:text-primary"
             >
               Shop
             </Link>
             <Link
               to="/finder"
-              className="inline-block py-2 text-paper/70 transition-colors hover:text-primary"
+              className="inline-flex min-h-11 items-center text-paper/70 transition-colors hover:text-primary"
             >
               Help me choose
             </Link>
             <Link
               to="/trade-in"
-              className="inline-block py-2 text-paper/70 transition-colors hover:text-primary"
+              className="inline-flex min-h-11 items-center text-paper/70 transition-colors hover:text-primary"
             >
               Trade-in
             </Link>
             <Link
               to="/account"
-              className="inline-block py-2 text-paper/70 transition-colors hover:text-primary"
+              className="inline-flex min-h-11 items-center text-paper/70 transition-colors hover:text-primary"
             >
               My orders
             </Link>
             <Link
               to="/about"
-              className="inline-block py-2 text-paper/70 transition-colors hover:text-primary"
+              className="inline-flex min-h-11 items-center text-paper/70 transition-colors hover:text-primary"
             >
               About
             </Link>
             <Link
               to="/contact"
-              className="inline-block py-2 text-paper/70 transition-colors hover:text-primary"
+              className="inline-flex min-h-11 items-center text-paper/70 transition-colors hover:text-primary"
             >
               Contact
             </Link>
             <Link
               to="/cart"
-              className="inline-block py-2 text-paper/70 transition-colors hover:text-primary"
+              className="inline-flex min-h-11 items-center text-paper/70 transition-colors hover:text-primary"
             >
               Bag
             </Link>
             <Link
               to="/delivery-warranty"
-              className="inline-block py-2 text-paper/70 transition-colors hover:text-primary"
+              className="inline-flex min-h-11 items-center text-paper/70 transition-colors hover:text-primary"
             >
               Delivery &amp; warranty
             </Link>
             <Link
               to="/privacy"
-              className="inline-block py-2 text-paper/70 transition-colors hover:text-primary"
+              className="inline-flex min-h-11 items-center text-paper/70 transition-colors hover:text-primary"
             >
               Privacy
             </Link>
             <Link
               to="/auth"
-              className="inline-block py-2 text-paper/70 transition-colors hover:text-primary"
+              className="inline-flex min-h-11 items-center text-paper/70 transition-colors hover:text-primary"
             >
               Staff login
             </Link>

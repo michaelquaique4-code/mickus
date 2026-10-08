@@ -105,7 +105,7 @@ function FinderPage() {
                   key={x}
                   type="button"
                   onClick={() => setNeed(x)}
-                  className="rounded-full border border-paper/20 px-3 py-1.5 text-xs text-paper/70 hover:border-primary hover:text-primary"
+                  className="rounded-full border border-paper/20 px-3 py-2.5 text-xs text-paper/70 hover:border-primary hover:text-primary"
                 >
                   {x}
                 </button>

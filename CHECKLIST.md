@@ -1,10 +1,12 @@
 # M.tech website — checklist
 
-Status as of 2026-10-08 (fifth pass: product finder). `[x]` done in code, `[ ]` still to do. Everything left is either a setting only you can change, content only you have, or a test that needs the live services.
+Status as of 2026-10-08 (sixth pass: sections 2 to 5). `[x]` done in code, `[ ]` still to do. Everything left is either a setting only you can change, content only you have, or a test that needs the live services.
 
 ## 1. Before going live (needs you)
 
-- [ ] Run the two new migrations on your Supabase project, in this order:
+- [x] **Live (verified 8 Oct):** the catalogue migration is applied. The shop lists 121 devices across iPhone 18 to XR, Apple Watch, iPad, MacBook and AirPods.
+- [ ] **Still to run:** `20261008010000_iphone_18_owner_prices.sql`. The iPhone 18 Pro Max page still says "Ask us for a price", which means your real prices are not loaded yet.
+- [ ] For reference, the migrations in order:
   - `supabase/migrations/20261005000000_apply_stock_skips_unlimited.sql` (unlimited-stock items stop counting down).
   - `supabase/migrations/20261008000000_apple_catalogue_2019_2026.sql` (121 Apple models, 307 priced variants, Apple images, Apple Trade In values, a new exchange rate of GH₵11.82/US$). Safe to run twice; it never overwrites your existing devices, prices or uploaded images.
 - [ ] Set the server secrets from `.env.example` on your host: `SUPABASE_SERVICE_ROLE_KEY`, `PAYSTACK_SECRET_KEY`, `LOVABLE_API_KEY`, and optionally `SITE_URL`.
@@ -32,7 +34,7 @@ Status as of 2026-10-08 (fifth pass: product finder). `[x]` done in code, `[ ]` 
 - [ ] Read the new `/privacy` and `/delivery-warranty` pages and correct anything that isn't how you work. They only restate what the site already says.
 - [ ] Write a returns / refund policy (the site has none; I didn't invent one).
 - [ ] Add real per-model product photos (every model in a family shares one generic image).
-- [ ] Add an `og:image` (needs an absolute image URL on your domain) so link previews show a picture.
+- [x] Link previews: every page now has a branded share image (`public/og-image.jpg`, 1200x630) with an absolute URL. Check it on your real domain by pasting a link into WhatsApp. Regenerate with `python scripts/make_og_image.py`.
 - [ ] Confirm every claim on the site is true: 42-point check, 12-month and 3-month cover, same-day payout, 98% buy again, 6,100+ delivered.
 
 ## 2b. Review the new catalogue (after the migration is applied)
@@ -43,7 +45,7 @@ Status as of 2026-10-08 (fifth pass: product finder). `[x]` done in code, `[ ]` 
 - [ ] MacBooks are listed at base storage only (chip and memory change the price far more than storage). Add other configurations in the admin if you stock them.
 - [ ] Check the 18-series release dates (September 2026 is approximate) and the Apple Watch Series 12 / Ultra 4 / AirPods 5 / AirPods Max 2 entries; they come from Apple's own pages but their launch prices are from the researcher's notes (see `price_verified` in `catalogue/apple-other-lines.json`).
 - [ ] Apple's images are copyrighted. You chose to use them; keep a note of the source (Apple support "identify" pages) in case of a takedown request.
-- [ ] AirPods Max, AirPods Max (USB-C) and AirPods Pro (1st generation) have no image yet.
+- [ ] AirPods Max, AirPods Max (USB-C) and AirPods Pro (1st generation) have no image. Apple's pages now show only the new AirPods Max 2, and I won't show a different model's picture. Upload your own photo in the admin, or send me one.
 
 ## 2c. Trade-in (Apple's values in cedis)
 
@@ -54,43 +56,42 @@ Status as of 2026-10-08 (fifth pass: product finder). `[x]` done in code, `[ ]` 
 
 ## 3. Still open (optional)
 
-- [ ] Replace the in-memory rate limiter with edge or database rate limiting if abuse shows up.
-- [ ] Add more automated tests. The finder now has 14 (`npm test`); next are checkout totals and payment verification.
-- [ ] Load a licensed webfont if you want the exact SF Pro / Helvetica Neue look on every device (Windows and Android now fall back to Segoe UI / Roboto).
+- [ ] Replace the in-memory rate limiter with edge or database rate limiting if abuse shows up. (It is a speed bump per server instance, not a full defence. Only worth doing if you see spam.)
+- [x] Automated tests: 26 now (`npm test`). They cover the product finder (14) and checkout totals and payment verification (12): delivery fee added, over-stock refused, wrong amount or currency rejected, abandoned payments stay pending, stock taken only once. I broke the code on purpose to confirm the tests catch it.
+- [ ] More tests worth adding later: the Paystack webhook signature check, trade-in pricing, and the cart.
+- [ ] Load a licensed webfont if you want the exact SF Pro / Helvetica Neue look on every device. This needs a licence you buy, so I can't do it. Windows and Android now fall back to Segoe UI / Roboto.
 
 ## 4. Re-test after changes
 
-**Desktop and phone width (375px)**
+Tested by me on 8 Oct against the running site (desktop and a 375px phone) with an automated accessibility scanner (axe, WCAG A/AA + best practice):
 
-- [ ] Home: header readable on the dark hero, no sideways scroll, stats count up, follow cards open TikTok and Instagram.
-- [ ] Shop → series → device: choices reset when you switch models.
-- [ ] Bag drawer: opens, closes with Escape, page behind doesn't scroll, + / − respect stock.
-- [ ] Checkout form: Enter submits, autofill works, total = subtotal + delivery.
-- [ ] Trade-in: all four steps, booking clears if you change answers.
-- [ ] Finder: results, "nothing matches" message, rate-limit message.
-- [ ] Sign-in, forgot password, account and orders list.
-- [ ] 404 page, error pages (try again button works), `/privacy`, `/delivery-warranty`.
+- [x] **Accessibility scan:** 0 violations on 13 pages (home, shop, series, device, bag/checkout, account, sign-in, about, contact, privacy, delivery, finder, 404). I fixed what it found: low-contrast text, invalid list markup, skipped heading levels.
+- [x] **Phone width (375px):** no sideways scroll on any page tested; tap targets enlarged to 44px (footer links, logo, toggles, "See everything").
+- [x] **Home:** header readable on the dark hero, stats count up to 42 / 6,100+ / 98%, follow cards link to your TikTok and Instagram.
+- [x] **Shop to device:** choices reset when you switch models; colour picker works.
+- [x] **Bag drawer:** opens, focuses inside, locks page scroll, Escape closes it, nothing inside is focusable when closed, + stops at the stock limit.
+- [x] **Checkout form:** Pay stays disabled until the details are valid, autofill hints set, total = subtotal + GH₵60.
+- [x] 404 page, privacy and delivery pages render and pass the scan.
 
-**Admin (signed in as staff)**
+**Needs you (I can't test these here)**
 
-- [ ] A customer account is turned away from `/admin/*`.
-- [ ] Staff can open Overview, Products, Trade-in, Contacts.
-- [ ] Saving pricing rules works; a failed save leaves the old rules active.
-
-**Accessibility**
-
-- [ ] Tab through every page: skip link works, focus is always visible, nothing hidden is focusable.
-- [ ] "Reduce motion" turns off tilt, magnetic buttons, count-up and slide-ins.
+- [ ] **Trade-in, all four steps** and **Finder, real answers**: both need your server secret (`SUPABASE_SERVICE_ROLE_KEY`) which isn't on my machine. Try them on the live site.
+- [ ] **Sign-in, forgot password (a real email arrives), orders list.**
+- [ ] **Admin (signed in as staff):** a customer account is turned away from `/admin/*`; staff can open Overview, Products, Trade-in, Contacts; saving pricing rules works.
+- [ ] **A real payment** end to end (see section 1).
+- [ ] **Reduce motion:** switch it on in your device settings and confirm tilt, magnetic buttons, count-up and slide-ins stop. The code respects it, but I can't toggle it from here.
+- [ ] **Screen reader:** a quick pass with VoiceOver or TalkBack on checkout.
 
 ## 5. Housekeeping
 
-- [x] Typecheck, lint (0 errors) and production build pass.
-- [x] `npm audit`: 0 vulnerabilities.
+- [x] Typecheck, lint (0 errors), 26 tests and production build pass; `npm audit`: 0 vulnerabilities.
 - [x] Line endings fixed (`.gitattributes`); code formatted with Prettier.
 - [x] README, `.env.example`, `robots.txt` and `/sitemap.xml` added.
-- [x] Changes committed on the `audit-fixes` branch (not pushed).
-- [ ] Review the branch, merge it, and push when you're happy.
-- [ ] Run `npx tsc --noEmit`, `npm run lint` and `npm run build` before each deploy.
+- [x] Earlier work merged into `main` (pull requests #1 and #3).
+- [x] **Automatic checks on GitHub** (`.github/workflows/ci.yml`): every pull request now runs types, lint, tests, build and a security audit. Turn on "Require status checks" for `main` in GitHub settings if you want a failing check to block merging.
+- [x] Lovable can overwrite `main` from an old copy (it did once). Before editing in Lovable, check it has pulled the latest from GitHub.
+- [ ] Merge the `product-finder` branch (finder, tests, share image, accessibility fixes, CI) and let the new checks run on it.
+- [ ] Run `npx tsc --noEmit`, `npm run lint`, `npm test` and `npm run build` before each deploy (CI now does this on pull requests).
 
 ## 6. Done so far
 
@@ -142,3 +143,11 @@ Status as of 2026-10-08 (fifth pass: product finder). `[x]` done in code, `[ ]` 
 - [x] Works without the AI: plain-rules fallback when there is no key, no credit, or the AI errors.
 - [x] "Tell us on WhatsApp" hand-off that pre-fills what the shopper typed.
 - [x] 14 automated tests (budget parsing, ranking, fallback, ignoring made-up AI answers). Run with `npm test`.
+
+**Sixth pass (2026-10-08): sections 2 to 5**
+
+- [x] Branded share image on every page (absolute URL, 1200x630).
+- [x] 12 tests for checkout and payment verification, proven to catch regressions (26 total).
+- [x] Accessibility: 0 axe violations on 13 pages; contrast, list structure, heading order and 44px tap targets fixed.
+- [x] GitHub Actions checks on every pull request.
+- [x] Browser re-test of home, shop, bag, checkout, 404 and legal pages on desktop and phone.

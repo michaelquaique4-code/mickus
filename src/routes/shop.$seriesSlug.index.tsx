@@ -53,7 +53,7 @@ function SeriesPage() {
       <Reveal>
         <Link
           to="/shop"
-          className="inline-flex items-center gap-1 text-xs font-bold tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:text-ink"
+          className="inline-flex min-h-11 items-center gap-1 text-xs font-bold tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:text-ink"
         >
           <ChevronLeft className="size-3.5" /> All series
         </Link>
@@ -66,7 +66,7 @@ function SeriesPage() {
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {devices.map((d, i) => (
           <Reveal key={d.id} delay={(i % 4) * 80} from="scale">
-            <DeviceCard device={d} seriesSlug={series.slug} />
+            <DeviceCard device={d} seriesSlug={series.slug} headingLevel="h2" />
           </Reveal>
         ))}
       </div>

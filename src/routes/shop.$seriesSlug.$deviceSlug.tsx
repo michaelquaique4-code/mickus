@@ -147,7 +147,7 @@ function DeviceView({ device }: { device: DeviceDetail }) {
         <Link
           to="/shop/$seriesSlug"
           params={{ seriesSlug: device.seriesSlug }}
-          className="inline-flex items-center gap-1 text-xs font-bold tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:text-ink"
+          className="inline-flex min-h-11 items-center gap-1 text-xs font-bold tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:text-ink"
         >
           <ChevronLeft className="size-3.5" /> {device.seriesName}
         </Link>
