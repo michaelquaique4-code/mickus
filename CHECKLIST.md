@@ -125,3 +125,4 @@ Status as of 2026-10-08 (fourth pass: Apple catalogue, images, trade-in). `[x]` 
 - [x] Trade-in now uses Apple's published Trade In values (US$, converted to cedis at the current rate) for 30 iPhones and 12 Apple Watches; Apple-style questions (turns on? damage? what's broken? Find My off); upgrade price taken from your shop price.
 - [x] Real Ghana prices researched from public sites (Jiji): 34 models with data; the rest derived and clearly flagged.
 - [x] Migration tested on a local Postgres and proven safe to run twice.
+- [x] Real iPhone 18 Pro / Pro Max prices from your lists (new list wins, old list fills gaps), a Colour picker on product pages, and a migration to load them.

@@ -1,6 +1,4 @@
 model,condition,storage,price_ghs,"method (jiji = public listings median, derived = formula)"
-iPhone 18 Pro,new,256GB,16300,derived
-iPhone 18 Pro,new,512GB,17950,derived
 iPhone 18 Pro,new,1TB,20400,derived
 iPhone 18 Pro,new,2TB,23650,derived
 iPhone 17,new,256GB,10750,jiji

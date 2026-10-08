@@ -177,6 +177,13 @@ SLUG_ALIAS = {
     "MacBook Pro 14-inch (M3)": "macbook-pro-14-m3", "iPad (A16)": "ipad-a16-wifi",
 }
 
+# Sizes the owner priced directly (catalogue/iphone-18-prices.json); no estimate is generated for them.
+OWNER_PRICED = {}
+_op = CAT / "iphone-18-prices.json"
+if _op.exists():
+    for _v in json.loads(_op.read_text(encoding="utf-8"))["variants"]:
+        OWNER_PRICED.setdefault(_v["device"], set()).add(_v["gb"])
+
 # ------------------------------------------------------------------ assemble
 devices, variants, images = [], [], []  # rows for SQL
 review = []  # rows for catalogue/price-review.csv
@@ -227,6 +234,8 @@ def add_model(model, series_slug, order):
         if base is None:
             continue
         for step, gb in enumerate(storages):
+            if slug in OWNER_PRICED and gb in OWNER_PRICED[slug]:
+                continue  # real prices for these sizes come from 20261008010000_iphone_18_owner_prices.sql
             price = r50(base * uplift(step, cond))
             label = None if gb is None else (f"{gb // 1024}TB" if gb >= 1024 else f"{gb}GB")
             sku = f"EST-{'J' if method == 'jiji' else 'D'}-{slug}-{label or 'std'}-{cond}"

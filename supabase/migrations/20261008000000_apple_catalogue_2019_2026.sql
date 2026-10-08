@@ -163,8 +163,6 @@ ON CONFLICT (series_id, slug) DO NOTHING;
 INSERT INTO public.variants (device_id, condition, storage_label, storage_gb, price_ghs, stock_quantity, sku, is_active)
 SELECT d.id, v.condition, v.storage_label, v.storage_gb, v.price, 0, v.sku, true
 FROM (VALUES
-  ('iphone-18', 'iphone-18-pro', 'new', '256GB', 256, 16300, 'EST-D-iphone-18-pro-256GB-new'),
-  ('iphone-18', 'iphone-18-pro', 'new', '512GB', 512, 17950, 'EST-D-iphone-18-pro-512GB-new'),
   ('iphone-18', 'iphone-18-pro', 'new', '1TB', 1024, 20400, 'EST-D-iphone-18-pro-1TB-new'),
   ('iphone-18', 'iphone-18-pro', 'new', '2TB', 2048, 23650, 'EST-D-iphone-18-pro-2TB-new'),
   ('iphone-17', 'iphone-17', 'new', '256GB', 256, 10750, 'EST-J-iphone-17-256GB-new'),

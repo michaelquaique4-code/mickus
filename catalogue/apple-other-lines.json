@@ -8,23 +8,12 @@
       "series": "iPad Pro",
       "year": 2025,
       "release_date": "2025-10-22",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Space Black",
-        "Silver"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Space Black", "Silver"],
       "screen_or_size": "13-inch",
       "chip": "M5",
       "us_launch_price_usd": 1299,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/fall-2025-ipad-pro-m5-13in.png",
       "source_urls": [
         "https://support.apple.com/en-us/108043",
@@ -45,23 +34,12 @@
       "series": "iPad Pro",
       "year": 2025,
       "release_date": "2025-10-22",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Space Black",
-        "Silver"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Space Black", "Silver"],
       "screen_or_size": "11-inch",
       "chip": "M5",
       "us_launch_price_usd": 999,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/fall-2025-ipad-pro-m5-11in.png",
       "source_urls": [
         "https://support.apple.com/en-us/108043",
@@ -82,27 +60,14 @@
       "series": "iPad Pro",
       "year": 2024,
       "release_date": "2024-05-15",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Space Black",
-        "Silver"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Space Black", "Silver"],
       "screen_or_size": "13-inch",
       "chip": "M4",
       "us_launch_price_usd": 1299,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2024-1.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -118,27 +83,14 @@
       "series": "iPad Pro",
       "year": 2024,
       "release_date": "2024-05-15",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Space Black",
-        "Silver"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Space Black", "Silver"],
       "screen_or_size": "11-inch",
       "chip": "M4",
       "us_launch_price_usd": 999,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2024-2.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -154,28 +106,14 @@
       "series": "iPad Pro",
       "year": 2022,
       "release_date": "2022-10-26",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver"
-      ],
+      "storages_gb": [128, 256, 512, 1024, 2048],
+      "colors": ["Space Gray", "Silver"],
       "screen_or_size": "12.9-inch",
       "chip": "M2",
       "us_launch_price_usd": 1099,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/fall-2022-12-9-inch-6gen-ipad-pro.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -191,28 +129,14 @@
       "series": "iPad Pro",
       "year": 2022,
       "release_date": "2022-10-26",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver"
-      ],
+      "storages_gb": [128, 256, 512, 1024, 2048],
+      "colors": ["Space Gray", "Silver"],
       "screen_or_size": "11-inch",
       "chip": "M2",
       "us_launch_price_usd": 799,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/fall-2022-11-inch-4gen-ipad-pro.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -228,28 +152,14 @@
       "series": "iPad Pro",
       "year": 2021,
       "release_date": "2021-05-21",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver"
-      ],
+      "storages_gb": [128, 256, 512, 1024, 2048],
+      "colors": ["Space Gray", "Silver"],
       "screen_or_size": "12.9-inch",
       "chip": "M1",
       "us_launch_price_usd": 1099,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/2021-ipad-pro-12-9-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -265,28 +175,14 @@
       "series": "iPad Pro",
       "year": 2021,
       "release_date": "2021-05-21",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver"
-      ],
+      "storages_gb": [128, 256, 512, 1024, 2048],
+      "colors": ["Space Gray", "Silver"],
       "screen_or_size": "11-inch",
       "chip": "M1",
       "us_launch_price_usd": 799,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/2021-ipad-pro-11-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -302,27 +198,14 @@
       "series": "iPad Pro",
       "year": 2020,
       "release_date": "2020-03-25",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Space Gray", "Silver"],
       "screen_or_size": "12.9-inch",
       "chip": "A12Z Bionic",
       "us_launch_price_usd": 999,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ios13-4-ipad-pro-4gen-12-9-in.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -338,27 +221,14 @@
       "series": "iPad Pro",
       "year": 2020,
       "release_date": "2020-03-25",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Space Gray", "Silver"],
       "screen_or_size": "11-inch",
       "chip": "A12Z Bionic",
       "us_launch_price_usd": 799,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ios13-4-ipad-pro-4gen-11-in.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -374,25 +244,12 @@
       "series": "iPad Air",
       "year": 2026,
       "release_date": "2026-03-11",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Space Gray",
-        "Blue",
-        "Purple",
-        "Starlight"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Space Gray", "Blue", "Purple", "Starlight"],
       "screen_or_size": "13-inch",
       "chip": "M4",
       "us_launch_price_usd": 799,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2026-ipad-air-13.png",
       "source_urls": [
         "https://support.apple.com/en-us/108043",
@@ -413,25 +270,12 @@
       "series": "iPad Air",
       "year": 2026,
       "release_date": "2026-03-11",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Space Gray",
-        "Blue",
-        "Purple",
-        "Starlight"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Space Gray", "Blue", "Purple", "Starlight"],
       "screen_or_size": "11-inch",
       "chip": "M4",
       "us_launch_price_usd": 599,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2026-ipad-air-11.png",
       "source_urls": [
         "https://support.apple.com/en-us/108043",
@@ -452,29 +296,14 @@
       "series": "iPad Air",
       "year": 2025,
       "release_date": "2025-03-12",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Space Gray",
-        "Blue",
-        "Purple",
-        "Starlight"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Space Gray", "Blue", "Purple", "Starlight"],
       "screen_or_size": "13-inch",
       "chip": "M3",
       "us_launch_price_usd": 799,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2025-ipad-air-13.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -490,29 +319,14 @@
       "series": "iPad Air",
       "year": 2025,
       "release_date": "2025-03-12",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Space Gray",
-        "Blue",
-        "Purple",
-        "Starlight"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Space Gray", "Blue", "Purple", "Starlight"],
       "screen_or_size": "11-inch",
       "chip": "M3",
       "us_launch_price_usd": 599,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2025-ipad-air-11.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -528,29 +342,14 @@
       "series": "iPad Air",
       "year": 2024,
       "release_date": "2024-05-15",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Space Gray",
-        "Blue",
-        "Purple",
-        "Starlight"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Space Gray", "Blue", "Purple", "Starlight"],
       "screen_or_size": "13-inch",
       "chip": "M2",
       "us_launch_price_usd": 799,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2024-3.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -566,29 +365,14 @@
       "series": "iPad Air",
       "year": 2024,
       "release_date": "2024-05-15",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Space Gray",
-        "Blue",
-        "Purple",
-        "Starlight"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Space Gray", "Blue", "Purple", "Starlight"],
       "screen_or_size": "11-inch",
       "chip": "M2",
       "us_launch_price_usd": 599,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2024-4.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -604,28 +388,14 @@
       "series": "iPad Air",
       "year": 2022,
       "release_date": "2022-03-18",
-      "storages_gb": [
-        64,
-        256
-      ],
-      "colors": [
-        "Space Gray",
-        "Starlight",
-        "Pink",
-        "Purple",
-        "Blue"
-      ],
+      "storages_gb": [64, 256],
+      "colors": ["Space Gray", "Starlight", "Pink", "Purple", "Blue"],
       "screen_or_size": "10.9-inch",
       "chip": "M1",
       "us_launch_price_usd": 599,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad-air-5th-gen-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -641,28 +411,14 @@
       "series": "iPad Air",
       "year": 2020,
       "release_date": "2020-10-23",
-      "storages_gb": [
-        64,
-        256
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver",
-        "Rose Gold",
-        "Green",
-        "Sky Blue"
-      ],
+      "storages_gb": [64, 256],
+      "colors": ["Space Gray", "Silver", "Rose Gold", "Green", "Sky Blue"],
       "screen_or_size": "10.9-inch",
       "chip": "A14 Bionic",
       "us_launch_price_usd": 599,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-air-4th-gen-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -678,26 +434,14 @@
       "series": "iPad Air",
       "year": 2019,
       "release_date": "2019-03-25",
-      "storages_gb": [
-        64,
-        256
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver",
-        "Gold"
-      ],
+      "storages_gb": [64, 256],
+      "colors": ["Space Gray", "Silver", "Gold"],
       "screen_or_size": "10.5-inch",
       "chip": "A12 Bionic",
       "us_launch_price_usd": 499,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-air-3gen.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -713,28 +457,14 @@
       "series": "iPad mini",
       "year": 2024,
       "release_date": "2024-10-23",
-      "storages_gb": [
-        128,
-        256,
-        512
-      ],
-      "colors": [
-        "Space Gray",
-        "Blue",
-        "Purple",
-        "Starlight"
-      ],
+      "storages_gb": [128, 256, 512],
+      "colors": ["Space Gray", "Blue", "Purple", "Starlight"],
       "screen_or_size": "8.3-inch",
       "chip": "A17 Pro",
       "us_launch_price_usd": 499,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad-mini/ipad-mini-2024-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -750,27 +480,14 @@
       "series": "iPad mini",
       "year": 2021,
       "release_date": "2021-09-24",
-      "storages_gb": [
-        64,
-        256
-      ],
-      "colors": [
-        "Space Gray",
-        "Pink",
-        "Purple",
-        "Starlight"
-      ],
+      "storages_gb": [64, 256],
+      "colors": ["Space Gray", "Pink", "Purple", "Starlight"],
       "screen_or_size": "8.3-inch",
       "chip": "A15 Bionic",
       "us_launch_price_usd": 499,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-mini-2021-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -786,26 +503,14 @@
       "series": "iPad mini",
       "year": 2019,
       "release_date": "2019-03-28",
-      "storages_gb": [
-        64,
-        256
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver",
-        "Gold"
-      ],
+      "storages_gb": [64, 256],
+      "colors": ["Space Gray", "Silver", "Gold"],
       "screen_or_size": "7.9-inch",
       "chip": "A12 Bionic",
       "us_launch_price_usd": 399,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-mini-5gen.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -821,24 +526,12 @@
       "series": "iPad",
       "year": 2025,
       "release_date": "2025-03-12",
-      "storages_gb": [
-        128,
-        256,
-        512
-      ],
-      "colors": [
-        "Blue",
-        "Pink",
-        "Yellow",
-        "Silver"
-      ],
+      "storages_gb": [128, 256, 512],
+      "colors": ["Blue", "Pink", "Yellow", "Silver"],
       "screen_or_size": "11-inch",
       "chip": "A16",
       "us_launch_price_usd": 349,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2025-ipad.png",
       "source_urls": [
         "https://support.apple.com/en-us/108043",
@@ -859,27 +552,14 @@
       "series": "iPad",
       "year": 2022,
       "release_date": "2022-10-26",
-      "storages_gb": [
-        64,
-        256
-      ],
-      "colors": [
-        "Blue",
-        "Pink",
-        "Yellow",
-        "Silver"
-      ],
+      "storages_gb": [64, 256],
+      "colors": ["Blue", "Pink", "Yellow", "Silver"],
       "screen_or_size": "10.9-inch",
       "chip": "A14 Bionic",
       "us_launch_price_usd": 449,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/fall-2022-10-gen-ipad.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -895,25 +575,14 @@
       "series": "iPad",
       "year": 2021,
       "release_date": "2021-09-24",
-      "storages_gb": [
-        64,
-        256
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver"
-      ],
+      "storages_gb": [64, 256],
+      "colors": ["Space Gray", "Silver"],
       "screen_or_size": "10.2-inch",
       "chip": "A13 Bionic",
       "us_launch_price_usd": 329,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-2021-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -929,26 +598,14 @@
       "series": "iPad",
       "year": 2020,
       "release_date": "2020-09-18",
-      "storages_gb": [
-        32,
-        128
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver",
-        "Gold"
-      ],
+      "storages_gb": [32, 128],
+      "colors": ["Space Gray", "Silver", "Gold"],
       "screen_or_size": "10.2-inch",
       "chip": "A12 Bionic",
       "us_launch_price_usd": 329,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-8th-gen-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -964,26 +621,14 @@
       "series": "iPad",
       "year": 2019,
       "release_date": "2019-09-30",
-      "storages_gb": [
-        32,
-        128
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver",
-        "Gold"
-      ],
+      "storages_gb": [32, 128],
+      "colors": ["Space Gray", "Silver", "Gold"],
       "screen_or_size": "10.2-inch",
       "chip": "A10 Fusion",
       "us_launch_price_usd": 329,
-      "connectivity": [
-        "Wi-Fi",
-        "Wi-Fi + Cellular"
-      ],
+      "connectivity": ["Wi-Fi", "Wi-Fi + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-7th-gen.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108043"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108043"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -999,18 +644,8 @@
       "series": "MacBook Air",
       "year": 2026,
       "release_date": "2026-03-11",
-      "storages_gb": [
-        512,
-        1024,
-        2048,
-        4096
-      ],
-      "colors": [
-        "Silver",
-        "Starlight",
-        "Sky Blue",
-        "Midnight"
-      ],
+      "storages_gb": [512, 1024, 2048, 4096],
+      "colors": ["Silver", "Starlight", "Sky Blue", "Midnight"],
       "screen_or_size": "15-inch",
       "chip": "M5",
       "us_launch_price_usd": 1299,
@@ -1035,18 +670,8 @@
       "series": "MacBook Air",
       "year": 2026,
       "release_date": "2026-03-11",
-      "storages_gb": [
-        512,
-        1024,
-        2048,
-        4096
-      ],
-      "colors": [
-        "Silver",
-        "Starlight",
-        "Sky Blue",
-        "Midnight"
-      ],
+      "storages_gb": [512, 1024, 2048, 4096],
+      "colors": ["Silver", "Starlight", "Sky Blue", "Midnight"],
       "screen_or_size": "13-inch",
       "chip": "M5",
       "us_launch_price_usd": 1099,
@@ -1071,26 +696,14 @@
       "series": "MacBook Air",
       "year": 2025,
       "release_date": "2025-03-12",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Silver",
-        "Starlight",
-        "Sky Blue",
-        "Midnight"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Silver", "Starlight", "Sky Blue", "Midnight"],
       "screen_or_size": "15-inch",
       "chip": "M4",
       "us_launch_price_usd": 1199,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/2025-macbook-air-15in-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/102869"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/102869"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1106,26 +719,14 @@
       "series": "MacBook Air",
       "year": 2025,
       "release_date": "2025-03-12",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Silver",
-        "Starlight",
-        "Sky Blue",
-        "Midnight"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Silver", "Starlight", "Sky Blue", "Midnight"],
       "screen_or_size": "13-inch",
       "chip": "M4",
       "us_launch_price_usd": 999,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/2025-macbook-air-13in-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/102869"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/102869"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1141,26 +742,14 @@
       "series": "MacBook Air",
       "year": 2024,
       "release_date": "2024-03-08",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Silver",
-        "Starlight",
-        "Space Gray",
-        "Midnight"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Silver", "Starlight", "Space Gray", "Midnight"],
       "screen_or_size": "15-inch",
       "chip": "M3",
       "us_launch_price_usd": 1299,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/2024-macbook-air-15in-m3-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/102869"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/102869"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1176,26 +765,14 @@
       "series": "MacBook Air",
       "year": 2024,
       "release_date": "2024-03-08",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Silver",
-        "Starlight",
-        "Space Gray",
-        "Midnight"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Silver", "Starlight", "Space Gray", "Midnight"],
       "screen_or_size": "13-inch",
       "chip": "M3",
       "us_launch_price_usd": 1099,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/2024-macbook-air-13in-m3-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/102869"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/102869"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1211,26 +788,14 @@
       "series": "MacBook Air",
       "year": 2023,
       "release_date": "2023-06-13",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Silver",
-        "Starlight",
-        "Space Gray",
-        "Midnight"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Silver", "Starlight", "Space Gray", "Midnight"],
       "screen_or_size": "15-inch",
       "chip": "M2",
       "us_launch_price_usd": 1299,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/2023-macbook-air-15in-m2-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/102869"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/102869"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1246,26 +811,14 @@
       "series": "MacBook Air",
       "year": 2022,
       "release_date": "2022-07-15",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Silver",
-        "Starlight",
-        "Space Gray",
-        "Midnight"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Silver", "Starlight", "Space Gray", "Midnight"],
       "screen_or_size": "13-inch",
       "chip": "M2",
       "us_launch_price_usd": 1199,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/2022-macbook-air-m2-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/102869"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/102869"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1281,25 +834,14 @@
       "series": "MacBook Air",
       "year": 2020,
       "release_date": "2020-11-17",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver",
-        "Gold"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Space Gray", "Silver", "Gold"],
       "screen_or_size": "13-inch",
       "chip": "M1",
       "us_launch_price_usd": 999,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/macbook-air-2020-late-device.jpg",
-      "source_urls": [
-        "https://support.apple.com/en-us/102869"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/102869"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1315,25 +857,14 @@
       "series": "MacBook Air",
       "year": 2020,
       "release_date": "2020-03-18",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver",
-        "Gold"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Space Gray", "Silver", "Gold"],
       "screen_or_size": "13-inch",
       "chip": "Intel Core (10th gen)",
       "us_launch_price_usd": 999,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/macbook-air-2020-device.jpg",
-      "source_urls": [
-        "https://support.apple.com/en-us/102869"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/102869"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1349,25 +880,14 @@
       "series": "MacBook Air",
       "year": 2019,
       "release_date": "2019-07-09",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Space Gray",
-        "Silver",
-        "Gold"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Space Gray", "Silver", "Gold"],
       "screen_or_size": "13-inch",
       "chip": "Intel Core (8th gen)",
       "us_launch_price_usd": 1099,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/macbook-air-2018-device.jpg",
-      "source_urls": [
-        "https://support.apple.com/en-us/102869"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/102869"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1383,16 +903,8 @@
       "series": "MacBook Pro",
       "year": 2026,
       "release_date": "2026-03-11",
-      "storages_gb": [
-        1024,
-        2048,
-        4096,
-        8192
-      ],
-      "colors": [
-        "Silver",
-        "Space Black"
-      ],
+      "storages_gb": [1024, 2048, 4096, 8192],
+      "colors": ["Silver", "Space Black"],
       "screen_or_size": "14-inch",
       "chip": "M5 Pro / M5 Max",
       "us_launch_price_usd": 2199,
@@ -1417,16 +929,8 @@
       "series": "MacBook Pro",
       "year": 2026,
       "release_date": "2026-03-11",
-      "storages_gb": [
-        1024,
-        2048,
-        4096,
-        8192
-      ],
-      "colors": [
-        "Silver",
-        "Space Black"
-      ],
+      "storages_gb": [1024, 2048, 4096, 8192],
+      "colors": ["Silver", "Space Black"],
       "screen_or_size": "16-inch",
       "chip": "M5 Pro / M5 Max",
       "us_launch_price_usd": 2699,
@@ -1451,16 +955,8 @@
       "series": "MacBook Pro",
       "year": 2025,
       "release_date": "2025-10-22",
-      "storages_gb": [
-        512,
-        1024,
-        2048,
-        4096
-      ],
-      "colors": [
-        "Silver",
-        "Space Black"
-      ],
+      "storages_gb": [512, 1024, 2048, 4096],
+      "colors": ["Silver", "Space Black"],
       "screen_or_size": "14-inch",
       "chip": "M5",
       "us_launch_price_usd": 1599,
@@ -1485,23 +981,14 @@
       "series": "MacBook Pro",
       "year": 2024,
       "release_date": "2024-11-08",
-      "storages_gb": [
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Silver",
-        "Space Black"
-      ],
+      "storages_gb": [512, 1024, 2048],
+      "colors": ["Silver", "Space Black"],
       "screen_or_size": "14-inch",
       "chip": "M4",
       "us_launch_price_usd": 1599,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-14in-2024-m4-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1517,25 +1004,14 @@
       "series": "MacBook Pro",
       "year": 2024,
       "release_date": "2024-11-08",
-      "storages_gb": [
-        512,
-        1024,
-        2048,
-        4096,
-        8192
-      ],
-      "colors": [
-        "Silver",
-        "Space Black"
-      ],
+      "storages_gb": [512, 1024, 2048, 4096, 8192],
+      "colors": ["Silver", "Space Black"],
       "screen_or_size": "14-inch",
       "chip": "M4 Pro / M4 Max",
       "us_launch_price_usd": 1999,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-14in-2024-m4-pro-m4-max-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1551,25 +1027,14 @@
       "series": "MacBook Pro",
       "year": 2024,
       "release_date": "2024-11-08",
-      "storages_gb": [
-        512,
-        1024,
-        2048,
-        4096,
-        8192
-      ],
-      "colors": [
-        "Silver",
-        "Space Black"
-      ],
+      "storages_gb": [512, 1024, 2048, 4096, 8192],
+      "colors": ["Silver", "Space Black"],
       "screen_or_size": "16-inch",
       "chip": "M4 Pro / M4 Max",
       "us_launch_price_usd": 2499,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-16in-2024-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1585,23 +1050,14 @@
       "series": "MacBook Pro",
       "year": 2023,
       "release_date": "2023-11-07",
-      "storages_gb": [
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Silver",
-        "Space Gray"
-      ],
+      "storages_gb": [512, 1024, 2048],
+      "colors": ["Silver", "Space Gray"],
       "screen_or_size": "14-inch",
       "chip": "M3",
       "us_launch_price_usd": 1599,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-14in-m3-nov-2023-silver-space-gray.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1617,25 +1073,14 @@
       "series": "MacBook Pro",
       "year": 2023,
       "release_date": "2023-11-07",
-      "storages_gb": [
-        512,
-        1024,
-        2048,
-        4096,
-        8192
-      ],
-      "colors": [
-        "Silver",
-        "Space Black"
-      ],
+      "storages_gb": [512, 1024, 2048, 4096, 8192],
+      "colors": ["Silver", "Space Black"],
       "screen_or_size": "14-inch",
       "chip": "M3 Pro / M3 Max",
       "us_launch_price_usd": 1999,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-14in-m3-pro-m3-max-nov-2023-silver-space-black.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1651,25 +1096,14 @@
       "series": "MacBook Pro",
       "year": 2023,
       "release_date": "2023-11-07",
-      "storages_gb": [
-        512,
-        1024,
-        2048,
-        4096,
-        8192
-      ],
-      "colors": [
-        "Silver",
-        "Space Black"
-      ],
+      "storages_gb": [512, 1024, 2048, 4096, 8192],
+      "colors": ["Silver", "Space Black"],
       "screen_or_size": "16-inch",
       "chip": "M3 Pro / M3 Max",
       "us_launch_price_usd": 2499,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-16in-m3-pro-m3-max-nov-2023-silver-space-black.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1685,25 +1119,14 @@
       "series": "MacBook Pro",
       "year": 2023,
       "release_date": "2023-01-24",
-      "storages_gb": [
-        512,
-        1024,
-        2048,
-        4096,
-        8192
-      ],
-      "colors": [
-        "Silver",
-        "Space Gray"
-      ],
+      "storages_gb": [512, 1024, 2048, 4096, 8192],
+      "colors": ["Silver", "Space Gray"],
       "screen_or_size": "14-inch",
       "chip": "M2 Pro / M2 Max",
       "us_launch_price_usd": 1999,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-14in-2023.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1719,25 +1142,14 @@
       "series": "MacBook Pro",
       "year": 2023,
       "release_date": "2023-01-24",
-      "storages_gb": [
-        512,
-        1024,
-        2048,
-        4096,
-        8192
-      ],
-      "colors": [
-        "Silver",
-        "Space Gray"
-      ],
+      "storages_gb": [512, 1024, 2048, 4096, 8192],
+      "colors": ["Silver", "Space Gray"],
       "screen_or_size": "16-inch",
       "chip": "M2 Pro / M2 Max",
       "us_launch_price_usd": 2499,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-16in-2023.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1753,24 +1165,14 @@
       "series": "MacBook Pro",
       "year": 2022,
       "release_date": "2022-06-24",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Silver",
-        "Space Gray"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Silver", "Space Gray"],
       "screen_or_size": "13-inch",
       "chip": "M2",
       "us_launch_price_usd": 1299,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-13-in-M2-2022.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1786,25 +1188,14 @@
       "series": "MacBook Pro",
       "year": 2021,
       "release_date": "2021-10-26",
-      "storages_gb": [
-        512,
-        1024,
-        2048,
-        4096,
-        8192
-      ],
-      "colors": [
-        "Silver",
-        "Space Gray"
-      ],
+      "storages_gb": [512, 1024, 2048, 4096, 8192],
+      "colors": ["Silver", "Space Gray"],
       "screen_or_size": "14-inch",
       "chip": "M1 Pro / M1 Max",
       "us_launch_price_usd": 1999,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2021-14in.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1820,25 +1211,14 @@
       "series": "MacBook Pro",
       "year": 2021,
       "release_date": "2021-10-26",
-      "storages_gb": [
-        512,
-        1024,
-        2048,
-        4096,
-        8192
-      ],
-      "colors": [
-        "Silver",
-        "Space Gray"
-      ],
+      "storages_gb": [512, 1024, 2048, 4096, 8192],
+      "colors": ["Silver", "Space Gray"],
       "screen_or_size": "16-inch",
       "chip": "M1 Pro / M1 Max",
       "us_launch_price_usd": 2499,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2021-16in.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1854,24 +1234,14 @@
       "series": "MacBook Pro",
       "year": 2020,
       "release_date": "2020-11-17",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Silver",
-        "Space Gray"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Silver", "Space Gray"],
       "screen_or_size": "13-inch",
       "chip": "M1",
       "us_launch_price_usd": 1299,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2020-late-13in-device.jpg",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1887,25 +1257,14 @@
       "series": "MacBook Pro",
       "year": 2020,
       "release_date": "2020-05-04",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048,
-        4096
-      ],
-      "colors": [
-        "Silver",
-        "Space Gray"
-      ],
+      "storages_gb": [256, 512, 1024, 2048, 4096],
+      "colors": ["Silver", "Space Gray"],
       "screen_or_size": "13-inch",
       "chip": "Intel Core (10th gen)",
       "us_launch_price_usd": 1799,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2020-13in-device-3.jpg",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1921,24 +1280,14 @@
       "series": "MacBook Pro",
       "year": 2020,
       "release_date": "2020-05-04",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Silver",
-        "Space Gray"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Silver", "Space Gray"],
       "screen_or_size": "13-inch",
       "chip": "Intel Core (8th gen)",
       "us_launch_price_usd": 1299,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2020-13in-device-3.jpg",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1954,25 +1303,14 @@
       "series": "MacBook Pro",
       "year": 2019,
       "release_date": "2019-11-13",
-      "storages_gb": [
-        512,
-        1024,
-        2048,
-        4096,
-        8192
-      ],
-      "colors": [
-        "Silver",
-        "Space Gray"
-      ],
+      "storages_gb": [512, 1024, 2048, 4096, 8192],
+      "colors": ["Silver", "Space Gray"],
       "screen_or_size": "16-inch",
       "chip": "Intel Core i7 / i9",
       "us_launch_price_usd": 2399,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-16in-2019.jpg",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -1988,25 +1326,14 @@
       "series": "MacBook Pro",
       "year": 2019,
       "release_date": "2019-05-21",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048,
-        4096
-      ],
-      "colors": [
-        "Silver",
-        "Space Gray"
-      ],
+      "storages_gb": [256, 512, 1024, 2048, 4096],
+      "colors": ["Silver", "Space Gray"],
       "screen_or_size": "15-inch",
       "chip": "Intel Core i7 / i9",
       "us_launch_price_usd": 2399,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2018-15in-device-2.jpg",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -2022,24 +1349,14 @@
       "series": "MacBook Pro",
       "year": 2019,
       "release_date": "2019-05-21",
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Silver",
-        "Space Gray"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Silver", "Space Gray"],
       "screen_or_size": "13-inch",
       "chip": "Intel Core i5 / i7 (8th gen)",
       "us_launch_price_usd": 1799,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2018-13in-device.jpg",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -2055,24 +1372,14 @@
       "series": "MacBook Pro",
       "year": 2019,
       "release_date": "2019-07-12",
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Silver",
-        "Space Gray"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Silver", "Space Gray"],
       "screen_or_size": "13-inch",
       "chip": "Intel Core i5 (8th gen)",
       "us_launch_price_usd": 1299,
       "connectivity": null,
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2018-13in-device.jpg",
-      "source_urls": [
-        "https://support.apple.com/en-us/108052"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108052"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -2102,10 +1409,7 @@
       "screen_or_size": "42mm and 46mm",
       "chip": "S11",
       "us_launch_price_usd": 399,
-      "connectivity": [
-        "GPS",
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS", "GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series-12-aluminum-gps.png",
       "source_urls": [
         "https://support.apple.com/en-us/108056",
@@ -2128,16 +1432,11 @@
       "year": 2026,
       "release_date": "2026-09-18",
       "storages_gb": [],
-      "colors": [
-        "Natural Titanium",
-        "Black Titanium"
-      ],
+      "colors": ["Natural Titanium", "Black Titanium"],
       "screen_or_size": "49mm",
       "chip": "S11",
       "us_launch_price_usd": 799,
-      "connectivity": [
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-ultra-4.png",
       "source_urls": [
         "https://support.apple.com/en-us/108056",
@@ -2171,10 +1470,7 @@
       "screen_or_size": "42mm and 46mm",
       "chip": "S10",
       "us_launch_price_usd": 399,
-      "connectivity": [
-        "GPS",
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS", "GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series-11-aluminum-gps.png",
       "source_urls": [
         "https://support.apple.com/en-us/108056",
@@ -2196,17 +1492,11 @@
       "year": 2025,
       "release_date": "2025-09-19",
       "storages_gb": [],
-      "colors": [
-        "Midnight",
-        "Starlight"
-      ],
+      "colors": ["Midnight", "Starlight"],
       "screen_or_size": "40mm and 44mm",
       "chip": "S10",
       "us_launch_price_usd": 249,
-      "connectivity": [
-        "GPS",
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS", "GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-se-3.png",
       "source_urls": [
         "https://support.apple.com/en-us/108056",
@@ -2228,16 +1518,11 @@
       "year": 2025,
       "release_date": "2025-09-19",
       "storages_gb": [],
-      "colors": [
-        "Natural Titanium",
-        "Black Titanium"
-      ],
+      "colors": ["Natural Titanium", "Black Titanium"],
       "screen_or_size": "49mm",
       "chip": "S10",
       "us_launch_price_usd": 799,
-      "connectivity": [
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-ultra-3-colors.png",
       "source_urls": [
         "https://support.apple.com/en-us/108056",
@@ -2270,14 +1555,9 @@
       "screen_or_size": "42mm and 46mm",
       "chip": "S10",
       "us_launch_price_usd": 399,
-      "connectivity": [
-        "GPS",
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS", "GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series-10-aluminum-gps.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108056"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108056"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -2294,20 +1574,13 @@
       "year": 2023,
       "release_date": "2023-09-22",
       "storages_gb": [],
-      "colors": [
-        "Natural Titanium",
-        "Black Titanium"
-      ],
+      "colors": ["Natural Titanium", "Black Titanium"],
       "screen_or_size": "49mm",
       "chip": "S9",
       "us_launch_price_usd": 799,
-      "connectivity": [
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-ultra-2-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108056"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108056"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -2337,14 +1610,9 @@
       "screen_or_size": "41mm and 45mm",
       "chip": "S9",
       "us_launch_price_usd": 399,
-      "connectivity": [
-        "GPS",
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS", "GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series-9-gps.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108056"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108056"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -2361,19 +1629,13 @@
       "year": 2022,
       "release_date": "2022-09-23",
       "storages_gb": [],
-      "colors": [
-        "Natural Titanium"
-      ],
+      "colors": ["Natural Titanium"],
       "screen_or_size": "49mm",
       "chip": "S8",
       "us_launch_price_usd": 799,
-      "connectivity": [
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/fall-2022-apple-watch-ultra.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108056"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108056"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -2402,14 +1664,9 @@
       "screen_or_size": "41mm and 45mm",
       "chip": "S8",
       "us_launch_price_usd": 399,
-      "connectivity": [
-        "GPS",
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS", "GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/fall-2022-watch-series8-aluminum-gps.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108056"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108056"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -2426,22 +1683,13 @@
       "year": 2022,
       "release_date": "2022-09-16",
       "storages_gb": [],
-      "colors": [
-        "Midnight",
-        "Starlight",
-        "Silver"
-      ],
+      "colors": ["Midnight", "Starlight", "Silver"],
       "screen_or_size": "40mm and 44mm",
       "chip": "S8",
       "us_launch_price_usd": 249,
-      "connectivity": [
-        "GPS",
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS", "GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/fall-2022-watch-series8-se-gps.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108056"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108056"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -2473,14 +1721,9 @@
       "screen_or_size": "41mm and 45mm",
       "chip": "S7",
       "us_launch_price_usd": 399,
-      "connectivity": [
-        "GPS",
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS", "GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/2021-apple-watch-series7-aluminum-gps.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108056"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108056"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -2509,14 +1752,9 @@
       "screen_or_size": "40mm and 44mm",
       "chip": "S6",
       "us_launch_price_usd": 399,
-      "connectivity": [
-        "GPS",
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS", "GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series6-aluminum-gps-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108056"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108056"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -2533,22 +1771,13 @@
       "year": 2020,
       "release_date": "2020-09-18",
       "storages_gb": [],
-      "colors": [
-        "Space Gray",
-        "Gold",
-        "Silver"
-      ],
+      "colors": ["Space Gray", "Gold", "Silver"],
       "screen_or_size": "40mm and 44mm",
       "chip": "S5",
       "us_launch_price_usd": 279,
-      "connectivity": [
-        "GPS",
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS", "GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series6-000-aluminum-gps-colors.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108056"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108056"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -2565,25 +1794,13 @@
       "year": 2019,
       "release_date": "2019-09-20",
       "storages_gb": [],
-      "colors": [
-        "Space Gray",
-        "Gold",
-        "Silver",
-        "Stainless Steel",
-        "Titanium",
-        "Ceramic"
-      ],
+      "colors": ["Space Gray", "Gold", "Silver", "Stainless Steel", "Titanium", "Ceramic"],
       "screen_or_size": "40mm and 44mm",
       "chip": "S5",
       "us_launch_price_usd": 399,
-      "connectivity": [
-        "GPS",
-        "GPS + Cellular"
-      ],
+      "connectivity": ["GPS", "GPS + Cellular"],
       "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/series5-apple-watch-aluminum-gps.png",
-      "source_urls": [
-        "https://support.apple.com/en-us/108056"
-      ],
+      "source_urls": ["https://support.apple.com/en-us/108056"],
       "confidence": "verified",
       "price_verified": false,
       "release_date_verified": false,
@@ -2600,9 +1817,7 @@
       "year": 2026,
       "release_date": "2026-09-18",
       "storages_gb": [],
-      "colors": [
-        "White"
-      ],
+      "colors": ["White"],
       "screen_or_size": "In-ear",
       "chip": null,
       "us_launch_price_usd": 129,
@@ -2629,9 +1844,7 @@
       "year": 2026,
       "release_date": "2026-09-18",
       "storages_gb": [],
-      "colors": [
-        "White"
-      ],
+      "colors": ["White"],
       "screen_or_size": "In-ear",
       "chip": null,
       "us_launch_price_usd": 149,
@@ -2658,13 +1871,7 @@
       "year": 2026,
       "release_date": "2026-04-01",
       "storages_gb": [],
-      "colors": [
-        "Midnight",
-        "Starlight",
-        "Orange",
-        "Purple",
-        "Blue"
-      ],
+      "colors": ["Midnight", "Starlight", "Orange", "Purple", "Blue"],
       "screen_or_size": "Over-ear",
       "chip": "H2",
       "us_launch_price_usd": 549,
@@ -2691,9 +1898,7 @@
       "year": 2025,
       "release_date": "2025-09-19",
       "storages_gb": [],
-      "colors": [
-        "White"
-      ],
+      "colors": ["White"],
       "screen_or_size": "In-ear",
       "chip": "H2",
       "us_launch_price_usd": 249,
@@ -2719,9 +1924,7 @@
       "year": 2024,
       "release_date": "2024-09-20",
       "storages_gb": [],
-      "colors": [
-        "White"
-      ],
+      "colors": ["White"],
       "screen_or_size": "In-ear",
       "chip": "H2",
       "us_launch_price_usd": 179,
@@ -2747,9 +1950,7 @@
       "year": 2024,
       "release_date": "2024-09-20",
       "storages_gb": [],
-      "colors": [
-        "White"
-      ],
+      "colors": ["White"],
       "screen_or_size": "In-ear",
       "chip": "H2",
       "us_launch_price_usd": 129,
@@ -2775,13 +1976,7 @@
       "year": 2024,
       "release_date": "2024-09-20",
       "storages_gb": [],
-      "colors": [
-        "Midnight",
-        "Blue",
-        "Purple",
-        "Orange",
-        "Starlight"
-      ],
+      "colors": ["Midnight", "Blue", "Purple", "Orange", "Starlight"],
       "screen_or_size": "Over-ear",
       "chip": "H1",
       "us_launch_price_usd": 549,
@@ -2806,9 +2001,7 @@
       "year": 2023,
       "release_date": "2023-09-22",
       "storages_gb": [],
-      "colors": [
-        "White"
-      ],
+      "colors": ["White"],
       "screen_or_size": "In-ear",
       "chip": "H2",
       "us_launch_price_usd": 249,
@@ -2834,9 +2027,7 @@
       "year": 2022,
       "release_date": "2022-09-23",
       "storages_gb": [],
-      "colors": [
-        "White"
-      ],
+      "colors": ["White"],
       "screen_or_size": "In-ear",
       "chip": "H2",
       "us_launch_price_usd": 249,
@@ -2862,9 +2053,7 @@
       "year": 2021,
       "release_date": "2021-10-26",
       "storages_gb": [],
-      "colors": [
-        "White"
-      ],
+      "colors": ["White"],
       "screen_or_size": "In-ear",
       "chip": "H1",
       "us_launch_price_usd": 179,
@@ -2890,13 +2079,7 @@
       "year": 2020,
       "release_date": "2020-12-15",
       "storages_gb": [],
-      "colors": [
-        "Space Gray",
-        "Silver",
-        "Sky Blue",
-        "Green",
-        "Pink"
-      ],
+      "colors": ["Space Gray", "Silver", "Sky Blue", "Green", "Pink"],
       "screen_or_size": "Over-ear",
       "chip": "H1",
       "us_launch_price_usd": 549,
@@ -2921,9 +2104,7 @@
       "year": 2019,
       "release_date": "2019-10-30",
       "storages_gb": [],
-      "colors": [
-        "White"
-      ],
+      "colors": ["White"],
       "screen_or_size": "In-ear",
       "chip": "H1",
       "us_launch_price_usd": 249,
@@ -2948,9 +2129,7 @@
       "year": 2019,
       "release_date": "2019-03-20",
       "storages_gb": [],
-      "colors": [
-        "White"
-      ],
+      "colors": ["White"],
       "screen_or_size": "In-ear",
       "chip": "H1",
       "us_launch_price_usd": 159,

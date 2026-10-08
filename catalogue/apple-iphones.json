@@ -9,19 +9,8 @@
       "line": "iPhone",
       "release_date": "2019-09-20",
       "year": 2019,
-      "storages_gb": [
-        64,
-        128,
-        256
-      ],
-      "colors": [
-        "Purple",
-        "Yellow",
-        "Green",
-        "Black",
-        "White",
-        "(PRODUCT)RED"
-      ],
+      "storages_gb": [64, 128, 256],
+      "colors": ["Purple", "Yellow", "Green", "Black", "White", "(PRODUCT)RED"],
       "display": "6.1\" Liquid Retina HD",
       "chip": "A13 Bionic",
       "us_launch_price_usd": 699,
@@ -36,17 +25,8 @@
       "line": "iPhone",
       "release_date": "2019-09-20",
       "year": 2019,
-      "storages_gb": [
-        64,
-        256,
-        512
-      ],
-      "colors": [
-        "Midnight Green",
-        "Space Gray",
-        "Silver",
-        "Gold"
-      ],
+      "storages_gb": [64, 256, 512],
+      "colors": ["Midnight Green", "Space Gray", "Silver", "Gold"],
       "display": "5.8\" Super Retina XDR",
       "chip": "A13 Bionic",
       "us_launch_price_usd": 999,
@@ -61,17 +41,8 @@
       "line": "iPhone",
       "release_date": "2019-09-20",
       "year": 2019,
-      "storages_gb": [
-        64,
-        256,
-        512
-      ],
-      "colors": [
-        "Midnight Green",
-        "Space Gray",
-        "Silver",
-        "Gold"
-      ],
+      "storages_gb": [64, 256, 512],
+      "colors": ["Midnight Green", "Space Gray", "Silver", "Gold"],
       "display": "6.5\" Super Retina XDR",
       "chip": "A13 Bionic",
       "us_launch_price_usd": 1099,
@@ -86,16 +57,8 @@
       "line": "iPhone",
       "release_date": "2020-04-24",
       "year": 2020,
-      "storages_gb": [
-        64,
-        128,
-        256
-      ],
-      "colors": [
-        "Black",
-        "White",
-        "(PRODUCT)RED"
-      ],
+      "storages_gb": [64, 128, 256],
+      "colors": ["Black", "White", "(PRODUCT)RED"],
       "display": "4.7\" Retina HD",
       "chip": "A13 Bionic",
       "us_launch_price_usd": 399,
@@ -110,19 +73,8 @@
       "line": "iPhone",
       "release_date": "2020-11-13",
       "year": 2020,
-      "storages_gb": [
-        64,
-        128,
-        256
-      ],
-      "colors": [
-        "Black",
-        "White",
-        "(PRODUCT)RED",
-        "Green",
-        "Blue",
-        "Purple"
-      ],
+      "storages_gb": [64, 128, 256],
+      "colors": ["Black", "White", "(PRODUCT)RED", "Green", "Blue", "Purple"],
       "display": "5.4\" Super Retina XDR",
       "chip": "A14 Bionic",
       "us_launch_price_usd": 699,
@@ -137,19 +89,8 @@
       "line": "iPhone",
       "release_date": "2020-10-23",
       "year": 2020,
-      "storages_gb": [
-        64,
-        128,
-        256
-      ],
-      "colors": [
-        "Black",
-        "White",
-        "(PRODUCT)RED",
-        "Green",
-        "Blue",
-        "Purple"
-      ],
+      "storages_gb": [64, 128, 256],
+      "colors": ["Black", "White", "(PRODUCT)RED", "Green", "Blue", "Purple"],
       "display": "6.1\" Super Retina XDR",
       "chip": "A14 Bionic",
       "us_launch_price_usd": 799,
@@ -164,17 +105,8 @@
       "line": "iPhone",
       "release_date": "2020-10-23",
       "year": 2020,
-      "storages_gb": [
-        128,
-        256,
-        512
-      ],
-      "colors": [
-        "Graphite",
-        "Silver",
-        "Gold",
-        "Pacific Blue"
-      ],
+      "storages_gb": [128, 256, 512],
+      "colors": ["Graphite", "Silver", "Gold", "Pacific Blue"],
       "display": "6.1\" Super Retina XDR",
       "chip": "A14 Bionic",
       "us_launch_price_usd": 999,
@@ -189,17 +121,8 @@
       "line": "iPhone",
       "release_date": "2020-11-13",
       "year": 2020,
-      "storages_gb": [
-        128,
-        256,
-        512
-      ],
-      "colors": [
-        "Graphite",
-        "Silver",
-        "Gold",
-        "Pacific Blue"
-      ],
+      "storages_gb": [128, 256, 512],
+      "colors": ["Graphite", "Silver", "Gold", "Pacific Blue"],
       "display": "6.7\" Super Retina XDR",
       "chip": "A14 Bionic",
       "us_launch_price_usd": 1099,
@@ -214,19 +137,8 @@
       "line": "iPhone",
       "release_date": "2021-09-24",
       "year": 2021,
-      "storages_gb": [
-        128,
-        256,
-        512
-      ],
-      "colors": [
-        "Pink",
-        "Blue",
-        "Midnight",
-        "Starlight",
-        "(PRODUCT)RED",
-        "Green"
-      ],
+      "storages_gb": [128, 256, 512],
+      "colors": ["Pink", "Blue", "Midnight", "Starlight", "(PRODUCT)RED", "Green"],
       "display": "5.4\" Super Retina XDR",
       "chip": "A15 Bionic",
       "us_launch_price_usd": 699,
@@ -241,19 +153,8 @@
       "line": "iPhone",
       "release_date": "2021-09-24",
       "year": 2021,
-      "storages_gb": [
-        128,
-        256,
-        512
-      ],
-      "colors": [
-        "Pink",
-        "Blue",
-        "Midnight",
-        "Starlight",
-        "(PRODUCT)RED",
-        "Green"
-      ],
+      "storages_gb": [128, 256, 512],
+      "colors": ["Pink", "Blue", "Midnight", "Starlight", "(PRODUCT)RED", "Green"],
       "display": "6.1\" Super Retina XDR",
       "chip": "A15 Bionic",
       "us_launch_price_usd": 799,
@@ -268,19 +169,8 @@
       "line": "iPhone",
       "release_date": "2021-09-24",
       "year": 2021,
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Sierra Blue",
-        "Graphite",
-        "Gold",
-        "Silver",
-        "Alpine Green"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Sierra Blue", "Graphite", "Gold", "Silver", "Alpine Green"],
       "display": "6.1\" Super Retina XDR ProMotion",
       "chip": "A15 Bionic",
       "us_launch_price_usd": 999,
@@ -295,19 +185,8 @@
       "line": "iPhone",
       "release_date": "2021-09-24",
       "year": 2021,
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Sierra Blue",
-        "Graphite",
-        "Gold",
-        "Silver",
-        "Alpine Green"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Sierra Blue", "Graphite", "Gold", "Silver", "Alpine Green"],
       "display": "6.7\" Super Retina XDR ProMotion",
       "chip": "A15 Bionic",
       "us_launch_price_usd": 1099,
@@ -322,16 +201,8 @@
       "line": "iPhone",
       "release_date": "2022-03-18",
       "year": 2022,
-      "storages_gb": [
-        64,
-        128,
-        256
-      ],
-      "colors": [
-        "Midnight",
-        "Starlight",
-        "(PRODUCT)RED"
-      ],
+      "storages_gb": [64, 128, 256],
+      "colors": ["Midnight", "Starlight", "(PRODUCT)RED"],
       "display": "4.7\" Retina HD",
       "chip": "A15 Bionic",
       "us_launch_price_usd": 429,
@@ -346,19 +217,8 @@
       "line": "iPhone",
       "release_date": "2022-09-16",
       "year": 2022,
-      "storages_gb": [
-        128,
-        256,
-        512
-      ],
-      "colors": [
-        "Blue",
-        "Purple",
-        "Midnight",
-        "Starlight",
-        "(PRODUCT)RED",
-        "Yellow"
-      ],
+      "storages_gb": [128, 256, 512],
+      "colors": ["Blue", "Purple", "Midnight", "Starlight", "(PRODUCT)RED", "Yellow"],
       "display": "6.1\" Super Retina XDR",
       "chip": "A15 Bionic",
       "us_launch_price_usd": 799,
@@ -373,19 +233,8 @@
       "line": "iPhone",
       "release_date": "2022-10-07",
       "year": 2022,
-      "storages_gb": [
-        128,
-        256,
-        512
-      ],
-      "colors": [
-        "Blue",
-        "Purple",
-        "Midnight",
-        "Starlight",
-        "(PRODUCT)RED",
-        "Yellow"
-      ],
+      "storages_gb": [128, 256, 512],
+      "colors": ["Blue", "Purple", "Midnight", "Starlight", "(PRODUCT)RED", "Yellow"],
       "display": "6.7\" Super Retina XDR",
       "chip": "A15 Bionic",
       "us_launch_price_usd": 899,
@@ -400,18 +249,8 @@
       "line": "iPhone",
       "release_date": "2022-09-16",
       "year": 2022,
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Deep Purple",
-        "Gold",
-        "Silver",
-        "Space Black"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Deep Purple", "Gold", "Silver", "Space Black"],
       "display": "6.1\" Super Retina XDR ProMotion",
       "chip": "A16 Bionic",
       "us_launch_price_usd": 999,
@@ -426,18 +265,8 @@
       "line": "iPhone",
       "release_date": "2022-09-16",
       "year": 2022,
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Deep Purple",
-        "Gold",
-        "Silver",
-        "Space Black"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Deep Purple", "Gold", "Silver", "Space Black"],
       "display": "6.7\" Super Retina XDR ProMotion",
       "chip": "A16 Bionic",
       "us_launch_price_usd": 1099,
@@ -452,18 +281,8 @@
       "line": "iPhone",
       "release_date": "2023-09-22",
       "year": 2023,
-      "storages_gb": [
-        128,
-        256,
-        512
-      ],
-      "colors": [
-        "Pink",
-        "Yellow",
-        "Green",
-        "Blue",
-        "Black"
-      ],
+      "storages_gb": [128, 256, 512],
+      "colors": ["Pink", "Yellow", "Green", "Blue", "Black"],
       "display": "6.1\" Super Retina XDR",
       "chip": "A16 Bionic",
       "us_launch_price_usd": 799,
@@ -478,18 +297,8 @@
       "line": "iPhone",
       "release_date": "2023-09-22",
       "year": 2023,
-      "storages_gb": [
-        128,
-        256,
-        512
-      ],
-      "colors": [
-        "Pink",
-        "Yellow",
-        "Green",
-        "Blue",
-        "Black"
-      ],
+      "storages_gb": [128, 256, 512],
+      "colors": ["Pink", "Yellow", "Green", "Blue", "Black"],
       "display": "6.7\" Super Retina XDR",
       "chip": "A16 Bionic",
       "us_launch_price_usd": 899,
@@ -504,18 +313,8 @@
       "line": "iPhone",
       "release_date": "2023-09-22",
       "year": 2023,
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Natural Titanium",
-        "Blue Titanium",
-        "White Titanium",
-        "Black Titanium"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Natural Titanium", "Blue Titanium", "White Titanium", "Black Titanium"],
       "display": "6.1\" Super Retina XDR ProMotion",
       "chip": "A17 Pro",
       "us_launch_price_usd": 999,
@@ -530,17 +329,8 @@
       "line": "iPhone",
       "release_date": "2023-09-22",
       "year": 2023,
-      "storages_gb": [
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Natural Titanium",
-        "Blue Titanium",
-        "White Titanium",
-        "Black Titanium"
-      ],
+      "storages_gb": [256, 512, 1024],
+      "colors": ["Natural Titanium", "Blue Titanium", "White Titanium", "Black Titanium"],
       "display": "6.7\" Super Retina XDR ProMotion",
       "chip": "A17 Pro",
       "us_launch_price_usd": 1199,
@@ -555,15 +345,8 @@
       "line": "iPhone",
       "release_date": "2025-02-28",
       "year": 2025,
-      "storages_gb": [
-        128,
-        256,
-        512
-      ],
-      "colors": [
-        "Black",
-        "White"
-      ],
+      "storages_gb": [128, 256, 512],
+      "colors": ["Black", "White"],
       "display": "6.1\" Super Retina XDR",
       "chip": "A18",
       "us_launch_price_usd": 599,
@@ -578,18 +361,8 @@
       "line": "iPhone",
       "release_date": "2024-09-20",
       "year": 2024,
-      "storages_gb": [
-        128,
-        256,
-        512
-      ],
-      "colors": [
-        "Black",
-        "White",
-        "Pink",
-        "Teal",
-        "Ultramarine"
-      ],
+      "storages_gb": [128, 256, 512],
+      "colors": ["Black", "White", "Pink", "Teal", "Ultramarine"],
       "display": "6.1\" Super Retina XDR",
       "chip": "A18",
       "us_launch_price_usd": 799,
@@ -604,18 +377,8 @@
       "line": "iPhone",
       "release_date": "2024-09-20",
       "year": 2024,
-      "storages_gb": [
-        128,
-        256,
-        512
-      ],
-      "colors": [
-        "Black",
-        "White",
-        "Pink",
-        "Teal",
-        "Ultramarine"
-      ],
+      "storages_gb": [128, 256, 512],
+      "colors": ["Black", "White", "Pink", "Teal", "Ultramarine"],
       "display": "6.7\" Super Retina XDR",
       "chip": "A18",
       "us_launch_price_usd": 899,
@@ -630,18 +393,8 @@
       "line": "iPhone",
       "release_date": "2024-09-20",
       "year": 2024,
-      "storages_gb": [
-        128,
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Black Titanium",
-        "White Titanium",
-        "Natural Titanium",
-        "Desert Titanium"
-      ],
+      "storages_gb": [128, 256, 512, 1024],
+      "colors": ["Black Titanium", "White Titanium", "Natural Titanium", "Desert Titanium"],
       "display": "6.3\" Super Retina XDR ProMotion",
       "chip": "A18 Pro",
       "us_launch_price_usd": 999,
@@ -656,17 +409,8 @@
       "line": "iPhone",
       "release_date": "2024-09-20",
       "year": 2024,
-      "storages_gb": [
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Black Titanium",
-        "White Titanium",
-        "Natural Titanium",
-        "Desert Titanium"
-      ],
+      "storages_gb": [256, 512, 1024],
+      "colors": ["Black Titanium", "White Titanium", "Natural Titanium", "Desert Titanium"],
       "display": "6.9\" Super Retina XDR ProMotion",
       "chip": "A18 Pro",
       "us_launch_price_usd": 1199,
@@ -681,10 +425,7 @@
       "line": "iPhone",
       "release_date": "2026-03-11",
       "year": 2026,
-      "storages_gb": [
-        256,
-        512
-      ],
+      "storages_gb": [256, 512],
       "colors": [],
       "display": null,
       "chip": null,
@@ -700,17 +441,8 @@
       "line": "iPhone",
       "release_date": "2025-09-19",
       "year": 2025,
-      "storages_gb": [
-        256,
-        512
-      ],
-      "colors": [
-        "Black",
-        "White",
-        "Mist Blue",
-        "Sage",
-        "Lavender"
-      ],
+      "storages_gb": [256, 512],
+      "colors": ["Black", "White", "Mist Blue", "Sage", "Lavender"],
       "display": "6.3\" Super Retina XDR ProMotion",
       "chip": "A19",
       "us_launch_price_usd": 799,
@@ -725,17 +457,8 @@
       "line": "iPhone",
       "release_date": "2025-09-19",
       "year": 2025,
-      "storages_gb": [
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Space Black",
-        "Cloud White",
-        "Light Gold",
-        "Sky Blue"
-      ],
+      "storages_gb": [256, 512, 1024],
+      "colors": ["Space Black", "Cloud White", "Light Gold", "Sky Blue"],
       "display": "6.5\" Super Retina XDR ProMotion",
       "chip": "A19 Pro",
       "us_launch_price_usd": 999,
@@ -750,16 +473,8 @@
       "line": "iPhone",
       "release_date": "2025-09-19",
       "year": 2025,
-      "storages_gb": [
-        256,
-        512,
-        1024
-      ],
-      "colors": [
-        "Silver",
-        "Cosmic Orange",
-        "Deep Blue"
-      ],
+      "storages_gb": [256, 512, 1024],
+      "colors": ["Silver", "Cosmic Orange", "Deep Blue"],
       "display": "6.3\" Super Retina XDR ProMotion",
       "chip": "A19 Pro",
       "us_launch_price_usd": 1099,
@@ -774,17 +489,8 @@
       "line": "iPhone",
       "release_date": "2025-09-19",
       "year": 2025,
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Silver",
-        "Cosmic Orange",
-        "Deep Blue"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Silver", "Cosmic Orange", "Deep Blue"],
       "display": "6.9\" Super Retina XDR ProMotion",
       "chip": "A19 Pro",
       "us_launch_price_usd": 1199,
@@ -799,18 +505,8 @@
       "line": "iPhone",
       "release_date": "2026-09-25",
       "year": 2026,
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Black",
-        "Silver",
-        "Glacier",
-        "Burgundy"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Black", "Silver", "Glacier", "Burgundy"],
       "display": "6.3\" all-screen OLED",
       "chip": "A20 Pro",
       "us_launch_price_usd": 1199,
@@ -825,18 +521,8 @@
       "line": "iPhone",
       "release_date": "2026-09-25",
       "year": 2026,
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Black",
-        "Silver",
-        "Glacier",
-        "Burgundy"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Black", "Silver", "Glacier", "Burgundy"],
       "display": "6.9\" all-screen OLED",
       "chip": "A20 Pro",
       "us_launch_price_usd": null,
@@ -851,16 +537,8 @@
       "line": "iPhone",
       "release_date": "2026-09-25",
       "year": 2026,
-      "storages_gb": [
-        256,
-        512,
-        1024,
-        2048
-      ],
-      "colors": [
-        "Night Sky",
-        "Star White"
-      ],
+      "storages_gb": [256, 512, 1024, 2048],
+      "colors": ["Night Sky", "Star White"],
       "display": "7.6\" inner / 5.4\" outer foldable OLED",
       "chip": "A20 Pro",
       "us_launch_price_usd": null,

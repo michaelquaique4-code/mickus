@@ -83,6 +83,20 @@ export const Route = createFileRoute("/shop/$seriesSlug/$deviceSlug")({
 
 const uniq = <T,>(values: T[]) => Array.from(new Set(values));
 
+/** Swatch colours for Apple's finishes; unknown names simply show without a dot. */
+const COLOUR_DOTS: Record<string, string> = {
+  Black: "#1d1d1f",
+  Silver: "#dcdde0",
+  Glacier: "#a9c8ec",
+  Burgundy: "#6b1f2e",
+  White: "#f5f5f0",
+  "Natural Titanium": "#b9b3a8",
+  "Desert Titanium": "#bfa48f",
+  "Space Black": "#2c2c2e",
+  "Cosmic Orange": "#e5732f",
+  "Deep Blue": "#2c4a73",
+};
+
 function optionButton(active: boolean) {
   return `rounded-2xl border px-4 py-3 text-left text-sm transition-all duration-300 ${
     active ? "border-ink bg-ink text-paper" : "border-ink/15 text-ink hover:border-ink"
@@ -112,9 +126,14 @@ function DeviceView({ device }: { device: DeviceDetail }) {
   const [sim, setSim] = useState<string | null>(sims[0] ?? null);
   const activeSim = sims.includes(sim) ? sim : (sims[0] ?? null);
 
+  const bySimChoice = bySims.filter((v) => v.simType === activeSim);
+  const colours = uniq(bySimChoice.map((v) => v.modelVariant));
+  const [colour, setColour] = useState<string | null>(colours[0] ?? null);
+  const activeColour = colours.includes(colour) ? colour : (colours[0] ?? null);
+
   const selected: VariantSummary | undefined = useMemo(
-    () => bySims.find((v) => v.simType === activeSim) ?? bySims[0],
-    [bySims, activeSim],
+    () => bySimChoice.find((v) => v.modelVariant === activeColour) ?? bySimChoice[0] ?? bySims[0],
+    [bySimChoice, bySims, activeColour],
   );
 
   const [gallery, setGallery] = useState(0);
@@ -256,6 +275,42 @@ function DeviceView({ device }: { device: DeviceDetail }) {
                       </span>
                     </button>
                   ))}
+                </div>
+              </div>
+            ) : null}
+
+            {colours.filter(Boolean).length > 0 ? (
+              <div>
+                <p className="eyebrow text-muted-foreground">Colour</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {colours.map((c) => {
+                    const soldOut = !bySimChoice.some(
+                      (v) => v.modelVariant === c && v.stockQuantity > 0,
+                    );
+                    return (
+                      <button
+                        key={String(c)}
+                        type="button"
+                        onClick={() => setColour(c)}
+                        aria-pressed={activeColour === c}
+                        className={`${optionButton(activeColour === c)} flex items-center gap-2 ${
+                          soldOut ? "opacity-60" : ""
+                        }`}
+                      >
+                        {c && COLOUR_DOTS[c] ? (
+                          <span
+                            aria-hidden="true"
+                            className="size-4 rounded-full border border-ink/20"
+                            style={{ background: COLOUR_DOTS[c] }}
+                          />
+                        ) : null}
+                        <span className="font-bold">{c ?? "Standard"}</span>
+                        {soldOut ? (
+                          <span className="text-xs font-normal opacity-70">sold out</span>
+                        ) : null}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             ) : null}
