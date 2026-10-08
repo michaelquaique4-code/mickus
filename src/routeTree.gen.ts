@@ -16,18 +16,13 @@ import { Route as AccountRouteImport } from './routes/account'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as DeliveryWarrantyRouteImport } from './routes/delivery-warranty'
 import { Route as FinderRouteImport } from './routes/finder'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TradeInRouteImport } from './routes/trade-in'
 import { Route as CheckoutCallbackRouteImport } from './routes/checkout.callback'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as AuthenticatedAdminContactsRouteImport } from './routes/_authenticated/admin.contacts'
 import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin.dashboard'
 import { Route as AuthenticatedAdminRecommerceRouteImport } from './routes/_authenticated/admin.recommerce'
-import { Route as ApiPublicPaystackWebhookRouteImport } from './routes/api/public/paystack-webhook'
 import { Route as ShopSeriesSlugIndexRouteImport } from './routes/shop.$seriesSlug.index'
 import { Route as ShopSeriesSlugDeviceSlugRouteImport } from './routes/shop.$seriesSlug.$deviceSlug'
 import { Route as AuthenticatedAdminProductsIndexRouteImport } from './routes/_authenticated/admin.products.index'
@@ -68,29 +63,9 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DeliveryWarrantyRoute = DeliveryWarrantyRouteImport.update({
-  id: '/delivery-warranty',
-  path: '/delivery-warranty',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FinderRoute = FinderRouteImport.update({
   id: '/finder',
   path: '/finder',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TradeInRoute = TradeInRouteImport.update({
@@ -125,12 +100,6 @@ const AuthenticatedAdminRecommerceRoute =
     id: '/admin/recommerce',
     path: '/admin/recommerce',
     getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const ApiPublicPaystackWebhookRoute =
-  ApiPublicPaystackWebhookRouteImport.update({
-    id: '/api/public/paystack-webhook',
-    path: '/api/public/paystack-webhook',
-    getParentRoute: () => rootRouteImport,
   } as any)
 const ShopSeriesSlugIndexRoute = ShopSeriesSlugIndexRouteImport.update({
   id: '/shop/$seriesSlug/',
@@ -169,18 +138,13 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
-  '/delivery-warranty': typeof DeliveryWarrantyRoute
   '/finder': typeof FinderRoute
-  '/privacy': typeof PrivacyRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trade-in': typeof TradeInRoute
   '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop/': typeof ShopIndexRoute
   '/admin/contacts': typeof AuthenticatedAdminContactsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
-  '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
   '/shop/$seriesSlug/': typeof ShopSeriesSlugIndexRoute
   '/admin/products/$productId': typeof AuthenticatedAdminProductsProductIdRoute
@@ -194,18 +158,13 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
-  '/delivery-warranty': typeof DeliveryWarrantyRoute
   '/finder': typeof FinderRoute
-  '/privacy': typeof PrivacyRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trade-in': typeof TradeInRoute
   '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop': typeof ShopIndexRoute
   '/admin/contacts': typeof AuthenticatedAdminContactsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
-  '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
   '/shop/$seriesSlug': typeof ShopSeriesSlugIndexRoute
   '/admin/products/$productId': typeof AuthenticatedAdminProductsProductIdRoute
@@ -221,18 +180,13 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/cart': typeof CartRoute
   '/contact': typeof ContactRoute
-  '/delivery-warranty': typeof DeliveryWarrantyRoute
   '/finder': typeof FinderRoute
-  '/privacy': typeof PrivacyRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trade-in': typeof TradeInRoute
   '/checkout/callback': typeof CheckoutCallbackRoute
   '/shop/': typeof ShopIndexRoute
   '/_authenticated/admin/contacts': typeof AuthenticatedAdminContactsRoute
   '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/_authenticated/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
-  '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
   '/shop/$seriesSlug/': typeof ShopSeriesSlugIndexRoute
   '/_authenticated/admin/products/$productId': typeof AuthenticatedAdminProductsProductIdRoute
@@ -248,18 +202,13 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact'
-    | '/delivery-warranty'
     | '/finder'
-    | '/privacy'
-    | '/reset-password'
-    | '/sitemap.xml'
     | '/trade-in'
     | '/checkout/callback'
     | '/shop/'
     | '/admin/contacts'
     | '/admin/dashboard'
     | '/admin/recommerce'
-    | '/api/public/paystack-webhook'
     | '/shop/$seriesSlug/$deviceSlug'
     | '/shop/$seriesSlug/'
     | '/admin/products/$productId'
@@ -273,18 +222,13 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact'
-    | '/delivery-warranty'
     | '/finder'
-    | '/privacy'
-    | '/reset-password'
-    | '/sitemap.xml'
     | '/trade-in'
     | '/checkout/callback'
     | '/shop'
     | '/admin/contacts'
     | '/admin/dashboard'
     | '/admin/recommerce'
-    | '/api/public/paystack-webhook'
     | '/shop/$seriesSlug/$deviceSlug'
     | '/shop/$seriesSlug'
     | '/admin/products/$productId'
@@ -299,18 +243,13 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cart'
     | '/contact'
-    | '/delivery-warranty'
     | '/finder'
-    | '/privacy'
-    | '/reset-password'
-    | '/sitemap.xml'
     | '/trade-in'
     | '/checkout/callback'
     | '/shop/'
     | '/_authenticated/admin/contacts'
     | '/_authenticated/admin/dashboard'
     | '/_authenticated/admin/recommerce'
-    | '/api/public/paystack-webhook'
     | '/shop/$seriesSlug/$deviceSlug'
     | '/shop/$seriesSlug/'
     | '/_authenticated/admin/products/$productId'
@@ -326,15 +265,10 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CartRoute: typeof CartRoute
   ContactRoute: typeof ContactRoute
-  DeliveryWarrantyRoute: typeof DeliveryWarrantyRoute
   FinderRoute: typeof FinderRoute
-  PrivacyRoute: typeof PrivacyRoute
-  ResetPasswordRoute: typeof ResetPasswordRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TradeInRoute: typeof TradeInRoute
   CheckoutCallbackRoute: typeof CheckoutCallbackRoute
   ShopIndexRoute: typeof ShopIndexRoute
-  ApiPublicPaystackWebhookRoute: typeof ApiPublicPaystackWebhookRoute
   ShopSeriesSlugDeviceSlugRoute: typeof ShopSeriesSlugDeviceSlugRoute
   ShopSeriesSlugIndexRoute: typeof ShopSeriesSlugIndexRoute
   ApiPublicProductImageSplatRoute: typeof ApiPublicProductImageSplatRoute
@@ -391,39 +325,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/delivery-warranty': {
-      id: '/delivery-warranty'
-      path: '/delivery-warranty'
-      fullPath: '/delivery-warranty'
-      preLoaderRoute: typeof DeliveryWarrantyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/finder': {
       id: '/finder'
       path: '/finder'
       fullPath: '/finder'
       preLoaderRoute: typeof FinderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trade-in': {
@@ -467,13 +373,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/recommerce'
       preLoaderRoute: typeof AuthenticatedAdminRecommerceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/api/public/paystack-webhook': {
-      id: '/api/public/paystack-webhook'
-      path: '/api/public/paystack-webhook'
-      fullPath: '/api/public/paystack-webhook'
-      preLoaderRoute: typeof ApiPublicPaystackWebhookRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/shop/$seriesSlug/': {
       id: '/shop/$seriesSlug/'
@@ -541,15 +440,10 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CartRoute: CartRoute,
   ContactRoute: ContactRoute,
-  DeliveryWarrantyRoute: DeliveryWarrantyRoute,
   FinderRoute: FinderRoute,
-  PrivacyRoute: PrivacyRoute,
-  ResetPasswordRoute: ResetPasswordRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TradeInRoute: TradeInRoute,
   CheckoutCallbackRoute: CheckoutCallbackRoute,
   ShopIndexRoute: ShopIndexRoute,
-  ApiPublicPaystackWebhookRoute: ApiPublicPaystackWebhookRoute,
   ShopSeriesSlugDeviceSlugRoute: ShopSeriesSlugDeviceSlugRoute,
   ShopSeriesSlugIndexRoute: ShopSeriesSlugIndexRoute,
   ApiPublicProductImageSplatRoute: ApiPublicProductImageSplatRoute,

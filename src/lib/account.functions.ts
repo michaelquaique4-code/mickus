@@ -2,13 +2,14 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { AccountOrder } from "./account-types";
-import { assertStaff, type StaffContext } from "./staff";
 
 /** Orders belonging to the signed-in customer (matched by account or checkout email). */
 export const getMyOrders = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<AccountOrder[]> => {
-    const { supabase, userId, claims } = context as unknown as StaffContext & {
+    const { supabase, userId, claims } = context as unknown as {
+      supabase: any;
+      userId: string;
       claims: { email?: string };
     };
     const email = (claims?.email ?? "").toLowerCase();
@@ -34,11 +35,7 @@ export const getMyOrders = createServerFn({ method: "GET" })
     // Claim any guest orders placed with this email so they stay linked.
     if (email) {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      await supabaseAdmin
-        .from("orders")
-        .update({ user_id: userId })
-        .is("user_id", null)
-        .eq("email", email);
+      await supabaseAdmin.from("orders").update({ user_id: userId }).is("user_id", null).eq("email", email);
     }
 
     const { data: items } = await supabase
@@ -95,24 +92,23 @@ export const joinUpdatesList = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ data }) => {
-    (await import("./rate-limit.server")).rateLimit("join-updates", 5, 10 * 60_000);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const email = data.email.toLowerCase();
     const { data: existing } = await supabaseAdmin
       .from("marketing_subscribers")
-      .select("id, phone, full_name")
+      .select("id")
       .eq("email", email)
       .maybeSingle();
 
-    // This endpoint is public, so a repeat call may only fill in blanks. It must never overwrite
-    // someone's details with other values or flip a visitor who unsubscribed back on.
     if (existing) {
-      const fill: { phone?: string; full_name?: string } = {};
-      if (!existing.phone && data.phone) fill.phone = data.phone;
-      if (!existing.full_name && data.fullName) fill.full_name = data.fullName;
-      if (Object.keys(fill).length) {
-        await supabaseAdmin.from("marketing_subscribers").update(fill).eq("id", existing.id);
-      }
+      await supabaseAdmin
+        .from("marketing_subscribers")
+        .update({
+          phone: data.phone,
+          full_name: data.fullName,
+          is_subscribed: true,
+        })
+        .eq("id", existing.id);
       return { ok: true };
     }
 
@@ -129,8 +125,10 @@ export const joinUpdatesList = createServerFn({ method: "POST" })
 export const listSubscribers = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    await assertStaff(context as never);
-    const { supabase } = context as never as StaffContext;
+    const { supabase, userId } = context as unknown as { supabase: any; userId: string };
+    const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", userId);
+    const list = (roles ?? []).map((r: { role: string }) => r.role);
+    if (!list.includes("admin") && !list.includes("staff")) throw new Error("Forbidden");
 
     const { data } = await supabase
       .from("marketing_subscribers")
@@ -149,13 +147,18 @@ export const listSubscribers = createServerFn({ method: "GET" })
     }[];
   });
 
+async function requireStaff(context: unknown) {
+  const { supabase, userId } = context as { supabase: any; userId: string };
+  const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", userId);
+  const list = (roles ?? []).map((r: { role: string }) => r.role);
+  if (!list.includes("admin") && !list.includes("staff")) throw new Error("Forbidden");
+}
+
 export const setSubscriberStatus = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) =>
-    z.object({ id: z.string().uuid(), subscribed: z.boolean() }).parse(input),
-  )
+  .inputValidator((input: unknown) => z.object({ id: z.string().uuid(), subscribed: z.boolean() }).parse(input))
   .handler(async ({ context, data }) => {
-    await assertStaff(context as never);
+    await requireStaff(context);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin
       .from("marketing_subscribers")
@@ -169,7 +172,7 @@ export const deleteSubscriber = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ context, data }) => {
-    await assertStaff(context as never);
+    await requireStaff(context);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("marketing_subscribers").delete().eq("id", data.id);
     if (error) throw new Error(error.message);

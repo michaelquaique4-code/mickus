@@ -19,28 +19,22 @@ import { CartDrawer } from "@/components/site/CartDrawer";
 import { ScrollRail } from "@/components/site/ScrollRail";
 import { Toaster } from "@/components/ui/sonner";
 
-const primaryButton =
-  "inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-bold tracking-[0.1em] text-paper uppercase transition-transform duration-300 hover:scale-[1.02]";
-const secondaryButton =
-  "inline-flex items-center justify-center rounded-full border border-ink/15 px-6 py-3 text-sm font-bold tracking-[0.1em] text-ink uppercase transition-colors hover:border-ink";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-[80vh] items-center justify-center px-4 pb-16 pt-32">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <p className="eyebrow text-muted-foreground">Error 404</p>
-        <h1 className="display-lg mt-4 text-[clamp(2.5rem,8vw,4rem)] text-ink">
-          That page isn't on the bench.
-        </h1>
-        <p className="mt-4 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has moved.
+        <h1 className="text-7xl font-bold text-foreground">404</h1>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          The page you're looking for doesn't exist or has been moved.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link to="/" className={primaryButton}>
+        <div className="mt-6">
+          <Link
+            to="/"
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
             Go home
-          </Link>
-          <Link to="/shop" className={secondaryButton}>
-            Browse the shop
           </Link>
         </div>
       </div>
@@ -56,24 +50,28 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   }, [error]);
 
   return (
-    <div className="flex min-h-[80vh] items-center justify-center px-4 pb-16 pt-32">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="display-lg text-[clamp(2rem,6vw,3rem)] text-ink">This page didn't load</h1>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try again or head back home.
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+          This page didn't load
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Something went wrong on our end. You can try refreshing or head back home.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
-            type="button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className={primaryButton}
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Try again
           </button>
-          <a href="/" className={secondaryButton}>
+          <a
+            href="/"
+            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          >
             Go home
           </a>
         </div>
@@ -91,10 +89,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Brand new and UK used iPhones, laptops, consoles and wearables — bench-checked, delivered nationwide.",
+          "Brand new and UK used phones, laptops, audio and wearables — bench-checked, delivered nationwide.",
       },
       { name: "author", content: "M.tech Electronics" },
-      { name: "theme-color", content: "#1b1c20" },
       { property: "og:title", content: "M.tech Electronics" },
       {
         property: "og:description",
@@ -122,18 +119,8 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-        {/* Scroll reveals start hidden; without JavaScript they would never appear. */}
-        <noscript>
-          <style>{`[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
       </head>
       <body>
-        <a
-          href="#main"
-          className="sr-only z-[100] rounded-full bg-primary px-5 py-3 text-sm font-bold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-        >
-          Skip to content
-        </a>
         {children}
         <Scripts />
       </body>
@@ -156,7 +143,7 @@ function RootComponent() {
             <ScrollRail />
           </>
         )}
-        <main id="main" tabIndex={-1} className="outline-none">
+        <main id="main">
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </main>
@@ -168,6 +155,7 @@ function RootComponent() {
         )}
         <Toaster position="bottom-right" />
       </CartProvider>
+
     </QueryClientProvider>
   );
 }

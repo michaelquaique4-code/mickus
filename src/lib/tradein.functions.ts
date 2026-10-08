@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { assertStaff, getRoles } from "./staff";
 import type { CustomerEstimate, EstimatorCatalog, SubmittedQuote } from "./tradein-types";
 
 const deviceSchema = z.object({
@@ -37,7 +36,6 @@ export const getTradeInCatalog = createServerFn({ method: "GET" }).handler(
 export const getEstimate = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => estimateSchema.parse(input))
   .handler(async ({ data }): Promise<CustomerEstimate> => {
-    (await import("./rate-limit.server")).rateLimit("trade-in-estimate", 40, 10 * 60_000);
     const { computeEstimate } = await import("./tradein.server");
     const result = await computeEstimate(data);
     // Only the customer-safe slice ever leaves the server.
@@ -47,13 +45,27 @@ export const getEstimate = createServerFn({ method: "POST" })
 export const bookTradeIn = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => bookSchema.parse(input))
   .handler(async ({ data }): Promise<SubmittedQuote> => {
-    (await import("./rate-limit.server")).rateLimit("trade-in-book", 5, 10 * 60_000);
     const { persistQuote } = await import("./tradein.server");
     const { contact, ...estimateInput } = data;
     return persistQuote(estimateInput, contact);
   });
 
 /* ------------------------------ admin console ----------------------------- */
+
+async function getRoles(context: { supabase: any; userId: string }): Promise<string[]> {
+  const { data, error } = await context.supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", context.userId);
+  if (error) throw new Error("Forbidden");
+  return (data ?? []).map((r: { role: string }) => r.role);
+}
+
+async function assertStaff(context: { supabase: any; userId: string }) {
+  const roles = await getRoles(context);
+  if (!roles.some((r) => r === "admin" || r === "staff")) throw new Error("Forbidden");
+  return true;
+}
 
 export const getAdminOverview = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -70,16 +82,12 @@ export const getAdminOverview = createServerFn({ method: "GET" })
         .limit(100),
       supabase
         .from("device_models")
-        .select(
-          "id, brand, family, model_name, release_date, original_msrp_usd, storage_options, is_active",
-        )
+        .select("id, brand, family, model_name, release_date, original_msrp_usd, storage_options, is_active")
         .order("brand")
         .order("release_date", { ascending: false }),
       supabase
         .from("market_values")
-        .select(
-          "id, device_model_id, storage_gb, apple_benchmark_usd, ghana_market_value_ghs, ghana_market_source, effective_date",
-        )
+        .select("id, device_model_id, storage_gb, apple_benchmark_usd, ghana_market_value_ghs, ghana_market_source, effective_date")
         .order("effective_date", { ascending: false })
         .limit(300),
       supabase
@@ -261,11 +269,10 @@ export const saveBusinessRules = createServerFn({ method: "POST" })
     const roles = await getRoles(context as never);
     if (!roles.includes("admin")) throw new Error("Only admins can change pricing rules.");
 
-    const { data: previous, error: deactivateError } = await context.supabase
+    const { error: deactivateError } = await context.supabase
       .from("business_rules")
       .update({ is_active: false })
-      .eq("is_active", true)
-      .select("id");
+      .eq("is_active", true);
     if (deactivateError) throw new Error(deactivateError.message);
 
     const { error } = await context.supabase.from("business_rules").insert({
@@ -282,13 +289,7 @@ export const saveBusinessRules = createServerFn({ method: "POST" })
       is_active: true,
       created_by: context.userId,
     });
-    if (error) {
-      // Without an active rule set every trade-in estimate fails, so put the previous one back.
-      const ids = (previous ?? []).map((r) => r.id);
-      if (ids.length)
-        await context.supabase.from("business_rules").update({ is_active: true }).in("id", ids);
-      throw new Error(error.message);
-    }
+    if (error) throw new Error(error.message);
     return { ok: true };
   });
 

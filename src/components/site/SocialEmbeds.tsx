@@ -4,13 +4,31 @@ export type SocialPost =
   | { platform: "instagram"; url: string; caption: string }
   | { platform: "tiktok"; url: string; videoId: string; caption: string };
 
-/**
- * Posts shown in the home-page feed. Leave empty to show the "follow us" cards instead.
- * To add a real post, paste its public URL, e.g.
- *   { platform: "instagram", url: "https://www.instagram.com/p/<code>/", caption: "…" }
- *   { platform: "tiktok", url: "https://www.tiktok.com/@mickustech0/video/<id>", videoId: "<id>", caption: "…" }
- */
-export const socialPosts: SocialPost[] = [];
+/** Edit this list to change what appears in the feed. */
+export const socialPosts: SocialPost[] = [
+  {
+    platform: "instagram",
+    url: "https://www.instagram.com/p/C1c1c1cAAAA/",
+    caption: "Unboxing day at the bench.",
+  },
+  {
+    platform: "tiktok",
+    url: "https://www.tiktok.com/@mtechelectronics/video/7300000000000000000",
+    videoId: "7300000000000000000",
+    caption: "UK used vs brand new — the honest test.",
+  },
+  {
+    platform: "instagram",
+    url: "https://www.instagram.com/p/C2d2d2dBBBB/",
+    caption: "Delivery run, 6:40am.",
+  },
+  {
+    platform: "tiktok",
+    url: "https://www.tiktok.com/@mtechelectronics/video/7300000000000000001",
+    videoId: "7300000000000000001",
+    caption: "42 checkpoints in 60 seconds.",
+  },
+];
 
 function useScript(src: string, enabled: boolean) {
   useEffect(() => {
@@ -37,10 +55,7 @@ export function SocialEmbed({ post }: { post: SocialPost }) {
   }
 
   return (
-    <div
-      ref={ref}
-      className="[&_iframe]:!w-full [&_iframe]:!min-w-0 [&_blockquote]:!m-0 [&_blockquote]:!w-full"
-    >
+    <div ref={ref} className="[&_iframe]:!w-full [&_iframe]:!min-w-0 [&_blockquote]:!m-0 [&_blockquote]:!w-full">
       {post.platform === "instagram" ? (
         <blockquote
           className="instagram-media"

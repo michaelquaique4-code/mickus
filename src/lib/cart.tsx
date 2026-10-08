@@ -12,17 +12,12 @@ import type { CartVariant } from "./catalog-types";
 
 export type CartLine = { variantId: string; qty: number };
 
-/** Checkout rejects more than this per line, so the bag must never hold more. */
-export const MAX_LINE_QTY = 10;
-
 type CartContextValue = {
   lines: CartLine[];
   detailed: { variant: CartVariant; qty: number }[];
   count: number;
   subtotal: number;
   loading: boolean;
-  /** True when the last attempt to price the bag failed (offline, server error). */
-  loadError: boolean;
   add: (variantId: string, qty?: number) => void;
   setQty: (variantId: string, qty: number) => void;
   remove: (variantId: string) => void;
@@ -33,39 +28,6 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 const STORAGE_KEY = "mtech-cart-v2";
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-const clampQty = (qty: number, stock = MAX_LINE_QTY) =>
-  Math.max(1, Math.min(Math.floor(qty) || 1, MAX_LINE_QTY, Math.max(1, stock)));
-
-/** localStorage is user-editable, so only accept well-formed lines. */
-function parseLines(raw: string | null): CartLine[] {
-  if (!raw) return [];
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    const seen = new Set<string>();
-    const lines: CartLine[] = [];
-    for (const item of parsed) {
-      const line = item as Partial<CartLine>;
-      if (typeof line?.variantId !== "string" || !UUID.test(line.variantId)) continue;
-      if (seen.has(line.variantId)) continue;
-      seen.add(line.variantId);
-      lines.push({ variantId: line.variantId, qty: clampQty(Number(line.qty)) });
-    }
-    return lines.slice(0, 20);
-  } catch {
-    return [];
-  }
-}
-
-function readStorage() {
-  try {
-    return parseLines(window.localStorage.getItem(STORAGE_KEY));
-  } catch {
-    return [];
-  }
-}
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
@@ -73,27 +35,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [variants, setVariants] = useState<CartVariant[]>([]);
   const [loading, setLoading] = useState(false);
-  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
-    setLines(readStorage());
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) setLines(JSON.parse(raw) as CartLine[]);
+    } catch {
+      /* ignore */
+    }
     setHydrated(true);
-
-    // Keep several open tabs in sync.
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY) setLines(readStorage());
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   useEffect(() => {
     if (!hydrated) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
-    } catch {
-      /* private mode or full storage: the bag still works for this visit */
-    }
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
   }, [lines, hydrated]);
 
   const ids = lines.map((l) => l.variantId).join(",");
@@ -102,30 +57,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const list = ids ? ids.split(",") : [];
     if (!list.length) {
       setVariants([]);
-      setLoadError(false);
       return;
     }
     let cancelled = false;
     setLoading(true);
     getCartLines({ data: { ids: list } })
       .then((rows) => {
-        if (cancelled) return;
-        setVariants(rows);
-        setLoadError(false);
-        // Drop anything that was delisted or sold out, and trim quantities to what is left.
-        const byId = new Map(rows.map((r) => [r.variantId, r]));
-        setLines((prev) => {
-          const next = prev
-            .filter((l) => byId.has(l.variantId) && byId.get(l.variantId)!.stockQuantity > 0)
-            .map((l) => ({ ...l, qty: clampQty(l.qty, byId.get(l.variantId)!.stockQuantity) }));
-          const unchanged =
-            next.length === prev.length && next.every((l, i) => l.qty === prev[i]!.qty);
-          return unchanged ? prev : next;
-        });
+        if (!cancelled) setVariants(rows);
       })
-      .catch(() => {
-        if (!cancelled) setLoadError(true);
-      })
+      .catch(() => undefined)
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
@@ -138,10 +78,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setLines((prev) => {
       const found = prev.find((l) => l.variantId === variantId);
       if (found)
-        return prev.map((l) =>
-          l.variantId === variantId ? { ...l, qty: clampQty(l.qty + qty) } : l,
-        );
-      return [...prev, { variantId, qty: clampQty(qty) }];
+        return prev.map((l) => (l.variantId === variantId ? { ...l, qty: l.qty + qty } : l));
+      return [...prev, { variantId, qty }];
     });
     setOpen(true);
   }, []);
@@ -150,7 +88,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setLines((prev) =>
       qty <= 0
         ? prev.filter((l) => l.variantId !== variantId)
-        : prev.map((l) => (l.variantId === variantId ? { ...l, qty: clampQty(qty) } : l)),
+        : prev.map((l) => (l.variantId === variantId ? { ...l, qty } : l)),
     );
   }, []);
 
@@ -177,7 +115,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
     count: lines.reduce((sum, l) => sum + l.qty, 0),
     subtotal: detailed.reduce((sum, l) => sum + l.variant.priceGhs * l.qty, 0),
     loading,
-    loadError,
     add,
     setQty,
     remove,

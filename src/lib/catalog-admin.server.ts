@@ -163,10 +163,7 @@ export async function loadStoreOverview(): Promise<StoreOverview> {
   const sb = await admin();
   const [{ data: orders }, { data: variants }, { data: devices }] = await Promise.all([
     sb.from("orders").select("*").order("created_at", { ascending: false }).limit(300),
-    sb
-      .from("variants")
-      .select("device_id, storage_label, condition, stock_quantity")
-      .eq("is_active", true),
+    sb.from("variants").select("device_id, storage_label, condition, stock_quantity").eq("is_active", true),
     sb.from("devices").select("id, name"),
   ]);
 
@@ -254,12 +251,9 @@ export async function saveDevice(input: {
   }
   if (input.imageUrl) {
     await sb.from("product_images").delete().eq("device_id", deviceId).is("variant_id", null);
-    await sb.from("product_images").insert({
-      device_id: deviceId,
-      image_url: input.imageUrl,
-      alt_text: input.name,
-      sort_order: 0,
-    });
+    await sb
+      .from("product_images")
+      .insert({ device_id: deviceId, image_url: input.imageUrl, alt_text: input.name, sort_order: 0 });
   }
   return { ok: true };
 }

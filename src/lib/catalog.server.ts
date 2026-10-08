@@ -2,15 +2,12 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import {
-  DELIVERY_FEE_GHS,
-  UNLIMITED_STOCK_CAP,
   variantOptionsLabel,
   type CartVariant,
   type CheckoutResult,
   type Condition,
   type DeviceDetail,
   type OrderConfirmation,
-  type PaymentStatus,
   type SeriesDetail,
   type SeriesSummary,
   type SpecLine,
@@ -37,10 +34,6 @@ async function admin() {
   return supabaseAdmin;
 }
 
-/** Units a shopper can actually buy: unlimited variants never run out, others use the counted stock. */
-const availableStock = (v: { stock_quantity: number; unlimited_stock: boolean | null }) =>
-  v.unlimited_stock ? UNLIMITED_STOCK_CAP : Math.max(0, v.stock_quantity);
-
 const asCondition = (v: string): Condition => (v === "new" ? "new" : "used");
 const uniqueConditions = (rows: { condition: string }[]) =>
   Array.from(new Set(rows.map((r) => asCondition(r.condition))));
@@ -57,29 +50,18 @@ export async function listSeries(): Promise<SeriesSummary[]> {
     sb.from("variants").select("device_id, price_ghs, condition").eq("is_active", true),
   ]);
 
-  // Group once, then read per series, instead of re-filtering every variant for every series.
   const deviceSeries = new Map((devices ?? []).map((d) => [d.id, d.series_id]));
-  const deviceCounts = new Map<string, number>();
-  for (const d of devices ?? [])
-    deviceCounts.set(d.series_id, (deviceCounts.get(d.series_id) ?? 0) + 1);
-  const variantsBySeries = new Map<string, { price_ghs: number | string; condition: string }[]>();
-  for (const v of variants ?? []) {
-    const seriesId = deviceSeries.get(v.device_id);
-    if (!seriesId) continue;
-    const list = variantsBySeries.get(seriesId) ?? [];
-    list.push(v);
-    variantsBySeries.set(seriesId, list);
-  }
 
   return (series ?? []).map((s) => {
-    const rows = variantsBySeries.get(s.id) ?? [];
+    const ids = new Set((devices ?? []).filter((d) => d.series_id === s.id).map((d) => d.id));
+    const rows = (variants ?? []).filter((v) => deviceSeries.get(v.device_id) === s.id);
     return {
       id: s.id,
       name: s.name,
       slug: s.slug,
       tagline: s.tagline,
       heroImageUrl: s.hero_image_url,
-      deviceCount: deviceCounts.get(s.id) ?? 0,
+      deviceCount: ids.size,
       fromPriceGhs: rows.length ? Math.min(...rows.map((v) => Number(v.price_ghs))) : null,
       conditions: uniqueConditions(rows),
     };
@@ -106,16 +88,8 @@ export async function getSeriesDetail(slug: string): Promise<SeriesDetail | null
 
   const ids = (devices ?? []).map((d) => d.id);
   const [{ data: variants }, { data: images }] = await Promise.all([
-    sb
-      .from("variants")
-      .select("device_id, price_ghs, condition")
-      .in("device_id", ids)
-      .eq("is_active", true),
-    sb
-      .from("product_images")
-      .select("device_id, image_url, sort_order")
-      .in("device_id", ids)
-      .order("sort_order"),
+    sb.from("variants").select("device_id, price_ghs, condition").in("device_id", ids).eq("is_active", true),
+    sb.from("product_images").select("device_id, image_url, sort_order").in("device_id", ids).order("sort_order"),
   ]);
 
   const list = (devices ?? []).map((d) => {
@@ -173,17 +147,11 @@ export async function getDeviceDetail(
   const [{ data: variants }, { data: images }] = await Promise.all([
     sb
       .from("variants")
-      .select(
-        "id, condition, storage_label, storage_gb, sim_type, model_variant, price_ghs, stock_quantity, unlimited_stock",
-      )
+      .select("id, condition, storage_label, storage_gb, sim_type, model_variant, price_ghs, stock_quantity")
       .eq("device_id", d.id)
       .eq("is_active", true)
       .order("price_ghs"),
-    sb
-      .from("product_images")
-      .select("image_url, alt_text, sort_order")
-      .eq("device_id", d.id)
-      .order("sort_order"),
+    sb.from("product_images").select("image_url, alt_text, sort_order").eq("device_id", d.id).order("sort_order"),
   ]);
 
   const specs = Array.isArray(d.spec_sheet) ? (d.spec_sheet as unknown as SpecLine[]) : [];
@@ -209,7 +177,7 @@ export async function getDeviceDetail(
       simType: v.sim_type,
       modelVariant: v.model_variant,
       priceGhs: Number(v.price_ghs),
-      stockQuantity: availableStock(v),
+      stockQuantity: v.stock_quantity,
     })),
   };
 }
@@ -219,9 +187,7 @@ export async function getCartVariants(ids: string[]): Promise<CartVariant[]> {
   const sb = publicClient();
   const { data: variants } = await sb
     .from("variants")
-    .select(
-      "id, device_id, condition, storage_label, sim_type, model_variant, price_ghs, stock_quantity, unlimited_stock",
-    )
+    .select("id, device_id, condition, storage_label, sim_type, model_variant, price_ghs, stock_quantity")
     .in("id", ids)
     .eq("is_active", true);
   if (!variants?.length) return [];
@@ -229,11 +195,7 @@ export async function getCartVariants(ids: string[]): Promise<CartVariant[]> {
   const deviceIds = Array.from(new Set(variants.map((v) => v.device_id)));
   const [{ data: devices }, { data: images }] = await Promise.all([
     sb.from("devices").select("id, name, slug, series_id").in("id", deviceIds),
-    sb
-      .from("product_images")
-      .select("device_id, image_url, sort_order")
-      .in("device_id", deviceIds)
-      .order("sort_order"),
+    sb.from("product_images").select("device_id, image_url, sort_order").in("device_id", deviceIds).order("sort_order"),
   ]);
   const { data: series } = await sb
     .from("series")
@@ -256,21 +218,14 @@ export async function getCartVariants(ids: string[]): Promise<CartVariant[]> {
       }),
       condition: asCondition(v.condition),
       priceGhs: Number(v.price_ghs),
-      stockQuantity: availableStock(v),
+      stockQuantity: v.stock_quantity,
       imageUrl: (images ?? []).find((i) => i.device_id === v.device_id)?.image_url ?? null,
     };
   });
 }
 
 export type CheckoutInput = {
-  customer: {
-    name: string;
-    email: string;
-    phone: string;
-    address: string;
-    city: string;
-    notes: string;
-  };
+  customer: { name: string; email: string; phone: string; address: string; city: string; notes: string };
   lines: { variantId: string; qty: number }[];
   origin: string;
 };
@@ -278,7 +233,7 @@ export type CheckoutInput = {
 function orderNumber() {
   const d = new Date();
   const stamp = `${d.getFullYear().toString().slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
-  return `MT-${stamp}-${Math.floor(10000 + Math.random() * 90000)}`;
+  return `MT-${stamp}-${Math.floor(1000 + Math.random() * 9000)}`;
 }
 
 export async function createCheckout(input: CheckoutInput): Promise<CheckoutResult> {
@@ -287,50 +242,38 @@ export async function createCheckout(input: CheckoutInput): Promise<CheckoutResu
   const priced = await getCartVariants(ids);
   if (!priced.length) throw new Error("Your bag is empty or those items are no longer available.");
 
-  const items: { v: CartVariant; qty: number }[] = [];
-  for (const l of input.lines) {
-    const v = priced.find((p) => p.variantId === l.variantId);
-    if (!v || v.stockQuantity < 1) {
-      throw new Error(
-        `${v ? v.deviceName : "An item in your bag"} is no longer available. Remove it and try again.`,
-      );
-    }
-    if (l.qty > v.stockQuantity) {
-      throw new Error(
-        `Only ${v.stockQuantity} of ${v.deviceName} left. Lower the quantity and try again.`,
-      );
-    }
-    items.push({ v, qty: l.qty });
-  }
+  const items = input.lines
+    .map((l) => {
+      const v = priced.find((p) => p.variantId === l.variantId);
+      if (!v) return null;
+      const qty = Math.min(l.qty, Math.max(v.stockQuantity, 0));
+      if (qty < 1) return null;
+      return { v, qty };
+    })
+    .filter((x): x is { v: CartVariant; qty: number } => x !== null);
 
-  const subtotal = items.reduce((sum, i) => sum + i.v.priceGhs * i.qty, 0);
-  const total = subtotal + DELIVERY_FEE_GHS;
+  if (!items.length) throw new Error("Everything in your bag just went out of stock.");
 
-  // Order numbers are short and random, so retry on the rare unique-key collision.
-  let order: { id: string; order_number: string } | null = null;
-  let number = "";
-  for (let attempt = 0; attempt < 4 && !order; attempt++) {
-    number = orderNumber();
-    const { data, error } = await sb
-      .from("orders")
-      .insert({
-        order_number: number,
-        customer_name: input.customer.name,
-        email: input.customer.email,
-        phone: input.customer.phone,
-        address: input.customer.address,
-        city: input.customer.city || null,
-        notes: input.customer.notes || null,
-        total_ghs: total,
-        status: "pending",
-        payment_status: "pending",
-      })
-      .select("id, order_number")
-      .single();
-    if (data) order = data;
-    else if (error?.code !== "23505") break;
-  }
-  if (!order) throw new Error("Could not start that order. Please try again.");
+  const total = items.reduce((sum, i) => sum + i.v.priceGhs * i.qty, 0);
+  const number = orderNumber();
+
+  const { data: order, error } = await sb
+    .from("orders")
+    .insert({
+      order_number: number,
+      customer_name: input.customer.name,
+      email: input.customer.email,
+      phone: input.customer.phone,
+      address: input.customer.address,
+      city: input.customer.city || null,
+      notes: input.customer.notes || null,
+      total_ghs: total,
+      status: "pending",
+      payment_status: "pending",
+    })
+    .select("id, order_number")
+    .single();
+  if (error || !order) throw new Error("Could not start that order. Please try again.");
 
   const { error: itemsError } = await sb.from("order_items").insert(
     items.map((i) => ({
@@ -343,14 +286,7 @@ export async function createCheckout(input: CheckoutInput): Promise<CheckoutResu
       image_url: i.v.imageUrl,
     })),
   );
-  if (itemsError) {
-    await sb.from("orders").delete().eq("id", order.id);
-    throw new Error("Could not save your order items. Please try again.");
-  }
-
-  // The reference doubles as the key for reading an order back, so it must not be guessable.
-  const reference = `${number}-${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
-  const { requestOrigin } = await import("./rate-limit.server");
+  if (itemsError) throw new Error("Could not save your order items. Please try again.");
 
   const res = await fetch("https://api.paystack.co/transaction/initialize", {
     method: "POST",
@@ -362,12 +298,12 @@ export async function createCheckout(input: CheckoutInput): Promise<CheckoutResu
       email: input.customer.email,
       amount: Math.round(total * 100),
       currency: "GHS",
-      reference,
-      callback_url: `${requestOrigin(input.origin)}/checkout/callback`,
+      reference: `${number}-${Date.now()}`,
+      callback_url: `${input.origin}/checkout/callback`,
       metadata: { order_id: order.id, order_number: number },
     }),
   });
-  const payload = (await res.json().catch(() => ({}))) as {
+  const payload = (await res.json()) as {
     status?: boolean;
     data?: { authorization_url?: string; reference?: string };
   };
@@ -378,70 +314,40 @@ export async function createCheckout(input: CheckoutInput): Promise<CheckoutResu
 
   await sb
     .from("orders")
-    .update({ paystack_reference: payload.data.reference ?? reference })
+    .update({ paystack_reference: payload.data.reference ?? null })
     .eq("id", order.id);
 
   return {
     authorizationUrl: payload.data.authorization_url,
-    reference: payload.data.reference ?? reference,
+    reference: payload.data.reference ?? "",
     orderNumber: number,
   };
 }
 
-type PaystackVerify = {
-  status?: boolean;
-  data?: { status?: string; amount?: number; currency?: string };
-};
-
-/**
- * Asks Paystack what happened to a reference and settles the order to match.
- * Called from the browser callback page and from the Paystack webhook, so it must be idempotent.
- */
 export async function verifyPayment(reference: string): Promise<OrderConfirmation | null> {
   const sb = await admin();
+  const res = await fetch(`https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`, {
+    headers: { Authorization: `Bearer ${process.env["PAYSTACK_SECRET_KEY"]!}` },
+  });
+  const payload = (await res.json()) as { status?: boolean; data?: { status?: string } };
+  const paid = Boolean(payload.status) && payload.data?.status === "success";
 
   const { data: order } = await sb
     .from("orders")
-    .select(
-      "id, order_number, status, payment_status, total_ghs, customer_name, email, stock_applied",
-    )
+    .select("id, order_number, status, payment_status, total_ghs, customer_name, email, stock_applied")
     .eq("paystack_reference", reference)
     .maybeSingle();
   if (!order) return null;
 
-  const res = await fetch(
-    `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
-    {
-      headers: { Authorization: `Bearer ${process.env["PAYSTACK_SECRET_KEY"]!}` },
-    },
-  );
-  const payload = (await res.json().catch(() => ({}))) as PaystackVerify;
-  const txStatus = payload.data?.status ?? "";
-
-  let paymentStatus: PaymentStatus = order.payment_status === "paid" ? "paid" : "pending";
-
-  if (payload.status && txStatus === "success" && order.payment_status !== "paid") {
-    const expected = Math.round(Number(order.total_ghs) * 100);
-    if (payload.data?.amount === expected && payload.data?.currency === "GHS") {
-      await sb
-        .from("orders")
-        .update({ payment_status: "paid", status: "processing" })
-        .eq("id", order.id)
-        .neq("payment_status", "paid");
-      if (!order.stock_applied) await sb.rpc("apply_order_stock", { _order_id: order.id });
-      paymentStatus = "paid";
-    } else {
-      console.error("paystack amount mismatch", reference, payload.data?.amount, expected);
-      await sb.from("orders").update({ payment_status: "failed" }).eq("id", order.id);
-      paymentStatus = "failed";
-    }
-  } else if (["failed", "reversed"].includes(txStatus) && order.payment_status === "pending") {
+  if (paid && order.payment_status !== "paid") {
+    await sb
+      .from("orders")
+      .update({ payment_status: "paid", status: "processing" })
+      .eq("id", order.id);
+    if (!order.stock_applied) await sb.rpc("apply_order_stock", { _order_id: order.id });
+  } else if (!paid && order.payment_status === "pending") {
     await sb.from("orders").update({ payment_status: "failed" }).eq("id", order.id);
-    paymentStatus = "failed";
-  } else if (order.payment_status === "failed") {
-    paymentStatus = "failed";
   }
-  // "abandoned", "ongoing", "pending" and similar stay pending: the customer may still complete payment.
 
   const { data: items } = await sb
     .from("order_items")
@@ -450,8 +356,8 @@ export async function verifyPayment(reference: string): Promise<OrderConfirmatio
 
   return {
     orderNumber: order.order_number,
-    status: paymentStatus === "paid" && order.status === "pending" ? "processing" : order.status,
-    paymentStatus,
+    status: paid ? "processing" : order.status,
+    paymentStatus: paid ? "paid" : "failed",
     totalGhs: Number(order.total_ghs),
     customerName: order.customer_name,
     email: order.email,

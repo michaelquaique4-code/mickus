@@ -1,11 +1,5 @@
 export type Condition = "new" | "used";
 
-/** Flat delivery fee added to every order. Shown in the bag and charged at checkout. */
-export const DELIVERY_FEE_GHS = 60;
-
-/** Stand-in quantity for variants marked "unlimited stock" so quantity pickers keep working. */
-export const UNLIMITED_STOCK_CAP = 99;
-
 export type SeriesSummary = {
   id: string;
   name: string;
@@ -75,12 +69,10 @@ export type CheckoutResult = {
   orderNumber: string;
 };
 
-export type PaymentStatus = "paid" | "pending" | "failed";
-
 export type OrderConfirmation = {
   orderNumber: string;
   status: string;
-  paymentStatus: PaymentStatus;
+  paymentStatus: string;
   totalGhs: number;
   customerName: string;
   email: string;

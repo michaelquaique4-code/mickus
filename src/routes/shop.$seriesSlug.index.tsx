@@ -1,6 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
-import { RouteError } from "@/components/site/RouteError";
 import { Reveal } from "@/components/motion/Reveal";
 import { DeviceCard } from "@/components/site/CatalogCards";
 import { getSeries } from "@/lib/catalog.functions";
@@ -31,16 +30,15 @@ export const Route = createFileRoute("/shop/$seriesSlug/")({
   notFoundComponent: () => (
     <div className="mx-auto max-w-2xl px-6 py-40 text-center">
       <h1 className="display-lg text-3xl text-ink">We don't stock that series.</h1>
-      <Link
-        to="/shop"
-        className="mt-6 inline-block rounded-full bg-ink px-6 py-3 text-sm font-bold text-paper"
-      >
+      <Link to="/shop" className="mt-6 inline-block rounded-full bg-ink px-6 py-3 text-sm font-bold text-paper">
         Back to the shop
       </Link>
     </div>
   ),
   errorComponent: () => (
-    <RouteError message="That page didn't load. Check your connection and try again." />
+    <div className="mx-auto max-w-2xl px-6 py-40 text-center">
+      <p className="text-lg text-muted-foreground">That page didn't load. Try again in a moment.</p>
+    </div>
   ),
   component: SeriesPage,
 });
