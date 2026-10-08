@@ -130,7 +130,7 @@ function DeviceView({ device }: { device: DeviceDetail }) {
       <div className="mt-6 grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         {/* GALLERY */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <div className="overflow-hidden rounded-[36px] border border-ink/10 bg-ink">
+          <div className="overflow-hidden rounded-[36px] border border-ink/10 bg-muted">
             {image ? (
               <img
                 src={image.url}

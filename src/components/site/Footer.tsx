@@ -12,7 +12,7 @@ import {
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink text-paper">
-      <div className="mx-auto w-full max-w-[1400px] px-4 pb-10 pt-20 sm:px-6">
+      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 pb-10 pt-20 sm:px-6">
         <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div className="max-w-md">
             <p className="eyebrow text-primary">Mickus Tech Electronics</p>
@@ -117,7 +117,7 @@ export function Footer() {
           <p className="text-xs text-paper/50">Payments secured by Paystack</p>
         </div>
       </div>
-      <MtechMark className="pointer-events-none absolute -bottom-8 right-4 h-40 w-auto text-primary/15 sm:h-56" />
+      <MtechMark className="pointer-events-none absolute -bottom-10 -right-6 z-0 h-40 w-auto text-primary/10 sm:h-56" />
     </footer>
   );
 }
