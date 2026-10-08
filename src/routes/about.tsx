@@ -69,8 +69,14 @@ function AboutPage() {
         </Reveal>
         <ol className="mt-12 border-t border-ink/10">
           {steps.map((step, i) => (
-            <Reveal key={step.title} delay={i * 80} from="left">
-              <li className="group grid gap-2 border-b border-ink/10 py-7 sm:grid-cols-[80px_220px_1fr] sm:items-baseline">
+            <Reveal
+              as="li"
+              key={step.title}
+              delay={i * 80}
+              from="left"
+              className="group grid list-none gap-2 border-b border-ink/10 py-7 sm:grid-cols-[80px_220px_1fr] sm:items-baseline"
+            >
+              <>
                 <span className="text-xs font-bold tracking-[0.2em] text-muted-foreground">
                   0{i + 1}
                 </span>
@@ -78,7 +84,7 @@ function AboutPage() {
                   {step.title}
                 </h3>
                 <p className="max-w-xl text-sm text-muted-foreground">{step.body}</p>
-              </li>
+              </>
             </Reveal>
           ))}
         </ol>

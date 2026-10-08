@@ -13,7 +13,7 @@ export function ScrollRail() {
         className="w-px bg-primary transition-[height] duration-150"
         style={{ height: `${Math.min(100, progress * 100)}%` }}
       />
-      <span className="absolute -left-1 top-full mt-3 block -rotate-90 origin-top-left text-[10px] font-bold tracking-[0.3em] text-ink/40 uppercase">
+      <span className="absolute -left-1 top-full mt-3 block -rotate-90 origin-top-left text-[10px] font-bold tracking-[0.3em] text-ink/70 uppercase">
         scroll
       </span>
     </div>

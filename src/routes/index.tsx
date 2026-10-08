@@ -176,7 +176,7 @@ function Index({ series }: { series: Awaited<ReturnType<typeof getSeriesList>> }
             />
             <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-end">
               <div>
-                <p className="eyebrow text-ink/60">Trade-in</p>
+                <p className="eyebrow text-ink/80">Trade-in</p>
                 <h2 className="display-lg mt-4 max-w-xl text-[clamp(2rem,5vw,3.5rem)]">
                   Turn your old phone into your next one.
                 </h2>
@@ -201,9 +201,9 @@ function Index({ series }: { series: Awaited<ReturnType<typeof getSeriesList>> }
                   { n: "02", t: "See your range", b: "Live value in GHS and USD, no black box." },
                   { n: "03", t: "We collect it", b: "Quick check, same-day payout or credit." },
                 ].map((s, i) => (
-                  <Reveal key={s.n} delay={i * 110} from="right">
+                  <Reveal as="li" key={s.n} delay={i * 110} from="right" className="list-none">
                     <div className="flex items-start gap-4 rounded-3xl bg-ink/8 px-5 py-4 backdrop-blur-sm">
-                      <span className="text-sm font-extrabold tracking-[-0.02em] text-ink/45">
+                      <span className="text-sm font-extrabold tracking-[-0.02em] text-ink/75">
                         {s.n}
                       </span>
                       <div>
@@ -225,7 +225,7 @@ function Index({ series }: { series: Awaited<ReturnType<typeof getSeriesList>> }
           <h2 className="display-lg text-[clamp(1.75rem,4vw,3rem)] text-ink">On the bench now</h2>
           <Link
             to="/shop"
-            className="text-sm font-semibold text-ink underline decoration-primary decoration-2 underline-offset-8"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-ink underline decoration-primary decoration-2 underline-offset-8"
           >
             See everything
           </Link>
@@ -287,7 +287,7 @@ function Index({ series }: { series: Awaited<ReturnType<typeof getSeriesList>> }
               href={TIKTOK_URL}
               target="_blank"
               rel="noreferrer"
-              className="underline decoration-primary decoration-2 underline-offset-8"
+              className="inline-flex min-h-11 items-center underline decoration-primary decoration-2 underline-offset-8"
             >
               TikTok
             </a>
@@ -295,7 +295,7 @@ function Index({ series }: { series: Awaited<ReturnType<typeof getSeriesList>> }
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
-              className="underline decoration-primary decoration-2 underline-offset-8"
+              className="inline-flex min-h-11 items-center underline decoration-primary decoration-2 underline-offset-8"
             >
               Instagram
             </a>

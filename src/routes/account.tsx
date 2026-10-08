@@ -270,7 +270,7 @@ function SignInView() {
             <button
               type="button"
               onClick={() => setMode(mode === "signup" ? "signin" : "signup")}
-              className="w-full pt-2 text-xs font-semibold tracking-[0.14em] text-paper/50 uppercase hover:text-primary"
+              className="min-h-11 w-full text-xs font-semibold tracking-[0.14em] text-paper/50 uppercase hover:text-primary"
             >
               {mode === "signup"
                 ? "Already have an account? Sign in"

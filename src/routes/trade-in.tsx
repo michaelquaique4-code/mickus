@@ -157,12 +157,12 @@ function TradeInPage() {
                       ? "bg-ink text-paper"
                       : i === step
                         ? "bg-primary text-ink"
-                        : "bg-ink/10 text-ink/50",
+                        : "bg-ink/10 text-ink/70",
                   )}
                 >
                   {i < step ? <Check className="size-3" /> : i + 1}
                 </span>
-                <span className={i === step ? "text-ink" : "text-ink/45"}>{label}</span>
+                <span className={i === step ? "text-ink" : "text-ink/70"}>{label}</span>
               </li>
             ))}
           </ol>
@@ -215,7 +215,7 @@ function TradeInPage() {
               {drafts.map((d, i) => (
                 <div key={i} className="rounded-[28px] border border-ink/10 bg-white/60 p-5 sm:p-7">
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-bold tracking-[0.18em] text-ink/50 uppercase">
+                    <p className="text-xs font-bold tracking-[0.18em] text-ink/70 uppercase">
                       Device {i + 1}
                     </p>
                     {drafts.length > 1 ? (
@@ -258,7 +258,7 @@ function TradeInPage() {
                   setBooked(null);
                   setDrafts((p) => [...p, emptyDraft()]);
                 }}
-                className="mt-4 inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-primary/25"
+                className="mt-4 inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-primary/25"
               >
                 <Plus className="size-4" /> Add another device
               </button>
@@ -289,7 +289,7 @@ function TradeInPage() {
 
                     <div className="mt-5 grid gap-4 sm:grid-cols-2">
                       <label className="block">
-                        <span className="text-xs font-bold tracking-[0.16em] text-ink/50 uppercase">
+                        <span className="text-xs font-bold tracking-[0.16em] text-ink/70 uppercase">
                           Storage
                         </span>
                         <select
@@ -306,7 +306,7 @@ function TradeInPage() {
                         </select>
                       </label>
                       <label className="block">
-                        <span className="text-xs font-bold tracking-[0.16em] text-ink/50 uppercase">
+                        <span className="text-xs font-bold tracking-[0.16em] text-ink/70 uppercase">
                           Colour
                         </span>
                         <select
@@ -341,7 +341,7 @@ function TradeInPage() {
 
                     <div className="mt-6 grid gap-4 sm:grid-cols-2">
                       <label className="block">
-                        <span className="text-xs font-bold tracking-[0.16em] text-ink/50 uppercase">
+                        <span className="text-xs font-bold tracking-[0.16em] text-ink/70 uppercase">
                           Battery health %
                         </span>
                         <input
@@ -362,7 +362,7 @@ function TradeInPage() {
                         </span>
                       </label>
                       <label className="block">
-                        <span className="text-xs font-bold tracking-[0.16em] text-ink/50 uppercase">
+                        <span className="text-xs font-bold tracking-[0.16em] text-ink/70 uppercase">
                           Battery or screen ever replaced?
                         </span>
                         <select
@@ -429,7 +429,7 @@ function TradeInPage() {
 
             {payoutMode === "upgrade" ? (
               <label className="mt-8 block">
-                <span className="text-xs font-bold tracking-[0.16em] text-ink/50 uppercase">
+                <span className="text-xs font-bold tracking-[0.16em] text-ink/70 uppercase">
                   Device you want
                 </span>
                 <select
@@ -480,7 +480,7 @@ function TradeInPage() {
                   ))}
                 </ul>
                 <div className="mt-6 flex items-baseline justify-between">
-                  <span className="text-xs font-bold tracking-[0.16em] text-ink/50 uppercase">
+                  <span className="text-xs font-bold tracking-[0.16em] text-ink/70 uppercase">
                     Your trade-in value
                   </span>
                   <span className="text-2xl font-extrabold tracking-[-0.04em] text-ink">

@@ -47,7 +47,14 @@ function seriesMark(name: string) {
   return (name.split(" ").pop() ?? name).slice(0, 3).toUpperCase();
 }
 
-export function SeriesCard({ series }: { series: SeriesSummary }) {
+export function SeriesCard({
+  series,
+  headingLevel: Heading = "h3",
+}: {
+  series: SeriesSummary;
+  /** Use "h2" when the page title is the h1 and the cards are its direct sections. */
+  headingLevel?: "h2" | "h3";
+}) {
   const { ref, handlers, style } = useTilt();
   return (
     <div
@@ -80,7 +87,9 @@ export function SeriesCard({ series }: { series: SeriesSummary }) {
           </span>
         </div>
         <div className="p-5">
-          <h3 className="text-2xl font-extrabold tracking-[-0.04em] text-ink">{series.name}</h3>
+          <Heading className="text-2xl font-extrabold tracking-[-0.04em] text-ink">
+            {series.name}
+          </Heading>
           {series.tagline ? (
             <p className="mt-1 text-sm text-muted-foreground">{series.tagline}</p>
           ) : null}
@@ -103,7 +112,15 @@ export function SeriesCard({ series }: { series: SeriesSummary }) {
   );
 }
 
-export function DeviceCard({ device, seriesSlug }: { device: DeviceSummary; seriesSlug: string }) {
+export function DeviceCard({
+  device,
+  seriesSlug,
+  headingLevel: Heading = "h3",
+}: {
+  device: DeviceSummary;
+  seriesSlug: string;
+  headingLevel?: "h2" | "h3";
+}) {
   const { ref, handlers, style } = useTilt();
   return (
     <div
@@ -134,7 +151,9 @@ export function DeviceCard({ device, seriesSlug }: { device: DeviceSummary; seri
       <div className="flex flex-1 flex-col gap-2 p-5">
         <ConditionChips conditions={device.conditions} />
         <Link to="/shop/$seriesSlug/$deviceSlug" params={{ seriesSlug, deviceSlug: device.slug }}>
-          <h3 className="text-base font-bold tracking-[-0.02em] text-ink">{device.name}</h3>
+          <Heading className="text-base font-bold tracking-[-0.02em] text-ink">
+            {device.name}
+          </Heading>
         </Link>
         {device.description ? (
           <p className="line-clamp-2 text-sm text-muted-foreground">{device.description}</p>

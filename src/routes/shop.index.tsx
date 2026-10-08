@@ -51,7 +51,7 @@ function ShopPage() {
       <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {series.map((s, i) => (
           <Reveal key={s.id} delay={(i % 3) * 80} from="scale">
-            <SeriesCard series={s} />
+            <SeriesCard series={s} headingLevel="h2" />
           </Reveal>
         ))}
       </div>
