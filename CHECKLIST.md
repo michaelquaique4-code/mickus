@@ -1,10 +1,12 @@
 # M.tech website — checklist
 
-Status as of 2026-10-08 (third pass). `[x]` done in code, `[ ]` still to do. Everything left is either a setting only you can change, content only you have, or a test that needs the live services.
+Status as of 2026-10-08 (fourth pass: Apple catalogue, images, trade-in). `[x]` done in code, `[ ]` still to do. Everything left is either a setting only you can change, content only you have, or a test that needs the live services.
 
 ## 1. Before going live (needs you)
 
-- [ ] Run both new migrations on your Supabase project (`supabase/migrations/20261005000000_apply_stock_skips_unlimited.sql`). Unlimited-stock items otherwise count down when sold.
+- [ ] Run the two new migrations on your Supabase project, in this order:
+  - `supabase/migrations/20261005000000_apply_stock_skips_unlimited.sql` (unlimited-stock items stop counting down).
+  - `supabase/migrations/20261008000000_apple_catalogue_2019_2026.sql` (121 Apple models, 307 priced variants, Apple images, Apple Trade In values, a new exchange rate of GH₵11.82/US$). Safe to run twice; it never overwrites your existing devices, prices or uploaded images.
 - [ ] Set the server secrets from `.env.example` on your host: `SUPABASE_SERVICE_ROLE_KEY`, `PAYSTACK_SECRET_KEY`, `LOVABLE_API_KEY`, and optionally `SITE_URL`.
 - [ ] In the Paystack dashboard, set the webhook URL to `https://<your-domain>/api/public/paystack-webhook`.
 - [ ] In Supabase Auth, turn **Confirm email** on (orders are matched by email).
@@ -25,12 +27,22 @@ Status as of 2026-10-08 (third pass). `[x]` done in code, `[ ]` still to do. Eve
 - [ ] Add an `og:image` (needs an absolute image URL on your domain) so link previews show a picture.
 - [ ] Confirm every claim on the site is true: 42-point check, 12-month and 3-month cover, same-day payout, 98% buy again, 6,100+ delivered.
 
-## 2b. Waiting on your decisions (catalogue, images, trade-in)
+## 2b. Review the new catalogue (after the migration is applied)
 
-- [ ] **Product images:** choose where they come from (your own photos, Apple's official images, or licensed stock). Every iPhone series still uses one shared placeholder photo.
-- [ ] **Catalogue 2019 → 2026:** confirm which Apple lines to include and what this year's newest iPhone range is. I can list models and storage options, but not the Ghana prices.
-- [ ] **Prices:** send me your price list (or the competitor prices you track). I can't read Instagram or TikTok listings, and I won't invent averages.
-- [ ] **Trade-in:** Apple's actual trade-in values are private. Decide whether to mirror Apple's _questions_ and keep your own market-based prices (recommended).
+- [ ] Open `catalogue/price-review.csv`. Every price is an **estimate**: `jiji` = median of public Jiji Ghana asking prices (41 prices), `derived` = formula from US launch price x exchange rate x age (103 prices). The SKU starts with `EST-J-` or `EST-D-` so you can find them in the admin.
+- [ ] Set real prices and **stock** for the models you actually sell. New variants start at stock 0, so customers see "Ask if it's in stock" (opens WhatsApp) until you add stock.
+- [ ] No price yet (shown as "Ask us for a price"): iPhone 17e, iPhone 18 Pro Max, iPhone Duo. Apple hasn't shown their US prices and no Ghana listings exist yet.
+- [ ] MacBooks are listed at base storage only (chip and memory change the price far more than storage). Add other configurations in the admin if you stock them.
+- [ ] Check the 18-series release dates (September 2026 is approximate) and the Apple Watch Series 12 / Ultra 4 / AirPods 5 / AirPods Max 2 entries; they come from Apple's own pages but their launch prices are from the researcher's notes (see `price_verified` in `catalogue/apple-other-lines.json`).
+- [ ] Apple's images are copyrighted. You chose to use them; keep a note of the source (Apple support "identify" pages) in case of a takedown request.
+- [ ] AirPods Max, AirPods Max (USB-C) and AirPods Pro (1st generation) have no image yet.
+
+## 2c. Trade-in (Apple's values in cedis)
+
+- [ ] After the migration, test a quote for an iPhone 15 Pro Max: Apple's "up to US$455" x 11.82 = about GH₵5,380 for a top-condition phone, before your cash/credit rate.
+- [ ] Decide whether Apple's US values are generous enough for Ghana. They sit well below local resale prices (a used 15 Pro Max sells around GH₵8,800), so offers may look low. To lift them, edit `apple_benchmark_usd` per model in the admin, or set the cash-out and store-credit rates to 1.0.
+- [ ] Apple has no published value for iPhone 17e, 18 Pro, 18 Pro Max or Duo yet, so they are not in the trade-in list.
+- [ ] iPad, MacBook and AirPods have no per-model Apple values (Apple only gives one "up to" figure per Mac family, and none for iPad), so they are not in the trade-in list.
 
 ## 3. Still open (optional)
 
@@ -104,3 +116,12 @@ Status as of 2026-10-08 (third pass). `[x]` done in code, `[ ]` still to do. Eve
 - [x] Replaced the near-black placeholder iPhone image that every series shared.
 - [x] Footer logo mark no longer overlaps the footer text.
 - [x] Device photo frame lightened to match the rest of the site.
+
+**Fourth pass (2026-10-08)**
+
+- [x] Apple catalogue 2019 to 2026: 34 iPhones (including iPhone 18 Pro / Pro Max / Duo / 17e / Air), 27 iPads, 32 MacBooks, 15 Apple Watches, 13 AirPods. Verified against Apple's own pages.
+- [x] 118 official Apple product images downloaded, compressed to WebP (45.6 MB to 3.4 MB) and wired into cards, product pages, bag, finder and orders.
+- [x] Shop cards redesigned for the new images; "Ask if it's in stock" WhatsApp button for unstocked models.
+- [x] Trade-in now uses Apple's published Trade In values (US$, converted to cedis at the current rate) for 30 iPhones and 12 Apple Watches; Apple-style questions (turns on? damage? what's broken? Find My off); upgrade price taken from your shop price.
+- [x] Real Ghana prices researched from public sites (Jiji): 34 models with data; the rest derived and clearly flagged.
+- [x] Migration tested on a local Postgres and proven safe to run twice.

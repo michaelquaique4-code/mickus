@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { imageFit } from "@/lib/image-fit";
 import { prefersReducedMotion } from "@/components/motion/Parallax";
 import { formatCedi, type DeviceSummary, type SeriesSummary } from "@/lib/catalog-types";
 
@@ -70,7 +71,7 @@ export function SeriesCard({ series }: { series: SeriesSummary }) {
               loading="lazy"
               width={1024}
               height={1024}
-              className="relative size-full object-cover mix-blend-multiply transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+              className={`relative size-full ${imageFit(series.heroImageUrl, "p-6")} transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]`}
             />
           ) : null}
           <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
@@ -125,7 +126,7 @@ export function DeviceCard({ device, seriesSlug }: { device: DeviceSummary; seri
             loading="lazy"
             width={1024}
             height={1024}
-            className="size-full object-cover mix-blend-multiply transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+            className={`size-full ${imageFit(device.imageUrl, "p-6")} transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]`}
           />
         ) : null}
         <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />

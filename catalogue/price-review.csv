@@ -1,0 +1,308 @@
+model,condition,storage,price_ghs,"method (jiji = public listings median, derived = formula)"
+iPhone 18 Pro,new,256GB,16300,derived
+iPhone 18 Pro,new,512GB,17950,derived
+iPhone 18 Pro,new,1TB,20400,derived
+iPhone 18 Pro,new,2TB,23650,derived
+iPhone 17,new,256GB,10750,jiji
+iPhone 17,new,512GB,11850,jiji
+iPhone 17,used,256GB,9700,jiji
+iPhone 17,used,512GB,10400,jiji
+iPhone Air,new,256GB,10950,jiji
+iPhone Air,new,512GB,12050,jiji
+iPhone Air,new,1TB,13700,jiji
+iPhone Air,used,256GB,10100,jiji
+iPhone Air,used,512GB,10800,jiji
+iPhone Air,used,1TB,11850,jiji
+iPhone 17 Pro,new,256GB,15900,jiji
+iPhone 17 Pro,new,512GB,17500,jiji
+iPhone 17 Pro,new,1TB,19900,jiji
+iPhone 17 Pro,used,256GB,11850,jiji
+iPhone 17 Pro,used,512GB,12700,jiji
+iPhone 17 Pro,used,1TB,13900,jiji
+iPhone 17 Pro Max,new,256GB,15600,jiji
+iPhone 17 Pro Max,new,512GB,17150,jiji
+iPhone 17 Pro Max,new,1TB,19500,jiji
+iPhone 17 Pro Max,new,2TB,22600,jiji
+iPhone 17 Pro Max,used,256GB,10500,jiji
+iPhone 17 Pro Max,used,512GB,11250,jiji
+iPhone 17 Pro Max,used,1TB,12350,jiji
+iPhone 17 Pro Max,used,2TB,13800,jiji
+iPhone 16e,new,128GB,5600,jiji
+iPhone 16e,new,256GB,6150,jiji
+iPhone 16e,new,512GB,7000,jiji
+iPhone 16e,used,128GB,5600,jiji
+iPhone 16e,used,256GB,6000,jiji
+iPhone 16e,used,512GB,6600,jiji
+iPhone 16,new,128GB,8700,jiji
+iPhone 16,new,256GB,9550,jiji
+iPhone 16,new,512GB,10900,jiji
+iPhone 16,used,128GB,7400,jiji
+iPhone 16,used,256GB,7900,jiji
+iPhone 16,used,512GB,8700,jiji
+iPhone 16 Plus,new,128GB,10500,jiji
+iPhone 16 Plus,new,256GB,11550,jiji
+iPhone 16 Plus,new,512GB,13100,jiji
+iPhone 16 Plus,used,128GB,8000,jiji
+iPhone 16 Plus,used,256GB,8550,jiji
+iPhone 16 Plus,used,512GB,9400,jiji
+iPhone 16 Pro,new,128GB,9800,jiji
+iPhone 16 Pro,new,256GB,10800,jiji
+iPhone 16 Pro,new,512GB,12250,jiji
+iPhone 16 Pro,new,1TB,14200,jiji
+iPhone 16 Pro,used,128GB,8100,jiji
+iPhone 16 Pro,used,256GB,8650,jiji
+iPhone 16 Pro,used,512GB,9500,jiji
+iPhone 16 Pro,used,1TB,10650,jiji
+iPhone 16 Pro Max,new,256GB,13500,jiji
+iPhone 16 Pro Max,new,512GB,14850,jiji
+iPhone 16 Pro Max,new,1TB,16900,jiji
+iPhone 16 Pro Max,used,256GB,8200,jiji
+iPhone 16 Pro Max,used,512GB,8750,jiji
+iPhone 16 Pro Max,used,1TB,9650,jiji
+iPhone 15,used,128GB,5700,jiji
+iPhone 15,used,256GB,6100,jiji
+iPhone 15,used,512GB,6700,jiji
+iPhone 15 Plus,used,128GB,6000,jiji
+iPhone 15 Plus,used,256GB,6400,jiji
+iPhone 15 Plus,used,512GB,7050,jiji
+iPhone 15 Pro,used,128GB,7200,jiji
+iPhone 15 Pro,used,256GB,7700,jiji
+iPhone 15 Pro,used,512GB,8450,jiji
+iPhone 15 Pro,used,1TB,9450,jiji
+iPhone 15 Pro Max,used,256GB,8800,jiji
+iPhone 15 Pro Max,used,512GB,9400,jiji
+iPhone 15 Pro Max,used,1TB,10350,jiji
+iPhone 14 Plus,used,128GB,4600,jiji
+iPhone 14 Plus,used,256GB,4900,jiji
+iPhone 14 Plus,used,512GB,5400,jiji
+iPhone 14,used,128GB,3900,jiji
+iPhone 14,used,256GB,4150,jiji
+iPhone 14,used,512GB,4600,jiji
+iPhone 14 Pro,used,128GB,6000,jiji
+iPhone 14 Pro,used,256GB,6400,jiji
+iPhone 14 Pro,used,512GB,7050,jiji
+iPhone 14 Pro,used,1TB,7900,jiji
+iPhone 14 Pro Max,used,128GB,6600,jiji
+iPhone 14 Pro Max,used,256GB,7050,jiji
+iPhone 14 Pro Max,used,512GB,7750,jiji
+iPhone 14 Pro Max,used,1TB,8700,jiji
+iPhone SE (3rd generation),used,64GB,2100,derived
+iPhone SE (3rd generation),used,128GB,2250,derived
+iPhone SE (3rd generation),used,256GB,2450,derived
+iPhone 13 mini,used,128GB,2950,jiji
+iPhone 13 mini,used,256GB,3150,jiji
+iPhone 13 mini,used,512GB,3450,jiji
+iPhone 13,used,128GB,3500,jiji
+iPhone 13,used,256GB,3750,jiji
+iPhone 13,used,512GB,4100,jiji
+iPhone 13 Pro,used,128GB,4500,jiji
+iPhone 13 Pro,used,256GB,4800,jiji
+iPhone 13 Pro,used,512GB,5300,jiji
+iPhone 13 Pro,used,1TB,5900,jiji
+iPhone 13 Pro Max,used,128GB,4850,jiji
+iPhone 13 Pro Max,used,256GB,5200,jiji
+iPhone 13 Pro Max,used,512GB,5700,jiji
+iPhone 13 Pro Max,used,1TB,6400,jiji
+iPhone 12 mini,used,64GB,2300,jiji
+iPhone 12 mini,used,128GB,2450,jiji
+iPhone 12 mini,used,256GB,2700,jiji
+iPhone 12 Pro Max,used,128GB,4150,jiji
+iPhone 12 Pro Max,used,256GB,4450,jiji
+iPhone 12 Pro Max,used,512GB,4900,jiji
+iPhone 12,used,64GB,2500,jiji
+iPhone 12,used,128GB,2700,jiji
+iPhone 12,used,256GB,2950,jiji
+iPhone 12 Pro,used,128GB,3350,jiji
+iPhone 12 Pro,used,256GB,3600,jiji
+iPhone 12 Pro,used,512GB,3950,jiji
+iPhone SE (2nd generation),used,64GB,1250,derived
+iPhone SE (2nd generation),used,128GB,1350,derived
+iPhone SE (2nd generation),used,256GB,1450,derived
+iPhone 11,used,64GB,2150,jiji
+iPhone 11,used,128GB,2300,jiji
+iPhone 11,used,256GB,2550,jiji
+iPhone 11 Pro,used,64GB,2700,jiji
+iPhone 11 Pro,used,256GB,2900,jiji
+iPhone 11 Pro,used,512GB,3150,jiji
+iPhone 11 Pro Max,used,64GB,2850,jiji
+iPhone 11 Pro Max,used,256GB,3050,jiji
+iPhone 11 Pro Max,used,512GB,3350,jiji
+iPad Pro 13-inch (M5),new,256GB,13600,derived
+iPad Pro 13-inch (M5),new,512GB,14950,derived
+iPad Pro 13-inch (M5),new,1TB,17000,derived
+iPad Pro 13-inch (M5),new,2TB,19700,derived
+iPad Pro 11-inch (M5),new,256GB,10450,derived
+iPad Pro 11-inch (M5),new,512GB,11500,derived
+iPad Pro 11-inch (M5),new,1TB,13050,derived
+iPad Pro 11-inch (M5),new,2TB,15150,derived
+iPad Pro 13-inch (M4),used,256GB,13800,derived
+iPad Pro 13-inch (M4),used,512GB,14750,derived
+iPad Pro 13-inch (M4),used,1TB,16200,derived
+iPad Pro 13-inch (M4),used,2TB,18150,derived
+iPad Pro 11-inch (M4),used,256GB,10650,derived
+iPad Pro 11-inch (M4),used,512GB,11400,derived
+iPad Pro 11-inch (M4),used,1TB,12500,derived
+iPad Pro 11-inch (M4),used,2TB,14000,derived
+iPad Pro 12.9-inch (6th generation),used,128GB,11400,derived
+iPad Pro 12.9-inch (6th generation),used,256GB,12200,derived
+iPad Pro 12.9-inch (6th generation),used,512GB,13400,derived
+iPad Pro 12.9-inch (6th generation),used,1TB,15000,derived
+iPad Pro 12.9-inch (6th generation),used,2TB,17400,derived
+iPad Pro 11-inch (4th generation),used,128GB,8250,derived
+iPad Pro 11-inch (4th generation),used,256GB,8850,derived
+iPad Pro 11-inch (4th generation),used,512GB,9700,derived
+iPad Pro 11-inch (4th generation),used,1TB,10850,derived
+iPad Pro 11-inch (4th generation),used,2TB,12600,derived
+iPad Pro 12.9-inch (5th generation),used,128GB,8150,derived
+iPad Pro 12.9-inch (5th generation),used,256GB,8700,derived
+iPad Pro 12.9-inch (5th generation),used,512GB,9600,derived
+iPad Pro 12.9-inch (5th generation),used,1TB,10700,derived
+iPad Pro 12.9-inch (5th generation),used,2TB,12450,derived
+iPad Pro 11-inch (3rd generation),used,128GB,5950,derived
+iPad Pro 11-inch (3rd generation),used,256GB,6350,derived
+iPad Pro 11-inch (3rd generation),used,512GB,7000,derived
+iPad Pro 11-inch (3rd generation),used,1TB,7800,derived
+iPad Pro 11-inch (3rd generation),used,2TB,9050,derived
+iPad Pro 12.9-inch (4th generation),used,128GB,5700,derived
+iPad Pro 12.9-inch (4th generation),used,256GB,6100,derived
+iPad Pro 12.9-inch (4th generation),used,512GB,6700,derived
+iPad Pro 12.9-inch (4th generation),used,1TB,7500,derived
+iPad Pro 11-inch (2nd generation),used,128GB,4550,derived
+iPad Pro 11-inch (2nd generation),used,256GB,4850,derived
+iPad Pro 11-inch (2nd generation),used,512GB,5350,derived
+iPad Pro 11-inch (2nd generation),used,1TB,6000,derived
+iPad Air 13-inch (M4),new,128GB,8350,derived
+iPad Air 13-inch (M4),new,256GB,9200,derived
+iPad Air 13-inch (M4),new,512GB,10450,derived
+iPad Air 13-inch (M4),new,1TB,12100,derived
+iPad Air 11-inch (M4),new,128GB,6250,derived
+iPad Air 11-inch (M4),new,256GB,6900,derived
+iPad Air 11-inch (M4),new,512GB,7800,derived
+iPad Air 11-inch (M4),new,1TB,9050,derived
+iPad Air 13-inch (M3),new,128GB,8350,derived
+iPad Air 13-inch (M3),new,256GB,9200,derived
+iPad Air 13-inch (M3),new,512GB,10450,derived
+iPad Air 13-inch (M3),new,1TB,12100,derived
+iPad Air 13-inch (M3),used,128GB,7500,derived
+iPad Air 13-inch (M3),used,256GB,8050,derived
+iPad Air 13-inch (M3),used,512GB,8800,derived
+iPad Air 13-inch (M3),used,1TB,9850,derived
+iPad Air 11-inch (M3),new,128GB,6250,derived
+iPad Air 11-inch (M3),new,256GB,6900,derived
+iPad Air 11-inch (M3),new,512GB,7800,derived
+iPad Air 11-inch (M3),new,1TB,9050,derived
+iPad Air 11-inch (M3),used,128GB,5600,derived
+iPad Air 11-inch (M3),used,256GB,6000,derived
+iPad Air 11-inch (M3),used,512GB,6600,derived
+iPad Air 11-inch (M3),used,1TB,7350,derived
+iPad Air 13-inch (M2),used,128GB,8500,derived
+iPad Air 13-inch (M2),used,256GB,9100,derived
+iPad Air 13-inch (M2),used,512GB,10000,derived
+iPad Air 13-inch (M2),used,1TB,11200,derived
+iPad Air 11-inch (M2),used,128GB,6350,derived
+iPad Air 11-inch (M2),used,256GB,6800,derived
+iPad Air 11-inch (M2),used,512GB,7450,derived
+iPad Air 11-inch (M2),used,1TB,8350,derived
+iPad Air (5th generation),used,64GB,5400,derived
+iPad Air (5th generation),used,256GB,5800,derived
+iPad Air (4th generation),used,64GB,3800,derived
+iPad Air (4th generation),used,256GB,4050,derived
+iPad Air (3rd generation),used,64GB,2600,derived
+iPad Air (3rd generation),used,256GB,2800,derived
+iPad mini (A17 Pro),new,128GB,5200,derived
+iPad mini (A17 Pro),new,256GB,5700,derived
+iPad mini (A17 Pro),new,512GB,6500,derived
+iPad mini (A17 Pro),used,128GB,4700,derived
+iPad mini (A17 Pro),used,256GB,5050,derived
+iPad mini (A17 Pro),used,512GB,5500,derived
+iPad mini (6th generation),used,64GB,4000,derived
+iPad mini (6th generation),used,256GB,4300,derived
+iPad mini (5th generation),used,64GB,2050,derived
+iPad mini (5th generation),used,256GB,2200,derived
+iPad (A16),new,128GB,3650,derived
+iPad (A16),new,256GB,4000,derived
+iPad (A16),new,512GB,4550,derived
+iPad (A16),used,128GB,3300,derived
+iPad (A16),used,256GB,3550,derived
+iPad (A16),used,512GB,3900,derived
+iPad (10th generation),used,64GB,4650,jiji
+iPad (10th generation),used,256GB,5000,jiji
+iPad (9th generation),used,64GB,2650,derived
+iPad (9th generation),used,256GB,2850,derived
+iPad (8th generation),used,32GB,2050,derived
+iPad (8th generation),used,128GB,2200,derived
+iPad (7th generation),used,32GB,1700,derived
+iPad (7th generation),used,128GB,1800,derived
+MacBook Air 15-inch (M5),new,512GB,15450,derived
+MacBook Air 13-inch (M5),new,512GB,13050,derived
+MacBook Air 15-inch (M4),new,256GB,14250,derived
+MacBook Air 15-inch (M4),used,256GB,12750,derived
+MacBook Air 13-inch (M4),new,256GB,11850,derived
+MacBook Air 13-inch (M4),used,256GB,10650,derived
+MacBook Air 15-inch (M3),used,256GB,13800,derived
+MacBook Air 13-inch (M3),used,256GB,11700,derived
+MacBook Air 15-inch (M2),used,256GB,13800,derived
+MacBook Air 13-inch (M2),used,256GB,8700,jiji
+MacBook Air 13-inch (M1),used,256GB,6750,jiji
+"MacBook Air 13-inch (Retina, 2020)",used,256GB,5900,derived
+"MacBook Air 13-inch (Retina, 2019)",used,128GB,5950,derived
+MacBook Pro 14-inch (M5 Pro or M5 Max),new,1TB,26150,derived
+MacBook Pro 16-inch (M5 Pro or M5 Max),new,1TB,32100,derived
+MacBook Pro 14-inch (M5),new,512GB,19000,derived
+MacBook Pro 14-inch (M4),new,512GB,19000,derived
+MacBook Pro 14-inch (M4),used,512GB,17000,derived
+MacBook Pro 14-inch (M4 Pro or M4 Max),new,512GB,23750,derived
+MacBook Pro 14-inch (M4 Pro or M4 Max),used,512GB,21250,derived
+MacBook Pro 16-inch (M4 Pro or M4 Max),new,512GB,29700,derived
+MacBook Pro 16-inch (M4 Pro or M4 Max),used,512GB,26600,derived
+MacBook Pro 14-inch (M3),used,512GB,17000,derived
+MacBook Pro 14-inch (M3 Pro or M3 Max),used,512GB,21250,derived
+MacBook Pro 16-inch (M3 Pro or M3 Max),used,512GB,26600,derived
+MacBook Pro 14-inch (M2 Pro or M2 Max),used,512GB,21250,derived
+MacBook Pro 16-inch (M2 Pro or M2 Max),used,512GB,26600,derived
+MacBook Pro 13-inch (M2),used,256GB,13000,derived
+MacBook Pro 14-inch (M1 Pro or M1 Max),used,512GB,17150,derived
+MacBook Pro 16-inch (M1 Pro or M1 Max),used,512GB,21400,derived
+MacBook Pro 13-inch (M1),used,256GB,8800,derived
+"MacBook Pro 13-inch (2020, Four Thunderbolt 3 ports)",used,256GB,10900,derived
+"MacBook Pro 13-inch (2020, Two Thunderbolt 3 ports)",used,256GB,7850,derived
+MacBook Pro 16-inch (2019),used,512GB,13200,derived
+MacBook Pro 15-inch (2019),used,256GB,12950,derived
+"MacBook Pro 13-inch (2019, Four Thunderbolt 3 ports)",used,256GB,9700,derived
+"MacBook Pro 13-inch (2019, Two Thunderbolt 3 ports)",used,128GB,7000,derived
+Apple Watch Series 12,new,,4500,derived
+Apple Watch Ultra 4,new,,9000,derived
+Apple Watch Series 11,new,,4500,derived
+Apple Watch Series 11,used,,4050,derived
+Apple Watch SE 3,new,,2800,derived
+Apple Watch SE 3,used,,2500,derived
+Apple Watch Ultra 3,new,,9000,derived
+Apple Watch Ultra 3,used,,8100,derived
+Apple Watch Series 10,new,,4500,derived
+Apple Watch Series 10,used,,3500,derived
+Apple Watch Ultra 2,used,,6000,derived
+Apple Watch Series 9,used,,3000,jiji
+Apple Watch Ultra,used,,4650,derived
+Apple Watch Series 8,used,,2300,derived
+Apple Watch SE 2,used,,1450,derived
+Apple Watch Series 7,used,,1900,derived
+Apple Watch Series 6,used,,1450,derived
+Apple Watch SE (1st generation),used,,1000,derived
+Apple Watch Series 5,used,,1200,derived
+AirPods 5,new,,1450,derived
+AirPods 5 with Wireless Charging Case,new,,1700,derived
+AirPods Max 2,new,,6150,derived
+AirPods Pro 3,new,,2800,jiji
+AirPods Pro 3,used,,2500,derived
+AirPods 4 with Active Noise Cancellation,new,,2000,derived
+AirPods 4 with Active Noise Cancellation,used,,1750,derived
+AirPods 4,new,,1450,derived
+AirPods 4,used,,1250,derived
+AirPods Max (USB-C),new,,6150,derived
+AirPods Max (USB-C),used,,5300,derived
+AirPods Pro 2 (USB-C),used,,2050,derived
+AirPods Pro 2 (Lightning),used,,1600,derived
+AirPods (3rd generation),used,,950,derived
+AirPods Max,used,,2300,jiji
+AirPods Pro (1st generation),used,,850,derived
+AirPods (2nd generation),used,,500,derived

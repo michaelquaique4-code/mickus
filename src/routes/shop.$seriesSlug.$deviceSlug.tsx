@@ -1,11 +1,18 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { imageFit } from "@/lib/image-fit";
 import { useMemo, useState } from "react";
 import { ChevronLeft, ShieldCheck, Truck, Wrench } from "lucide-react";
 import { RouteError } from "@/components/site/RouteError";
 import { Reveal } from "@/components/motion/Reveal";
 import { Magnetic } from "@/components/motion/Parallax";
 import { useCart } from "@/lib/cart";
-import { formatCedi, type DeviceDetail, type VariantSummary } from "@/lib/catalog-types";
+import {
+  formatCedi,
+  variantOptionsLabel,
+  type DeviceDetail,
+  type VariantSummary,
+} from "@/lib/catalog-types";
+import { WHATSAPP_NUMBER } from "@/lib/paystack";
 import { getDevice } from "@/lib/catalog.functions";
 
 export const Route = createFileRoute("/shop/$seriesSlug/$deviceSlug")({
@@ -137,7 +144,7 @@ function DeviceView({ device }: { device: DeviceDetail }) {
                 alt={image.alt ?? device.name}
                 width={1024}
                 height={1024}
-                className="aspect-square w-full object-cover"
+                className={`aspect-square w-full ${imageFit(image.url, "p-8")}`}
               />
             ) : (
               <div className="aspect-square w-full" />
@@ -155,7 +162,12 @@ function DeviceView({ device }: { device: DeviceDetail }) {
                     i === gallery ? "border-ink" : "border-ink/15"
                   }`}
                 >
-                  <img src={img.url} alt="" loading="lazy" className="size-full object-cover" />
+                  <img
+                    src={img.url}
+                    alt=""
+                    loading="lazy"
+                    className={`size-full ${imageFit(img.url, "p-1.5")}`}
+                  />
                 </button>
               ))}
             </div>
@@ -250,14 +262,30 @@ function DeviceView({ device }: { device: DeviceDetail }) {
 
             <div className="flex items-center gap-3">
               <Magnetic>
-                <button
-                  type="button"
-                  disabled={!selected || !inStock}
-                  onClick={() => selected && add(selected.id)}
-                  className="rounded-full bg-primary px-8 py-4 text-sm font-bold tracking-[0.1em] text-ink uppercase transition-transform duration-300 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  {inStock ? "Add to bag" : "Out of stock"}
-                </button>
+                {inStock ? (
+                  <button
+                    type="button"
+                    onClick={() => selected && add(selected.id)}
+                    className="min-h-12 rounded-full bg-primary px-8 py-4 text-sm font-bold tracking-[0.1em] text-ink uppercase transition-transform duration-300"
+                  >
+                    Add to bag
+                  </button>
+                ) : (
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                      `Hi M.tech, is the ${device.name}${
+                        selected
+                          ? ` (${variantOptionsLabel({ condition: selected.condition, storageLabel: selected.storageLabel, simType: selected.simType, modelVariant: selected.modelVariant })})`
+                          : ""
+                      } available?`,
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-12 items-center rounded-full bg-primary px-8 py-4 text-sm font-bold tracking-[0.1em] text-ink uppercase transition-transform duration-300"
+                  >
+                    {selected ? "Ask if it's in stock" : "Ask us for a price"}
+                  </a>
+                )}
               </Magnetic>
               <Link
                 to="/trade-in"

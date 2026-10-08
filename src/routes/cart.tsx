@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { imageFit } from "@/lib/image-fit";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Minus, Plus } from "lucide-react";
@@ -134,7 +135,7 @@ function CartPage() {
                       loading="lazy"
                       width={1024}
                       height={1024}
-                      className="size-24 shrink-0 rounded-2xl object-cover"
+                      className={`size-24 shrink-0 rounded-2xl bg-muted ${imageFit(variant.imageUrl, "p-1.5")}`}
                     />
                   ) : null}
                   <div className="flex flex-1 flex-col">

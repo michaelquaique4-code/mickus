@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { imageFit } from "@/lib/image-fit";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowUpRight, Loader2 } from "lucide-react";
@@ -169,7 +170,7 @@ function FinderPage() {
                           loading="lazy"
                           width={1024}
                           height={1024}
-                          className="aspect-square w-full object-cover"
+                          className={`aspect-square w-full bg-muted ${imageFit(p.imageUrl, "p-6")}`}
                         />
                       ) : null}
                       <div className="flex flex-1 flex-col p-5">

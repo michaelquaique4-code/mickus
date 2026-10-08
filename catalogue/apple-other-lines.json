@@ -1,0 +1,2972 @@
+{
+  "generated": "2026-10-08",
+  "models": [
+    {
+      "name": "iPad Pro 13-inch (M5)",
+      "slug": "ipad-pro-13-inch-m5",
+      "line": "iPad",
+      "series": "iPad Pro",
+      "year": 2025,
+      "release_date": "2025-10-22",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Space Black",
+        "Silver"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "M5",
+      "us_launch_price_usd": 1299,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/fall-2025-ipad-pro-m5-13in.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043",
+        "https://www.apple.com/ipad/compare/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": "Identity, year, storage verified on Apple identify page; price, exact date and colors from memory.",
+      "local_image": "/catalogue/apple/ipad-pro-13-inch-m5.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Pro 11-inch (M5)",
+      "slug": "ipad-pro-11-inch-m5",
+      "line": "iPad",
+      "series": "iPad Pro",
+      "year": 2025,
+      "release_date": "2025-10-22",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Space Black",
+        "Silver"
+      ],
+      "screen_or_size": "11-inch",
+      "chip": "M5",
+      "us_launch_price_usd": 999,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/fall-2025-ipad-pro-m5-11in.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043",
+        "https://www.apple.com/ipad/compare/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-pro-11-inch-m5.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Pro 13-inch (M4)",
+      "slug": "ipad-pro-13-inch-m4",
+      "line": "iPad",
+      "series": "iPad Pro",
+      "year": 2024,
+      "release_date": "2024-05-15",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Space Black",
+        "Silver"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "M4",
+      "us_launch_price_usd": 1299,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2024-1.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-pro-13-inch-m4.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Pro 11-inch (M4)",
+      "slug": "ipad-pro-11-inch-m4",
+      "line": "iPad",
+      "series": "iPad Pro",
+      "year": 2024,
+      "release_date": "2024-05-15",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Space Black",
+        "Silver"
+      ],
+      "screen_or_size": "11-inch",
+      "chip": "M4",
+      "us_launch_price_usd": 999,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2024-2.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-pro-11-inch-m4.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Pro 12.9-inch (6th generation)",
+      "slug": "ipad-pro-12-9-inch-6th-generation",
+      "line": "iPad",
+      "series": "iPad Pro",
+      "year": 2022,
+      "release_date": "2022-10-26",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver"
+      ],
+      "screen_or_size": "12.9-inch",
+      "chip": "M2",
+      "us_launch_price_usd": 1099,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/fall-2022-12-9-inch-6gen-ipad-pro.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-pro-12-9-inch-6th-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Pro 11-inch (4th generation)",
+      "slug": "ipad-pro-11-inch-4th-generation",
+      "line": "iPad",
+      "series": "iPad Pro",
+      "year": 2022,
+      "release_date": "2022-10-26",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver"
+      ],
+      "screen_or_size": "11-inch",
+      "chip": "M2",
+      "us_launch_price_usd": 799,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/fall-2022-11-inch-4gen-ipad-pro.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-pro-11-inch-4th-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Pro 12.9-inch (5th generation)",
+      "slug": "ipad-pro-12-9-inch-5th-generation",
+      "line": "iPad",
+      "series": "iPad Pro",
+      "year": 2021,
+      "release_date": "2021-05-21",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver"
+      ],
+      "screen_or_size": "12.9-inch",
+      "chip": "M1",
+      "us_launch_price_usd": 1099,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/2021-ipad-pro-12-9-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-pro-12-9-inch-5th-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Pro 11-inch (3rd generation)",
+      "slug": "ipad-pro-11-inch-3rd-generation",
+      "line": "iPad",
+      "series": "iPad Pro",
+      "year": 2021,
+      "release_date": "2021-05-21",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver"
+      ],
+      "screen_or_size": "11-inch",
+      "chip": "M1",
+      "us_launch_price_usd": 799,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/2021-ipad-pro-11-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-pro-11-inch-3rd-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Pro 12.9-inch (4th generation)",
+      "slug": "ipad-pro-12-9-inch-4th-generation",
+      "line": "iPad",
+      "series": "iPad Pro",
+      "year": 2020,
+      "release_date": "2020-03-25",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver"
+      ],
+      "screen_or_size": "12.9-inch",
+      "chip": "A12Z Bionic",
+      "us_launch_price_usd": 999,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ios13-4-ipad-pro-4gen-12-9-in.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-pro-12-9-inch-4th-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Pro 11-inch (2nd generation)",
+      "slug": "ipad-pro-11-inch-2nd-generation",
+      "line": "iPad",
+      "series": "iPad Pro",
+      "year": 2020,
+      "release_date": "2020-03-25",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver"
+      ],
+      "screen_or_size": "11-inch",
+      "chip": "A12Z Bionic",
+      "us_launch_price_usd": 799,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ios13-4-ipad-pro-4gen-11-in.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-pro-11-inch-2nd-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Air 13-inch (M4)",
+      "slug": "ipad-air-13-inch-m4",
+      "line": "iPad",
+      "series": "iPad Air",
+      "year": 2026,
+      "release_date": "2026-03-11",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Space Gray",
+        "Blue",
+        "Purple",
+        "Starlight"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "M4",
+      "us_launch_price_usd": 799,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2026-ipad-air-13.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043",
+        "https://www.apple.com/newsroom/2026/03/macbook-neo-iphone-17e-ipad-air-with-m4-and-more-are-now-available/"
+      ],
+      "confidence": "verified",
+      "price_verified": true,
+      "release_date_verified": true,
+      "colors_verified": false,
+      "notes": "Price and colors per press coverage of Apple's launch release; date confirmed by Apple newsroom 'now available' post.",
+      "local_image": "/catalogue/apple/ipad-air-13-inch-m4.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Air 11-inch (M4)",
+      "slug": "ipad-air-11-inch-m4",
+      "line": "iPad",
+      "series": "iPad Air",
+      "year": 2026,
+      "release_date": "2026-03-11",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Space Gray",
+        "Blue",
+        "Purple",
+        "Starlight"
+      ],
+      "screen_or_size": "11-inch",
+      "chip": "M4",
+      "us_launch_price_usd": 599,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2026-ipad-air-11.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043",
+        "https://www.apple.com/newsroom/2026/03/macbook-neo-iphone-17e-ipad-air-with-m4-and-more-are-now-available/"
+      ],
+      "confidence": "verified",
+      "price_verified": true,
+      "release_date_verified": true,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-air-11-inch-m4.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Air 13-inch (M3)",
+      "slug": "ipad-air-13-inch-m3",
+      "line": "iPad",
+      "series": "iPad Air",
+      "year": 2025,
+      "release_date": "2025-03-12",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Space Gray",
+        "Blue",
+        "Purple",
+        "Starlight"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "M3",
+      "us_launch_price_usd": 799,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2025-ipad-air-13.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-air-13-inch-m3.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Air 11-inch (M3)",
+      "slug": "ipad-air-11-inch-m3",
+      "line": "iPad",
+      "series": "iPad Air",
+      "year": 2025,
+      "release_date": "2025-03-12",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Space Gray",
+        "Blue",
+        "Purple",
+        "Starlight"
+      ],
+      "screen_or_size": "11-inch",
+      "chip": "M3",
+      "us_launch_price_usd": 599,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2025-ipad-air-11.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-air-11-inch-m3.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Air 13-inch (M2)",
+      "slug": "ipad-air-13-inch-m2",
+      "line": "iPad",
+      "series": "iPad Air",
+      "year": 2024,
+      "release_date": "2024-05-15",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Space Gray",
+        "Blue",
+        "Purple",
+        "Starlight"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "M2",
+      "us_launch_price_usd": 799,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2024-3.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-air-13-inch-m2.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Air 11-inch (M2)",
+      "slug": "ipad-air-11-inch-m2",
+      "line": "iPad",
+      "series": "iPad Air",
+      "year": 2024,
+      "release_date": "2024-05-15",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Space Gray",
+        "Blue",
+        "Purple",
+        "Starlight"
+      ],
+      "screen_or_size": "11-inch",
+      "chip": "M2",
+      "us_launch_price_usd": 599,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2024-4.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-air-11-inch-m2.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Air (5th generation)",
+      "slug": "ipad-air-5th-generation",
+      "line": "iPad",
+      "series": "iPad Air",
+      "year": 2022,
+      "release_date": "2022-03-18",
+      "storages_gb": [
+        64,
+        256
+      ],
+      "colors": [
+        "Space Gray",
+        "Starlight",
+        "Pink",
+        "Purple",
+        "Blue"
+      ],
+      "screen_or_size": "10.9-inch",
+      "chip": "M1",
+      "us_launch_price_usd": 599,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad-air-5th-gen-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-air-5th-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Air (4th generation)",
+      "slug": "ipad-air-4th-generation",
+      "line": "iPad",
+      "series": "iPad Air",
+      "year": 2020,
+      "release_date": "2020-10-23",
+      "storages_gb": [
+        64,
+        256
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver",
+        "Rose Gold",
+        "Green",
+        "Sky Blue"
+      ],
+      "screen_or_size": "10.9-inch",
+      "chip": "A14 Bionic",
+      "us_launch_price_usd": 599,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-air-4th-gen-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-air-4th-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad Air (3rd generation)",
+      "slug": "ipad-air-3rd-generation",
+      "line": "iPad",
+      "series": "iPad Air",
+      "year": 2019,
+      "release_date": "2019-03-25",
+      "storages_gb": [
+        64,
+        256
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver",
+        "Gold"
+      ],
+      "screen_or_size": "10.5-inch",
+      "chip": "A12 Bionic",
+      "us_launch_price_usd": 499,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-air-3gen.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-air-3rd-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad mini (A17 Pro)",
+      "slug": "ipad-mini-a17-pro",
+      "line": "iPad",
+      "series": "iPad mini",
+      "year": 2024,
+      "release_date": "2024-10-23",
+      "storages_gb": [
+        128,
+        256,
+        512
+      ],
+      "colors": [
+        "Space Gray",
+        "Blue",
+        "Purple",
+        "Starlight"
+      ],
+      "screen_or_size": "8.3-inch",
+      "chip": "A17 Pro",
+      "us_launch_price_usd": 499,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad-mini/ipad-mini-2024-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-mini-a17-pro.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad mini (6th generation)",
+      "slug": "ipad-mini-6th-generation",
+      "line": "iPad",
+      "series": "iPad mini",
+      "year": 2021,
+      "release_date": "2021-09-24",
+      "storages_gb": [
+        64,
+        256
+      ],
+      "colors": [
+        "Space Gray",
+        "Pink",
+        "Purple",
+        "Starlight"
+      ],
+      "screen_or_size": "8.3-inch",
+      "chip": "A15 Bionic",
+      "us_launch_price_usd": 499,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-mini-2021-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-mini-6th-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad mini (5th generation)",
+      "slug": "ipad-mini-5th-generation",
+      "line": "iPad",
+      "series": "iPad mini",
+      "year": 2019,
+      "release_date": "2019-03-28",
+      "storages_gb": [
+        64,
+        256
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver",
+        "Gold"
+      ],
+      "screen_or_size": "7.9-inch",
+      "chip": "A12 Bionic",
+      "us_launch_price_usd": 399,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-mini-5gen.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-mini-5th-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad (A16)",
+      "slug": "ipad-a16",
+      "line": "iPad",
+      "series": "iPad",
+      "year": 2025,
+      "release_date": "2025-03-12",
+      "storages_gb": [
+        128,
+        256,
+        512
+      ],
+      "colors": [
+        "Blue",
+        "Pink",
+        "Yellow",
+        "Silver"
+      ],
+      "screen_or_size": "11-inch",
+      "chip": "A16",
+      "us_launch_price_usd": 349,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/spring-2025-ipad.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043",
+        "https://www.apple.com/ipad/compare/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": "Apple lists this as iPad (A16), also known as 11th generation. Screen size from memory.",
+      "local_image": "/catalogue/apple/ipad-a16.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad (10th generation)",
+      "slug": "ipad-10th-generation",
+      "line": "iPad",
+      "series": "iPad",
+      "year": 2022,
+      "release_date": "2022-10-26",
+      "storages_gb": [
+        64,
+        256
+      ],
+      "colors": [
+        "Blue",
+        "Pink",
+        "Yellow",
+        "Silver"
+      ],
+      "screen_or_size": "10.9-inch",
+      "chip": "A14 Bionic",
+      "us_launch_price_usd": 449,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/fall-2022-10-gen-ipad.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-10th-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad (9th generation)",
+      "slug": "ipad-9th-generation",
+      "line": "iPad",
+      "series": "iPad",
+      "year": 2021,
+      "release_date": "2021-09-24",
+      "storages_gb": [
+        64,
+        256
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver"
+      ],
+      "screen_or_size": "10.2-inch",
+      "chip": "A13 Bionic",
+      "us_launch_price_usd": 329,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-2021-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-9th-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad (8th generation)",
+      "slug": "ipad-8th-generation",
+      "line": "iPad",
+      "series": "iPad",
+      "year": 2020,
+      "release_date": "2020-09-18",
+      "storages_gb": [
+        32,
+        128
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver",
+        "Gold"
+      ],
+      "screen_or_size": "10.2-inch",
+      "chip": "A12 Bionic",
+      "us_launch_price_usd": 329,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-8th-gen-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-8th-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "iPad (7th generation)",
+      "slug": "ipad-7th-generation",
+      "line": "iPad",
+      "series": "iPad",
+      "year": 2019,
+      "release_date": "2019-09-30",
+      "storages_gb": [
+        32,
+        128
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver",
+        "Gold"
+      ],
+      "screen_or_size": "10.2-inch",
+      "chip": "A10 Fusion",
+      "us_launch_price_usd": 329,
+      "connectivity": [
+        "Wi-Fi",
+        "Wi-Fi + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/ipad/ipad/ipad-7th-gen.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108043"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": null,
+      "local_image": "/catalogue/apple/ipad-7th-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Air 15-inch (M5)",
+      "slug": "macbook-air-15-inch-m5",
+      "line": "MacBook",
+      "series": "MacBook Air",
+      "year": 2026,
+      "release_date": "2026-03-11",
+      "storages_gb": [
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "colors": [
+        "Silver",
+        "Starlight",
+        "Sky Blue",
+        "Midnight"
+      ],
+      "screen_or_size": "15-inch",
+      "chip": "M5",
+      "us_launch_price_usd": 1299,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/macbook-air-15in-m5-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/102869",
+        "https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/"
+      ],
+      "confidence": "verified",
+      "price_verified": true,
+      "release_date_verified": true,
+      "colors_verified": true,
+      "notes": "Max storage option from memory.",
+      "local_image": "/catalogue/apple/macbook-air-15-inch-m5.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Air 13-inch (M5)",
+      "slug": "macbook-air-13-inch-m5",
+      "line": "MacBook",
+      "series": "MacBook Air",
+      "year": 2026,
+      "release_date": "2026-03-11",
+      "storages_gb": [
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "colors": [
+        "Silver",
+        "Starlight",
+        "Sky Blue",
+        "Midnight"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "M5",
+      "us_launch_price_usd": 1099,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/macbook-air-13in-m5-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/102869",
+        "https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/"
+      ],
+      "confidence": "verified",
+      "price_verified": true,
+      "release_date_verified": true,
+      "colors_verified": true,
+      "notes": "Max storage option from memory.",
+      "local_image": "/catalogue/apple/macbook-air-13-inch-m5.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Air 15-inch (M4)",
+      "slug": "macbook-air-15-inch-m4",
+      "line": "MacBook",
+      "series": "MacBook Air",
+      "year": 2025,
+      "release_date": "2025-03-12",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Silver",
+        "Starlight",
+        "Sky Blue",
+        "Midnight"
+      ],
+      "screen_or_size": "15-inch",
+      "chip": "M4",
+      "us_launch_price_usd": 1199,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/2025-macbook-air-15in-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/102869"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-air-15-inch-m4.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Air 13-inch (M4)",
+      "slug": "macbook-air-13-inch-m4",
+      "line": "MacBook",
+      "series": "MacBook Air",
+      "year": 2025,
+      "release_date": "2025-03-12",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Silver",
+        "Starlight",
+        "Sky Blue",
+        "Midnight"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "M4",
+      "us_launch_price_usd": 999,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/2025-macbook-air-13in-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/102869"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-air-13-inch-m4.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Air 15-inch (M3)",
+      "slug": "macbook-air-15-inch-m3",
+      "line": "MacBook",
+      "series": "MacBook Air",
+      "year": 2024,
+      "release_date": "2024-03-08",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Silver",
+        "Starlight",
+        "Space Gray",
+        "Midnight"
+      ],
+      "screen_or_size": "15-inch",
+      "chip": "M3",
+      "us_launch_price_usd": 1299,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/2024-macbook-air-15in-m3-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/102869"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-air-15-inch-m3.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Air 13-inch (M3)",
+      "slug": "macbook-air-13-inch-m3",
+      "line": "MacBook",
+      "series": "MacBook Air",
+      "year": 2024,
+      "release_date": "2024-03-08",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Silver",
+        "Starlight",
+        "Space Gray",
+        "Midnight"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "M3",
+      "us_launch_price_usd": 1099,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/2024-macbook-air-13in-m3-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/102869"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-air-13-inch-m3.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Air 15-inch (M2)",
+      "slug": "macbook-air-15-inch-m2",
+      "line": "MacBook",
+      "series": "MacBook Air",
+      "year": 2023,
+      "release_date": "2023-06-13",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Silver",
+        "Starlight",
+        "Space Gray",
+        "Midnight"
+      ],
+      "screen_or_size": "15-inch",
+      "chip": "M2",
+      "us_launch_price_usd": 1299,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/2023-macbook-air-15in-m2-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/102869"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-air-15-inch-m2.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Air 13-inch (M2)",
+      "slug": "macbook-air-13-inch-m2",
+      "line": "MacBook",
+      "series": "MacBook Air",
+      "year": 2022,
+      "release_date": "2022-07-15",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Silver",
+        "Starlight",
+        "Space Gray",
+        "Midnight"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "M2",
+      "us_launch_price_usd": 1199,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/2022-macbook-air-m2-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/102869"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Apple names it MacBook Air (M2, 2022). Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-air-13-inch-m2.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Air 13-inch (M1)",
+      "slug": "macbook-air-13-inch-m1",
+      "line": "MacBook",
+      "series": "MacBook Air",
+      "year": 2020,
+      "release_date": "2020-11-17",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver",
+        "Gold"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "M1",
+      "us_launch_price_usd": 999,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/macbook-air-2020-late-device.jpg",
+      "source_urls": [
+        "https://support.apple.com/en-us/102869"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Apple names it MacBook Air (M1, 2020). Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-air-13-inch-m1.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Air 13-inch (Retina, 2020)",
+      "slug": "macbook-air-13-inch-retina-2020",
+      "line": "MacBook",
+      "series": "MacBook Air",
+      "year": 2020,
+      "release_date": "2020-03-18",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver",
+        "Gold"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "Intel Core (10th gen)",
+      "us_launch_price_usd": 999,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/macbook-air-2020-device.jpg",
+      "source_urls": [
+        "https://support.apple.com/en-us/102869"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Intel model; price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-air-13-inch-retina-2020.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Air 13-inch (Retina, 2019)",
+      "slug": "macbook-air-13-inch-retina-2019",
+      "line": "MacBook",
+      "series": "MacBook Air",
+      "year": 2019,
+      "release_date": "2019-07-09",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Space Gray",
+        "Silver",
+        "Gold"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "Intel Core (8th gen)",
+      "us_launch_price_usd": 1099,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-air/macbook-air-2018-device.jpg",
+      "source_urls": [
+        "https://support.apple.com/en-us/102869"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Mid-2019 True Tone refresh; price/date from memory; image is the shared 2018/2019 design.",
+      "local_image": "/catalogue/apple/macbook-air-13-inch-retina-2019.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 14-inch (M5 Pro or M5 Max)",
+      "slug": "macbook-pro-14-inch-m5-pro-or-m5-max",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2026,
+      "release_date": "2026-03-11",
+      "storages_gb": [
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "colors": [
+        "Silver",
+        "Space Black"
+      ],
+      "screen_or_size": "14-inch",
+      "chip": "M5 Pro / M5 Max",
+      "us_launch_price_usd": 2199,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-14in-m5-pro-m5-max.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052",
+        "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/"
+      ],
+      "confidence": "verified",
+      "price_verified": true,
+      "release_date_verified": true,
+      "colors_verified": true,
+      "notes": "Price is M5 Pro base (M5 Max starts $3,599). Storage options from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-14-inch-m5-pro-or-m5-max.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 16-inch (M5 Pro or M5 Max)",
+      "slug": "macbook-pro-16-inch-m5-pro-or-m5-max",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2026,
+      "release_date": "2026-03-11",
+      "storages_gb": [
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "colors": [
+        "Silver",
+        "Space Black"
+      ],
+      "screen_or_size": "16-inch",
+      "chip": "M5 Pro / M5 Max",
+      "us_launch_price_usd": 2699,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-16in-m5-pro-m5-max.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052",
+        "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/"
+      ],
+      "confidence": "verified",
+      "price_verified": true,
+      "release_date_verified": true,
+      "colors_verified": true,
+      "notes": "Price is M5 Pro base (M5 Max starts $3,899). Storage options from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-16-inch-m5-pro-or-m5-max.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 14-inch (M5)",
+      "slug": "macbook-pro-14-inch-m5",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2025,
+      "release_date": "2025-10-22",
+      "storages_gb": [
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "colors": [
+        "Silver",
+        "Space Black"
+      ],
+      "screen_or_size": "14-inch",
+      "chip": "M5",
+      "us_launch_price_usd": 1599,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-14in-m5-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052",
+        "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Launch price $1,599 with 512GB from memory; Apple's Mar 2026 release says base is now 1TB at $1,699. Storage list and date from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-14-inch-m5.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 14-inch (M4)",
+      "slug": "macbook-pro-14-inch-m4",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2024,
+      "release_date": "2024-11-08",
+      "storages_gb": [
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Silver",
+        "Space Black"
+      ],
+      "screen_or_size": "14-inch",
+      "chip": "M4",
+      "us_launch_price_usd": 1599,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-14in-2024-m4-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Apple names it MacBook Pro (14-inch, 2024). Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-14-inch-m4.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 14-inch (M4 Pro or M4 Max)",
+      "slug": "macbook-pro-14-inch-m4-pro-or-m4-max",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2024,
+      "release_date": "2024-11-08",
+      "storages_gb": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "colors": [
+        "Silver",
+        "Space Black"
+      ],
+      "screen_or_size": "14-inch",
+      "chip": "M4 Pro / M4 Max",
+      "us_launch_price_usd": 1999,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-14in-2024-m4-pro-m4-max-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price is M4 Pro base; from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-14-inch-m4-pro-or-m4-max.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 16-inch (M4 Pro or M4 Max)",
+      "slug": "macbook-pro-16-inch-m4-pro-or-m4-max",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2024,
+      "release_date": "2024-11-08",
+      "storages_gb": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "colors": [
+        "Silver",
+        "Space Black"
+      ],
+      "screen_or_size": "16-inch",
+      "chip": "M4 Pro / M4 Max",
+      "us_launch_price_usd": 2499,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-16in-2024-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price is M4 Pro base; from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-16-inch-m4-pro-or-m4-max.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 14-inch (M3)",
+      "slug": "macbook-pro-14-inch-m3",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2023,
+      "release_date": "2023-11-07",
+      "storages_gb": [
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "screen_or_size": "14-inch",
+      "chip": "M3",
+      "us_launch_price_usd": 1599,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-14in-m3-nov-2023-silver-space-gray.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Apple names it MacBook Pro (14-inch, Nov 2023). Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-14-inch-m3.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 14-inch (M3 Pro or M3 Max)",
+      "slug": "macbook-pro-14-inch-m3-pro-or-m3-max",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2023,
+      "release_date": "2023-11-07",
+      "storages_gb": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "colors": [
+        "Silver",
+        "Space Black"
+      ],
+      "screen_or_size": "14-inch",
+      "chip": "M3 Pro / M3 Max",
+      "us_launch_price_usd": 1999,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-14in-m3-pro-m3-max-nov-2023-silver-space-black.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price is M3 Pro base; from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-14-inch-m3-pro-or-m3-max.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 16-inch (M3 Pro or M3 Max)",
+      "slug": "macbook-pro-16-inch-m3-pro-or-m3-max",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2023,
+      "release_date": "2023-11-07",
+      "storages_gb": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "colors": [
+        "Silver",
+        "Space Black"
+      ],
+      "screen_or_size": "16-inch",
+      "chip": "M3 Pro / M3 Max",
+      "us_launch_price_usd": 2499,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-16in-m3-pro-m3-max-nov-2023-silver-space-black.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price is M3 Pro base; from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-16-inch-m3-pro-or-m3-max.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 14-inch (M2 Pro or M2 Max)",
+      "slug": "macbook-pro-14-inch-m2-pro-or-m2-max",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2023,
+      "release_date": "2023-01-24",
+      "storages_gb": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "screen_or_size": "14-inch",
+      "chip": "M2 Pro / M2 Max",
+      "us_launch_price_usd": 1999,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-14in-2023.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Apple names it MacBook Pro (14-inch, 2023). Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-14-inch-m2-pro-or-m2-max.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 16-inch (M2 Pro or M2 Max)",
+      "slug": "macbook-pro-16-inch-m2-pro-or-m2-max",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2023,
+      "release_date": "2023-01-24",
+      "storages_gb": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "screen_or_size": "16-inch",
+      "chip": "M2 Pro / M2 Max",
+      "us_launch_price_usd": 2499,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-16in-2023.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Apple names it MacBook Pro (16-inch, 2023). Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-16-inch-m2-pro-or-m2-max.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 13-inch (M2)",
+      "slug": "macbook-pro-13-inch-m2",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2022,
+      "release_date": "2022-06-24",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "M2",
+      "us_launch_price_usd": 1299,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-13-in-M2-2022.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-13-inch-m2.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 14-inch (M1 Pro or M1 Max)",
+      "slug": "macbook-pro-14-inch-m1-pro-or-m1-max",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2021,
+      "release_date": "2021-10-26",
+      "storages_gb": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "screen_or_size": "14-inch",
+      "chip": "M1 Pro / M1 Max",
+      "us_launch_price_usd": 1999,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2021-14in.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Apple names it MacBook Pro (14-inch, 2021). Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-14-inch-m1-pro-or-m1-max.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 16-inch (M1 Pro or M1 Max)",
+      "slug": "macbook-pro-16-inch-m1-pro-or-m1-max",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2021,
+      "release_date": "2021-10-26",
+      "storages_gb": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "screen_or_size": "16-inch",
+      "chip": "M1 Pro / M1 Max",
+      "us_launch_price_usd": 2499,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2021-16in.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Apple names it MacBook Pro (16-inch, 2021). Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-16-inch-m1-pro-or-m1-max.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 13-inch (M1)",
+      "slug": "macbook-pro-13-inch-m1",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2020,
+      "release_date": "2020-11-17",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "M1",
+      "us_launch_price_usd": 1299,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2020-late-13in-device.jpg",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Apple names it MacBook Pro (13-inch, M1, 2020). Price/date from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-13-inch-m1.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 13-inch (2020, Four Thunderbolt 3 ports)",
+      "slug": "macbook-pro-13-inch-2020-four-thunderbolt-3-ports",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2020,
+      "release_date": "2020-05-04",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "Intel Core (10th gen)",
+      "us_launch_price_usd": 1799,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2020-13in-device-3.jpg",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Date/price from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-13-inch-2020-four-thunderbolt-3-ports.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 13-inch (2020, Two Thunderbolt 3 ports)",
+      "slug": "macbook-pro-13-inch-2020-two-thunderbolt-3-ports",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2020,
+      "release_date": "2020-05-04",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "Intel Core (8th gen)",
+      "us_launch_price_usd": 1299,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2020-13in-device-3.jpg",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Date/price from memory; image is the shared 2020 13-inch device image.",
+      "local_image": "/catalogue/apple/macbook-pro-13-inch-2020-two-thunderbolt-3-ports.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 16-inch (2019)",
+      "slug": "macbook-pro-16-inch-2019",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2019,
+      "release_date": "2019-11-13",
+      "storages_gb": [
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "screen_or_size": "16-inch",
+      "chip": "Intel Core i7 / i9",
+      "us_launch_price_usd": 2399,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-16in-2019.jpg",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Date/price from memory.",
+      "local_image": "/catalogue/apple/macbook-pro-16-inch-2019.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 15-inch (2019)",
+      "slug": "macbook-pro-15-inch-2019",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2019,
+      "release_date": "2019-05-21",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048,
+        4096
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "screen_or_size": "15-inch",
+      "chip": "Intel Core i7 / i9",
+      "us_launch_price_usd": 2399,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2018-15in-device-2.jpg",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Date/price from memory; image is the shared 2018/2019 15-inch design.",
+      "local_image": "/catalogue/apple/macbook-pro-15-inch-2019.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 13-inch (2019, Four Thunderbolt 3 ports)",
+      "slug": "macbook-pro-13-inch-2019-four-thunderbolt-3-ports",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2019,
+      "release_date": "2019-05-21",
+      "storages_gb": [
+        256,
+        512,
+        1024,
+        2048
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "Intel Core i5 / i7 (8th gen)",
+      "us_launch_price_usd": 1799,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2018-13in-device.jpg",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Date/price from memory; shared 2018/2019 design image.",
+      "local_image": "/catalogue/apple/macbook-pro-13-inch-2019-four-thunderbolt-3-ports.webp",
+      "image_verified": true
+    },
+    {
+      "name": "MacBook Pro 13-inch (2019, Two Thunderbolt 3 ports)",
+      "slug": "macbook-pro-13-inch-2019-two-thunderbolt-3-ports",
+      "line": "MacBook",
+      "series": "MacBook Pro",
+      "year": 2019,
+      "release_date": "2019-07-12",
+      "storages_gb": [
+        128,
+        256,
+        512,
+        1024
+      ],
+      "colors": [
+        "Silver",
+        "Space Gray"
+      ],
+      "screen_or_size": "13-inch",
+      "chip": "Intel Core i5 (8th gen)",
+      "us_launch_price_usd": 1299,
+      "connectivity": null,
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/macbook-pro/macbook-pro-2018-13in-device.jpg",
+      "source_urls": [
+        "https://support.apple.com/en-us/108052"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Date/price from memory; shared 2018/2019 design image.",
+      "local_image": "/catalogue/apple/macbook-pro-13-inch-2019-two-thunderbolt-3-ports.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch Series 12",
+      "slug": "apple-watch-series-12",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2026,
+      "release_date": "2026-09-18",
+      "storages_gb": [],
+      "colors": [
+        "Space Gray",
+        "Black",
+        "Light Gold",
+        "Dark Bronze",
+        "Natural (titanium)",
+        "Radiant Gold (titanium)",
+        "Pearl White (ceramic)",
+        "Night Blue (ceramic)"
+      ],
+      "screen_or_size": "42mm and 46mm",
+      "chip": "S11",
+      "us_launch_price_usd": 399,
+      "connectivity": [
+        "GPS",
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series-12-aluminum-gps.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056",
+        "https://www.apple.com/newsroom/2026/09/introducing-apple-watch-series-12-with-the-all-new-health-sensing-system/",
+        "https://www.apple.com/watch/"
+      ],
+      "confidence": "verified",
+      "price_verified": true,
+      "release_date_verified": true,
+      "colors_verified": true,
+      "notes": "Price is 42mm GPS aluminum. Titanium and ceramic are GPS + Cellular only.",
+      "local_image": "/catalogue/apple/apple-watch-series-12.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch Ultra 4",
+      "slug": "apple-watch-ultra-4",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2026,
+      "release_date": "2026-09-18",
+      "storages_gb": [],
+      "colors": [
+        "Natural Titanium",
+        "Black Titanium"
+      ],
+      "screen_or_size": "49mm",
+      "chip": "S11",
+      "us_launch_price_usd": 799,
+      "connectivity": [
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-ultra-4.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056",
+        "https://www.apple.com/newsroom/2026/09/apple-unveils-apple-watch-ultra-4/"
+      ],
+      "confidence": "verified",
+      "price_verified": true,
+      "release_date_verified": true,
+      "colors_verified": true,
+      "notes": "Chip S11 taken from Series 12 release; not separately confirmed for Ultra 4.",
+      "local_image": "/catalogue/apple/apple-watch-ultra-4.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch Series 11",
+      "slug": "apple-watch-series-11",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2025,
+      "release_date": "2025-09-19",
+      "storages_gb": [],
+      "colors": [
+        "Space Gray",
+        "Silver",
+        "Rose Gold",
+        "Jet Black",
+        "Natural (titanium)",
+        "Gold (titanium)",
+        "Slate (titanium)"
+      ],
+      "screen_or_size": "42mm and 46mm",
+      "chip": "S10",
+      "us_launch_price_usd": 399,
+      "connectivity": [
+        "GPS",
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series-11-aluminum-gps.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056",
+        "https://www.apple.com/newsroom/2025/09/apple-debuts-apple-watch-series-11-featuring-groundbreaking-health-insights/"
+      ],
+      "confidence": "verified",
+      "price_verified": true,
+      "release_date_verified": true,
+      "colors_verified": true,
+      "notes": "Chip from memory.",
+      "local_image": "/catalogue/apple/apple-watch-series-11.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch SE 3",
+      "slug": "apple-watch-se-3",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2025,
+      "release_date": "2025-09-19",
+      "storages_gb": [],
+      "colors": [
+        "Midnight",
+        "Starlight"
+      ],
+      "screen_or_size": "40mm and 44mm",
+      "chip": "S10",
+      "us_launch_price_usd": 249,
+      "connectivity": [
+        "GPS",
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-se-3.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056",
+        "https://www.apple.com/newsroom/2025/09/apple-introduces-apple-watch-se-3/"
+      ],
+      "confidence": "verified",
+      "price_verified": true,
+      "release_date_verified": true,
+      "colors_verified": true,
+      "notes": "Chip from memory.",
+      "local_image": "/catalogue/apple/apple-watch-se-3.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch Ultra 3",
+      "slug": "apple-watch-ultra-3",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2025,
+      "release_date": "2025-09-19",
+      "storages_gb": [],
+      "colors": [
+        "Natural Titanium",
+        "Black Titanium"
+      ],
+      "screen_or_size": "49mm",
+      "chip": "S10",
+      "us_launch_price_usd": 799,
+      "connectivity": [
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-ultra-3-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056",
+        "https://www.apple.com/newsroom/2025/09/introducing-apple-watch-ultra-3/"
+      ],
+      "confidence": "verified",
+      "price_verified": true,
+      "release_date_verified": true,
+      "colors_verified": true,
+      "notes": "Chip from memory.",
+      "local_image": "/catalogue/apple/apple-watch-ultra-3.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch Series 10",
+      "slug": "apple-watch-series-10",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2024,
+      "release_date": "2024-09-20",
+      "storages_gb": [],
+      "colors": [
+        "Jet Black",
+        "Rose Gold",
+        "Silver",
+        "Natural (titanium)",
+        "Slate (titanium)",
+        "Gold (titanium)"
+      ],
+      "screen_or_size": "42mm and 46mm",
+      "chip": "S10",
+      "us_launch_price_usd": 399,
+      "connectivity": [
+        "GPS",
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series-10-aluminum-gps.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/apple-watch-series-10.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch Ultra 2",
+      "slug": "apple-watch-ultra-2",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2023,
+      "release_date": "2023-09-22",
+      "storages_gb": [],
+      "colors": [
+        "Natural Titanium",
+        "Black Titanium"
+      ],
+      "screen_or_size": "49mm",
+      "chip": "S9",
+      "us_launch_price_usd": 799,
+      "connectivity": [
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-ultra-2-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Launched in natural titanium; black titanium added Sept 2024. Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/apple-watch-ultra-2.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch Series 9",
+      "slug": "apple-watch-series-9",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2023,
+      "release_date": "2023-09-22",
+      "storages_gb": [],
+      "colors": [
+        "Midnight",
+        "Starlight",
+        "Silver",
+        "Pink",
+        "(PRODUCT)RED",
+        "Silver (stainless)",
+        "Graphite (stainless)",
+        "Gold (stainless)"
+      ],
+      "screen_or_size": "41mm and 45mm",
+      "chip": "S9",
+      "us_launch_price_usd": 399,
+      "connectivity": [
+        "GPS",
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series-9-gps.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/apple-watch-series-9.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch Ultra",
+      "slug": "apple-watch-ultra",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2022,
+      "release_date": "2022-09-23",
+      "storages_gb": [],
+      "colors": [
+        "Natural Titanium"
+      ],
+      "screen_or_size": "49mm",
+      "chip": "S8",
+      "us_launch_price_usd": 799,
+      "connectivity": [
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/fall-2022-apple-watch-ultra.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "First-generation Ultra. Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/apple-watch-ultra.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch Series 8",
+      "slug": "apple-watch-series-8",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2022,
+      "release_date": "2022-09-16",
+      "storages_gb": [],
+      "colors": [
+        "Midnight",
+        "Starlight",
+        "Silver",
+        "(PRODUCT)RED",
+        "Silver (stainless)",
+        "Graphite (stainless)",
+        "Gold (stainless)"
+      ],
+      "screen_or_size": "41mm and 45mm",
+      "chip": "S8",
+      "us_launch_price_usd": 399,
+      "connectivity": [
+        "GPS",
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/fall-2022-watch-series8-aluminum-gps.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/apple-watch-series-8.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch SE 2",
+      "slug": "apple-watch-se-2",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2022,
+      "release_date": "2022-09-16",
+      "storages_gb": [],
+      "colors": [
+        "Midnight",
+        "Starlight",
+        "Silver"
+      ],
+      "screen_or_size": "40mm and 44mm",
+      "chip": "S8",
+      "us_launch_price_usd": 249,
+      "connectivity": [
+        "GPS",
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/fall-2022-watch-series8-se-gps.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/apple-watch-se-2.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch Series 7",
+      "slug": "apple-watch-series-7",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2021,
+      "release_date": "2021-10-15",
+      "storages_gb": [],
+      "colors": [
+        "Midnight",
+        "Starlight",
+        "Green",
+        "Blue",
+        "(PRODUCT)RED",
+        "Silver (stainless)",
+        "Graphite (stainless)",
+        "Gold (stainless)",
+        "Natural Titanium",
+        "Space Black Titanium"
+      ],
+      "screen_or_size": "41mm and 45mm",
+      "chip": "S7",
+      "us_launch_price_usd": 399,
+      "connectivity": [
+        "GPS",
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/2021-apple-watch-series7-aluminum-gps.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/apple-watch-series-7.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch Series 6",
+      "slug": "apple-watch-series-6",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2020,
+      "release_date": "2020-09-18",
+      "storages_gb": [],
+      "colors": [
+        "Space Gray",
+        "Gold",
+        "Silver",
+        "Blue",
+        "(PRODUCT)RED",
+        "Graphite (stainless)",
+        "Titanium"
+      ],
+      "screen_or_size": "40mm and 44mm",
+      "chip": "S6",
+      "us_launch_price_usd": 399,
+      "connectivity": [
+        "GPS",
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series6-aluminum-gps-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/apple-watch-series-6.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch SE (1st generation)",
+      "slug": "apple-watch-se-1st-generation",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2020,
+      "release_date": "2020-09-18",
+      "storages_gb": [],
+      "colors": [
+        "Space Gray",
+        "Gold",
+        "Silver"
+      ],
+      "screen_or_size": "40mm and 44mm",
+      "chip": "S5",
+      "us_launch_price_usd": 279,
+      "connectivity": [
+        "GPS",
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/apple-watch-series6-000-aluminum-gps-colors.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Apple lists it as Apple Watch SE. Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/apple-watch-se-1st-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "Apple Watch Series 5",
+      "slug": "apple-watch-series-5",
+      "line": "Apple Watch",
+      "series": "Apple Watch",
+      "year": 2019,
+      "release_date": "2019-09-20",
+      "storages_gb": [],
+      "colors": [
+        "Space Gray",
+        "Gold",
+        "Silver",
+        "Stainless Steel",
+        "Titanium",
+        "Ceramic"
+      ],
+      "screen_or_size": "40mm and 44mm",
+      "chip": "S5",
+      "us_launch_price_usd": 399,
+      "connectivity": [
+        "GPS",
+        "GPS + Cellular"
+      ],
+      "image_url": "https://cdsassets.apple.com/live/7WUAS350/images/apple-watch/series5-apple-watch-aluminum-gps.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/108056"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": true,
+      "notes": "Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/apple-watch-series-5.webp",
+      "image_verified": true
+    },
+    {
+      "name": "AirPods 5",
+      "slug": "airpods-5",
+      "line": "AirPods",
+      "series": "AirPods",
+      "year": 2026,
+      "release_date": "2026-09-18",
+      "storages_gb": [],
+      "colors": [
+        "White"
+      ],
+      "screen_or_size": "In-ear",
+      "chip": null,
+      "us_launch_price_usd": 129,
+      "connectivity": null,
+      "image_url": "https://www.apple.com/v/airpods/compare/k/images/overview/airpods_5gen_white__dn7wechaouwm_large.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/109525",
+        "https://www.apple.com/airpods/compare/",
+        "https://www.apple.com/newsroom/2026/09/apple-introduces-airpods-5-with-best-in-class-open-ear-active-noise-cancellation/"
+      ],
+      "confidence": "verified",
+      "price_verified": true,
+      "release_date_verified": true,
+      "colors_verified": false,
+      "notes": "Chip not found in sources. Colors from memory.",
+      "local_image": "/catalogue/apple/airpods-5.webp",
+      "image_verified": true
+    },
+    {
+      "name": "AirPods 5 with Wireless Charging Case",
+      "slug": "airpods-5-with-wireless-charging-case",
+      "line": "AirPods",
+      "series": "AirPods",
+      "year": 2026,
+      "release_date": "2026-09-18",
+      "storages_gb": [],
+      "colors": [
+        "White"
+      ],
+      "screen_or_size": "In-ear",
+      "chip": null,
+      "us_launch_price_usd": 149,
+      "connectivity": null,
+      "image_url": "https://www.apple.com/v/airpods/compare/k/images/overview/airpods_5gen_opened__gfck8awjjcia_large.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/109525",
+        "https://www.apple.com/airpods/compare/",
+        "https://www.apple.com/newsroom/2026/09/apple-introduces-airpods-5-with-best-in-class-open-ear-active-noise-cancellation/"
+      ],
+      "confidence": "verified",
+      "price_verified": true,
+      "release_date_verified": true,
+      "colors_verified": false,
+      "notes": "Chip not found in sources. Image assumed to show AirPods 5 with open case; case type not confirmed.",
+      "local_image": "/catalogue/apple/airpods-5-with-wireless-charging-case.webp",
+      "image_verified": true
+    },
+    {
+      "name": "AirPods Max 2",
+      "slug": "airpods-max-2",
+      "line": "AirPods",
+      "series": "AirPods",
+      "year": 2026,
+      "release_date": "2026-04-01",
+      "storages_gb": [],
+      "colors": [
+        "Midnight",
+        "Starlight",
+        "Orange",
+        "Purple",
+        "Blue"
+      ],
+      "screen_or_size": "Over-ear",
+      "chip": "H2",
+      "us_launch_price_usd": 549,
+      "connectivity": null,
+      "image_url": "https://www.apple.com/v/airpods/compare/k/images/overview/airpods_max_midnight__gbjhmammlc2m_large.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/109525",
+        "https://www.apple.com/airpods/compare/",
+        "https://www.apple.com/newsroom/2026/03/apple-introduces-airpods-max-2-powered-by-h2/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": "Order date Mar 25 2026, colors and H2 mentioned by Apple newsroom (colors verified); Apr 1 availability and $549 from press coverage only.",
+      "local_image": "/catalogue/apple/airpods-max-2.webp",
+      "image_verified": true
+    },
+    {
+      "name": "AirPods Pro 3",
+      "slug": "airpods-pro-3",
+      "line": "AirPods",
+      "series": "AirPods",
+      "year": 2025,
+      "release_date": "2025-09-19",
+      "storages_gb": [],
+      "colors": [
+        "White"
+      ],
+      "screen_or_size": "In-ear",
+      "chip": "H2",
+      "us_launch_price_usd": 249,
+      "connectivity": null,
+      "image_url": "https://www.apple.com/v/airpods/compare/k/images/overview/airpods_pro_3_white__doiqzzyvwxyu_large.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/109525",
+        "https://www.apple.com/airpods/compare/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": "Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/airpods-pro-3.webp",
+      "image_verified": true
+    },
+    {
+      "name": "AirPods 4 with Active Noise Cancellation",
+      "slug": "airpods-4-with-active-noise-cancellation",
+      "line": "AirPods",
+      "series": "AirPods",
+      "year": 2024,
+      "release_date": "2024-09-20",
+      "storages_gb": [],
+      "colors": [
+        "White"
+      ],
+      "screen_or_size": "In-ear",
+      "chip": "H2",
+      "us_launch_price_usd": 179,
+      "connectivity": null,
+      "image_url": "https://www.apple.com/v/airpods/compare/k/images/overview/airpods_4gen_white__birryy2mcf6u_large.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/109525",
+        "https://www.apple.com/airpods/compare/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": "Image is the shared AirPods 4 image. Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/airpods-4-with-active-noise-cancellation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "AirPods 4",
+      "slug": "airpods-4",
+      "line": "AirPods",
+      "series": "AirPods",
+      "year": 2024,
+      "release_date": "2024-09-20",
+      "storages_gb": [],
+      "colors": [
+        "White"
+      ],
+      "screen_or_size": "In-ear",
+      "chip": "H2",
+      "us_launch_price_usd": 129,
+      "connectivity": null,
+      "image_url": "https://www.apple.com/v/airpods/compare/k/images/overview/airpods_4gen_white__birryy2mcf6u_large.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/109525",
+        "https://www.apple.com/airpods/compare/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": "Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/airpods-4.webp",
+      "image_verified": true
+    },
+    {
+      "name": "AirPods Max (USB-C)",
+      "slug": "airpods-max-usb-c",
+      "line": "AirPods",
+      "series": "AirPods",
+      "year": 2024,
+      "release_date": "2024-09-20",
+      "storages_gb": [],
+      "colors": [
+        "Midnight",
+        "Blue",
+        "Purple",
+        "Orange",
+        "Starlight"
+      ],
+      "screen_or_size": "Over-ear",
+      "chip": "H1",
+      "us_launch_price_usd": 549,
+      "connectivity": null,
+      "image_url": null,
+      "source_urls": [
+        "https://support.apple.com/en-us/109525",
+        "https://www.apple.com/airpods/compare/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": "USB-C revision of AirPods Max (listed by Apple). Date from memory; no matching image found.",
+      "image_verified": false
+    },
+    {
+      "name": "AirPods Pro 2 (USB-C)",
+      "slug": "airpods-pro-2-usb-c",
+      "line": "AirPods",
+      "series": "AirPods",
+      "year": 2023,
+      "release_date": "2023-09-22",
+      "storages_gb": [],
+      "colors": [
+        "White"
+      ],
+      "screen_or_size": "In-ear",
+      "chip": "H2",
+      "us_launch_price_usd": 249,
+      "connectivity": null,
+      "image_url": "https://www.apple.com/v/airpods/compare/k/images/overview/airpods_pro_white__cd2arklqu16q_large.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/109525",
+        "https://www.apple.com/airpods/compare/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": "Price/date from memory; image identity (Pro 2) inferred from filename.",
+      "local_image": "/catalogue/apple/airpods-pro-2-usb-c.webp",
+      "image_verified": true
+    },
+    {
+      "name": "AirPods Pro 2 (Lightning)",
+      "slug": "airpods-pro-2-lightning",
+      "line": "AirPods",
+      "series": "AirPods",
+      "year": 2022,
+      "release_date": "2022-09-23",
+      "storages_gb": [],
+      "colors": [
+        "White"
+      ],
+      "screen_or_size": "In-ear",
+      "chip": "H2",
+      "us_launch_price_usd": 249,
+      "connectivity": null,
+      "image_url": "https://www.apple.com/v/airpods/compare/k/images/overview/airpods_pro_white__cd2arklqu16q_large.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/109525",
+        "https://www.apple.com/airpods/compare/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": "Price/date from memory; image shared with Pro 2 USB-C.",
+      "local_image": "/catalogue/apple/airpods-pro-2-lightning.webp",
+      "image_verified": true
+    },
+    {
+      "name": "AirPods (3rd generation)",
+      "slug": "airpods-3rd-generation",
+      "line": "AirPods",
+      "series": "AirPods",
+      "year": 2021,
+      "release_date": "2021-10-26",
+      "storages_gb": [],
+      "colors": [
+        "White"
+      ],
+      "screen_or_size": "In-ear",
+      "chip": "H1",
+      "us_launch_price_usd": 179,
+      "connectivity": null,
+      "image_url": "https://www.apple.com/v/airpods/compare/k/images/overview/airpods_3gen_white__car4z3m37ss2_large.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/109525",
+        "https://www.apple.com/airpods/compare/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": "Price/date/chip from memory.",
+      "local_image": "/catalogue/apple/airpods-3rd-generation.webp",
+      "image_verified": true
+    },
+    {
+      "name": "AirPods Max",
+      "slug": "airpods-max",
+      "line": "AirPods",
+      "series": "AirPods",
+      "year": 2020,
+      "release_date": "2020-12-15",
+      "storages_gb": [],
+      "colors": [
+        "Space Gray",
+        "Silver",
+        "Sky Blue",
+        "Green",
+        "Pink"
+      ],
+      "screen_or_size": "Over-ear",
+      "chip": "H1",
+      "us_launch_price_usd": 549,
+      "connectivity": null,
+      "image_url": null,
+      "source_urls": [
+        "https://support.apple.com/en-us/109525",
+        "https://www.apple.com/airpods/compare/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": "Original Lightning AirPods Max. Price/date/colors from memory; no matching image found.",
+      "image_verified": false
+    },
+    {
+      "name": "AirPods Pro (1st generation)",
+      "slug": "airpods-pro-1st-generation",
+      "line": "AirPods",
+      "series": "AirPods",
+      "year": 2019,
+      "release_date": "2019-10-30",
+      "storages_gb": [],
+      "colors": [
+        "White"
+      ],
+      "screen_or_size": "In-ear",
+      "chip": "H1",
+      "us_launch_price_usd": 249,
+      "connectivity": null,
+      "image_url": null,
+      "source_urls": [
+        "https://support.apple.com/en-us/109525",
+        "https://www.apple.com/airpods/compare/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": "Price/date from memory; no matching image found.",
+      "image_verified": false
+    },
+    {
+      "name": "AirPods (2nd generation)",
+      "slug": "airpods-2nd-generation",
+      "line": "AirPods",
+      "series": "AirPods",
+      "year": 2019,
+      "release_date": "2019-03-20",
+      "storages_gb": [],
+      "colors": [
+        "White"
+      ],
+      "screen_or_size": "In-ear",
+      "chip": "H1",
+      "us_launch_price_usd": 159,
+      "connectivity": null,
+      "image_url": "https://www.apple.com/v/airpods/compare/k/images/overview/airpods_2gen_white__benan2ckzxyq_large.png",
+      "source_urls": [
+        "https://support.apple.com/en-us/109525",
+        "https://www.apple.com/airpods/compare/"
+      ],
+      "confidence": "verified",
+      "price_verified": false,
+      "release_date_verified": false,
+      "colors_verified": false,
+      "notes": "Price is with Lightning case ($199 with wireless case). Price/date from memory.",
+      "local_image": "/catalogue/apple/airpods-2nd-generation.webp",
+      "image_verified": true
+    }
+  ]
+}

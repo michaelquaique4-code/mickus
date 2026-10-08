@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { imageFit } from "@/lib/image-fit";
 import { Minus, Plus, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useCart } from "@/lib/cart";
@@ -103,7 +104,7 @@ export function CartDrawer() {
                       loading="lazy"
                       width={1024}
                       height={1024}
-                      className="size-20 shrink-0 rounded-xl object-cover"
+                      className={`size-20 shrink-0 rounded-xl bg-muted ${imageFit(variant.imageUrl, "p-1")}`}
                     />
                   ) : null}
                   <div className="flex flex-1 flex-col">

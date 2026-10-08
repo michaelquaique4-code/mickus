@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { imageFit } from "@/lib/image-fit";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -433,7 +434,7 @@ function OrdersView({ email }: { email: string }) {
                         <img
                           src={it.imageUrl}
                           alt=""
-                          className="size-12 rounded-xl object-cover"
+                          className={`size-12 rounded-xl bg-muted ${imageFit(it.imageUrl, "p-0.5")}`}
                           loading="lazy"
                         />
                       ) : (

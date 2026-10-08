@@ -4,6 +4,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, ArrowRight, Check, Loader2, Plus, Trash2 } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
+import { TradeInQuestions } from "@/components/site/TradeInQuestions";
 import { Magnetic } from "@/components/motion/Parallax";
 import { bookTradeIn, getEstimate, getTradeInCatalog } from "@/lib/tradein.functions";
 import type {
@@ -115,22 +116,14 @@ function TradeInPage() {
   });
 
   const readyStep0 = drafts.every((d) => d.deviceModelId);
-  const readyStep1 = drafts.every((d) => d.storageGb > 0);
+  const [findMyOff, setFindMyOff] = useState<boolean[]>([]);
+  const readyStep1 = drafts.every((d, i) => d.storageGb > 0 && findMyOff[i] === true);
 
   // Any change to the devices or payout choice invalidates a booking made against the old numbers.
   const update = (i: number, patch: Partial<Draft>) => {
     setBooked(null);
     setDrafts((prev) => prev.map((d, idx) => (idx === i ? { ...d, ...patch } : d)));
   };
-
-  const conditionGroups = useMemo(() => {
-    const map = new Map<string, typeof catalog.conditions>();
-    for (const c of catalog.conditions) {
-      if (!map.has(c.group_key)) map.set(c.group_key, []);
-      map.get(c.group_key)!.push(c);
-    }
-    return Array.from(map.entries());
-  }, [catalog]);
 
   return (
     <>
@@ -231,6 +224,7 @@ function TradeInPage() {
                         onClick={() => {
                           setBooked(null);
                           setDrafts((p) => p.filter((_, idx) => idx !== i));
+                          setFindMyOff((p) => p.filter((_, idx) => idx !== i));
                         }}
                         className="inline-flex items-center gap-1 text-xs font-semibold text-ink/60 hover:text-ink"
                       >
@@ -330,41 +324,20 @@ function TradeInPage() {
                       </label>
                     </div>
 
-                    {conditionGroups.map(([group, options]) => (
-                      <div key={group} className="mt-6">
-                        <p className="text-xs font-bold tracking-[0.16em] text-ink/50 uppercase">
-                          {group.replace(/_/g, " ")}
-                        </p>
-                        <div className="mt-3 flex flex-wrap gap-2">
-                          {options.map((opt) => {
-                            const on = d.conditionCodes.includes(opt.code);
-                            return (
-                              <button
-                                key={opt.id}
-                                type="button"
-                                title={opt.helper ?? undefined}
-                                aria-pressed={on}
-                                onClick={() =>
-                                  update(i, {
-                                    conditionCodes: on
-                                      ? d.conditionCodes.filter((c) => c !== opt.code)
-                                      : [...d.conditionCodes, opt.code],
-                                  })
-                                }
-                                className={cn(
-                                  "rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300",
-                                  on
-                                    ? "border-ink bg-ink text-paper"
-                                    : "border-ink/15 text-ink/70 hover:border-ink hover:text-ink",
-                                )}
-                              >
-                                {opt.label}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    ))}
+                    <TradeInQuestions
+                      idPrefix={`device-${i}`}
+                      conditions={catalog.conditions}
+                      value={d.conditionCodes}
+                      onChange={(codes) => update(i, { conditionCodes: codes })}
+                      findMyOff={findMyOff[i] ?? false}
+                      onFindMyChange={(on) =>
+                        setFindMyOff((prev) => {
+                          const next = [...prev];
+                          next[i] = on;
+                          return next;
+                        })
+                      }
+                    />
 
                     <div className="mt-6 grid gap-4 sm:grid-cols-2">
                       <label className="block">
