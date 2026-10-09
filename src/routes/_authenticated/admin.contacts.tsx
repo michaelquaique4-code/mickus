@@ -113,7 +113,7 @@ function ContactsPage() {
 
       <div className="mt-8 grid gap-3 sm:grid-cols-3">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-[24px] border border-ink/10 bg-card p-5">
+          <div key={s.label} className="rounded-3xl border border-ink/10 bg-card p-5">
             <p className="text-xs font-bold tracking-[0.12em] text-muted-foreground uppercase">
               {s.label}
             </p>
@@ -146,7 +146,7 @@ function ContactsPage() {
         </div>
       </div>
 
-      <div className="mt-6 overflow-x-auto rounded-[24px] border border-ink/10 bg-card">
+      <div className="mt-6 overflow-x-auto rounded-3xl border border-ink/10 bg-card">
         {list.isLoading ? (
           <div className="grid place-items-center p-12">
             <Loader2 className="size-5 animate-spin text-ink/40" />

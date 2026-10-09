@@ -382,7 +382,7 @@ function OrdersTab({ product, run }: { product: ProductDetail; run: Run }) {
           </button>
         </div>
 
-        <div className="mt-4 overflow-hidden rounded-[28px] border border-ink/10 bg-card">
+        <div className="mt-4 overflow-hidden rounded-3xl border border-ink/10 bg-card">
           {orders.length === 0 ? (
             <p className="p-10 text-center text-sm text-muted-foreground">
               No orders for this product yet.
@@ -429,13 +429,13 @@ function OrdersTab({ product, run }: { product: ProductDetail; run: Run }) {
 
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-2 gap-4">
-          <div className="rounded-[28px] bg-ink p-6 text-paper">
+          <div className="rounded-3xl bg-ink p-6 text-paper">
             <p className="eyebrow text-primary">Units sold</p>
             <p className="mt-3 text-4xl font-extrabold tracking-[-0.04em] text-primary">
               {product.unitsSold}
             </p>
           </div>
-          <div className="rounded-[28px] border border-ink/10 bg-card p-6">
+          <div className="rounded-3xl border border-ink/10 bg-card p-6">
             <p className="eyebrow text-ink">Revenue</p>
             <p className="mt-3 text-2xl font-extrabold tracking-[-0.04em] text-ink">
               {formatGhs(product.revenueGhs)}
@@ -444,7 +444,7 @@ function OrdersTab({ product, run }: { product: ProductDetail; run: Run }) {
         </div>
 
         {selected ? (
-          <div className="rounded-[28px] border border-ink/10 bg-card p-6">
+          <div className="rounded-3xl border border-ink/10 bg-card p-6">
             <div className="flex items-center justify-between">
               <div className="flex gap-1">
                 {(["overview", "shipping"] as const).map((t) => (
@@ -562,7 +562,7 @@ function OrdersTab({ product, run }: { product: ProductDetail; run: Run }) {
             )}
           </div>
         ) : (
-          <div className="rounded-[28px] border border-dashed border-ink/20 p-8 text-center text-sm text-muted-foreground">
+          <div className="rounded-3xl border border-dashed border-ink/20 p-8 text-center text-sm text-muted-foreground">
             Select an order to see its details.
           </div>
         )}
@@ -596,7 +596,7 @@ function InventoryTab({ product, run }: { product: ProductDetail; run: Run }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-[28px] border border-ink/10 bg-card p-6">
+      <section className="rounded-3xl border border-ink/10 bg-card p-6">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold tracking-[-0.03em] text-ink">Options</h2>
           <button
@@ -651,7 +651,7 @@ function InventoryTab({ product, run }: { product: ProductDetail; run: Run }) {
         </ul>
       </section>
 
-      <section className="rounded-[28px] border border-ink/10 bg-card p-6">
+      <section className="rounded-3xl border border-ink/10 bg-card p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-extrabold tracking-[-0.03em] text-ink">
             {product.variants.length} Variants
@@ -942,7 +942,7 @@ function CustomizeTab({
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="rounded-[28px] border border-ink/10 bg-card p-6">
+      <div className="rounded-3xl border border-ink/10 bg-card p-6">
         <div
           className="relative aspect-square overflow-hidden rounded-2xl"
           style={{ background: form.backgroundColor }}
@@ -1001,7 +1001,7 @@ function CustomizeTab({
         <PhotoManager product={product} run={run} />
       </div>
 
-      <div className="rounded-[28px] border border-ink/10 bg-card p-6">
+      <div className="rounded-3xl border border-ink/10 bg-card p-6">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold tracking-[-0.03em] text-ink">Product info</h2>
           {editing ? null : (
@@ -1148,7 +1148,7 @@ function DiscountsTab({ product, run }: { product: ProductDetail; run: Run }) {
   return (
     <div>
       {product.discounts.length === 0 ? (
-        <div className="rounded-[28px] border border-dashed border-ink/20 p-16 text-center">
+        <div className="rounded-3xl border border-dashed border-ink/20 p-16 text-center">
           <Tag className="mx-auto size-8 text-ink/30" />
           <p className="mt-4 text-lg font-extrabold tracking-[-0.03em] text-ink">No discounts</p>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -1163,7 +1163,7 @@ function DiscountsTab({ product, run }: { product: ProductDetail; run: Run }) {
           </button>
         </div>
       ) : (
-        <div className="rounded-[28px] border border-ink/10 bg-card p-6">
+        <div className="rounded-3xl border border-ink/10 bg-card p-6">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-extrabold tracking-[-0.03em] text-ink">Discount codes</h2>
             <button
@@ -1425,7 +1425,7 @@ function DeliveryTab({ product, run }: { product: ProductDetail; run: Run }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <section className="rounded-[28px] border border-ink/10 bg-card p-6">
+      <section className="rounded-3xl border border-ink/10 bg-card p-6">
         <h2 className="text-lg font-extrabold tracking-[-0.03em] text-ink">Delivery fields</h2>
         {(
           [
@@ -1449,7 +1449,7 @@ function DeliveryTab({ product, run }: { product: ProductDetail; run: Run }) {
         ))}
       </section>
 
-      <section className="rounded-[28px] border border-ink/10 bg-card p-6">
+      <section className="rounded-3xl border border-ink/10 bg-card p-6">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-extrabold tracking-[-0.03em] text-ink">Delivery fees</h2>
           <button
@@ -1593,7 +1593,7 @@ function AfterPurchaseTab({ product, run }: { product: ProductDetail; run: Run }
   const [emailDraft, setEmailDraft] = useState("");
 
   return (
-    <div className="max-w-2xl rounded-[28px] border border-ink/10 bg-card p-6">
+    <div className="max-w-2xl rounded-3xl border border-ink/10 bg-card p-6">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-extrabold tracking-[-0.03em] text-ink">After purchase</h2>
         {editing ? null : (
@@ -1737,7 +1737,7 @@ function Modal({
 }) {
   return (
     <div className="fixed inset-0 z-[60] grid place-items-center bg-ink/50 p-4 backdrop-blur-sm">
-      <div className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-[28px] border border-ink/10 bg-paper p-6">
+      <div className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-ink/10 bg-paper p-6">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-extrabold tracking-[-0.03em] text-ink">{title}</h3>
           <button type="button" aria-label="Close" onClick={onClose}>

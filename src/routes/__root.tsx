@@ -13,11 +13,15 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/lib/cart";
+import { AppearanceProvider, appearanceBootScript, useAppearance } from "@/lib/appearance";
 import { getSiteOrigin } from "@/lib/site.functions";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { CartDrawer } from "@/components/site/CartDrawer";
 import { ScrollRail } from "@/components/site/ScrollRail";
+import { BottomTabs } from "@/components/site/BottomTabs";
+import { MenuSheet } from "@/components/site/MenuSheet";
+import { MenuProvider } from "@/lib/menu";
 import { Toaster } from "@/components/ui/sonner";
 
 const primaryButton =
@@ -131,9 +135,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: appearanceBootScript }} />
         {/* Scroll reveals start hidden; without JavaScript they would never appear. */}
         <noscript>
           <style>{`[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
@@ -161,25 +166,40 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CartProvider>
-        {isAdmin ? null : (
-          <>
-            <Header />
-            <ScrollRail />
-          </>
-        )}
-        <main id="main" tabIndex={-1} className="outline-none">
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-        </main>
-        {isAdmin ? null : (
-          <>
-            <Footer />
-            <CartDrawer />
-          </>
-        )}
-        <Toaster position="bottom-right" />
-      </CartProvider>
+      <AppearanceProvider>
+        <CartProvider>
+          <MenuProvider>
+            {isAdmin ? null : (
+              <>
+                <Header />
+                <ScrollRail />
+              </>
+            )}
+            {/* On phones the tab bar covers the bottom edge, so leave room for it. */}
+            <div className={isAdmin ? undefined : "pb-[var(--tabbar-h)]"}>
+              <main id="main" tabIndex={-1} className="outline-none">
+                {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+                <Outlet />
+              </main>
+              {isAdmin ? null : <Footer />}
+            </div>
+            {isAdmin ? null : (
+              <>
+                <BottomTabs />
+                <CartDrawer />
+                <MenuSheet />
+              </>
+            )}
+            <ThemedToaster />
+          </MenuProvider>
+        </CartProvider>
+      </AppearanceProvider>
     </QueryClientProvider>
   );
+}
+
+/** Messages appear at the top, clear of the tab bar and the thumb, and follow the chosen theme. */
+function ThemedToaster() {
+  const { resolved } = useAppearance();
+  return <Toaster position="top-center" theme={resolved} duration={3000} />;
 }

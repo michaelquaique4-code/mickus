@@ -1,28 +1,32 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { Menu, ShoppingBag } from "lucide-react";
 import { MtechMark } from "@/components/brand/MtechMark";
 import { useCart } from "@/lib/cart";
+import { useMenu } from "@/lib/menu";
 import { cn } from "@/lib/utils";
 
 const nav = [
   { to: "/shop", label: "Shop" },
   { to: "/finder", label: "Help me choose" },
-  { to: "/trade-in", label: "Trade-in" },
-  { to: "/account", label: "My orders" },
+  { to: "/trade-in", label: "Trade in" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
+// These pages open on a dark hero, so until the visitor scrolls the header uses light text.
 const DARK_HERO_PATHS = new Set(["/", "/trade-in"]);
 
+/**
+ * Phones and tablets: just the logo and a Menu button (everything else is in the tab bar).
+ * Computers (1024px and up): the full navigation, Account and the Bag.
+ */
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
   const { count, setOpen } = useCart();
+  const { setOpen: setMenuOpen } = useMenu();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  // These pages open on a dark hero, so until the user scrolls the header must switch to light text.
-  const onDark = !scrolled && !menuOpen && DARK_HERO_PATHS.has(pathname);
+  const onDark = !scrolled && DARK_HERO_PATHS.has(pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -31,30 +35,19 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setMenuOpen(false), [pathname]);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
-
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[padding,background-color,border-color] duration-500",
-        scrolled ? "py-2" : "py-4",
+        "fixed inset-x-0 top-0 z-50 transition-[padding] [transition-duration:var(--motion-base)]",
+        scrolled ? "py-2" : "py-3 lg:py-4",
       )}
     >
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6">
         <div
           className={cn(
-            "flex items-center justify-between gap-4 rounded-full border px-3 py-2 backdrop-blur-xl transition-all duration-500 sm:px-4",
-            scrolled || menuOpen
-              ? "border-ink/10 bg-paper/80 shadow-[0_12px_40px_-24px_oklch(0.2_0.011_275/0.6)]"
+            "flex items-center justify-between gap-4 rounded-full border px-3 py-1.5 backdrop-blur-xl transition-[background-color,border-color,box-shadow] [transition-duration:var(--motion-base)] sm:px-4",
+            scrolled
+              ? "border-ink/10 bg-background/85 shadow-[var(--shadow-2)]"
               : "border-transparent bg-transparent",
           )}
         >
@@ -73,7 +66,7 @@ export function Header() {
             </span>
             <span
               className={cn(
-                "text-lg font-extrabold tracking-[-0.05em] transition-colors duration-500",
+                "t-sub tracking-[-0.05em] transition-colors",
                 onDark ? "text-paper" : "text-ink",
               )}
             >
@@ -81,15 +74,15 @@ export function Header() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
             {nav.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 className={cn(
-                  "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                  "t-secondary relative inline-flex min-h-11 items-center rounded-full px-4 font-medium transition-colors",
                   onDark
-                    ? "text-paper/75 hover:text-paper data-[status=active]:text-paper"
+                    ? "text-paper/80 hover:text-paper data-[status=active]:text-paper"
                     : "text-ink/70 hover:text-ink data-[status=active]:text-ink",
                 )}
                 activeProps={{ className: onDark ? "bg-paper/15" : "bg-primary/25" }}
@@ -103,59 +96,46 @@ export function Header() {
             <Link
               to="/account"
               className={cn(
-                "hidden rounded-full border px-4 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition-colors sm:block md:hidden",
+                "t-secondary hidden min-h-11 items-center rounded-full border px-4 font-semibold transition-colors lg:inline-flex",
                 onDark
-                  ? "border-paper/25 text-paper hover:border-paper hover:bg-paper hover:text-ink"
-                  : "border-ink/15 text-ink hover:border-ink hover:bg-ink hover:text-paper",
+                  ? "border-paper/25 text-paper hover:bg-paper hover:text-ink"
+                  : "border-ink/15 text-ink hover:border-ink",
               )}
             >
-              My orders
+              Account
             </Link>
-
             <button
               type="button"
               onClick={() => setOpen(true)}
               className={cn(
-                "relative grid size-10 place-items-center rounded-full transition-[transform,background-color,color] duration-300 hover:scale-105",
+                "relative hidden size-11 place-items-center rounded-full transition-[transform,background-color,color] hover:scale-105 active:scale-95 lg:grid",
                 onDark ? "bg-primary text-ink" : "bg-ink text-paper",
               )}
-              aria-label={`Open cart, ${count} item${count === 1 ? "" : "s"}`}
+              aria-label={`Open bag, ${count} item${count === 1 ? "" : "s"}`}
             >
               <ShoppingBag className="size-4" />
               {count > 0 ? (
-                <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full bg-primary text-[10px] font-bold text-ink">
+                <span className="absolute -top-1 -right-1 grid size-5 place-items-center rounded-full bg-primary text-[10px] font-bold text-ink ring-2 ring-background">
                   {count}
                 </span>
               ) : null}
             </button>
             <button
               type="button"
-              onClick={() => setMenuOpen((v) => !v)}
+              onClick={() => setMenuOpen(true)}
               className={cn(
-                "grid size-10 place-items-center rounded-full border transition-colors md:hidden",
-                onDark ? "border-paper/25 text-paper" : "border-ink/15 text-ink",
+                "grid size-11 place-items-center rounded-full border transition-[transform,background-color,color,border-color] active:scale-95",
+                onDark
+                  ? "border-paper/25 text-paper hover:bg-paper/10"
+                  : "border-ink/15 text-ink hover:border-ink",
               )}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
+              aria-label="Open menu"
+              aria-haspopup="dialog"
             >
-              {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+              <Menu className="size-4" />
             </button>
           </div>
         </div>
-
-        {menuOpen ? (
-          <div className="mt-2 overflow-hidden rounded-3xl border border-ink/10 bg-paper/95 p-2 backdrop-blur-xl md:hidden">
-            {[...nav, { to: "/auth", label: "Staff login" } as const].map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="block rounded-2xl px-4 py-3 text-base font-semibold text-ink transition-colors hover:bg-primary/25"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        ) : null}
       </div>
     </header>
   );

@@ -61,7 +61,7 @@ export function SeriesCard({
       ref={ref}
       {...handlers}
       style={style}
-      className="group relative overflow-hidden rounded-[28px] border border-ink/10 bg-card transition-shadow duration-500 hover:shadow-[0_24px_60px_-32px_oklch(0.2_0.011_275/0.5)]"
+      className="group relative overflow-hidden rounded-3xl border border-ink/10 bg-card transition-shadow duration-500 hover:shadow-[0_24px_60px_-32px_oklch(0.2_0.011_275/0.5)]"
     >
       <Link to="/shop/$seriesSlug" params={{ seriesSlug: series.slug }} className="block">
         <div className="relative aspect-[4/3] overflow-hidden bg-muted">
@@ -116,10 +116,13 @@ export function DeviceCard({
   device,
   seriesSlug,
   headingLevel: Heading = "h3",
+  inStock,
 }: {
   device: DeviceSummary;
   seriesSlug: string;
   headingLevel?: "h2" | "h3";
+  /** When known, shows whether it can ship today. */
+  inStock?: boolean;
 }) {
   const { ref, handlers, style } = useTilt();
   return (
@@ -127,7 +130,7 @@ export function DeviceCard({
       ref={ref}
       {...handlers}
       style={style}
-      className="group flex flex-col overflow-hidden rounded-[28px] border border-ink/10 bg-card"
+      className="group flex flex-col overflow-hidden rounded-3xl border border-ink/10 bg-card"
     >
       <Link
         to="/shop/$seriesSlug/$deviceSlug"
@@ -149,7 +152,22 @@ export function DeviceCard({
         <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <ConditionChips conditions={device.conditions} />
+        <div className="flex flex-wrap items-center gap-1.5">
+          <ConditionChips conditions={device.conditions} />
+          {inStock !== undefined ? (
+            <span
+              className={`t-caption inline-flex items-center gap-1.5 font-semibold ${
+                inStock ? "text-ink" : "text-muted-foreground"
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`size-2 rounded-full ${inStock ? "bg-[oklch(0.7_0.17_150)]" : "bg-ink/30"}`}
+              />
+              {inStock ? "In stock" : "Ask us"}
+            </span>
+          ) : null}
+        </div>
         <Link to="/shop/$seriesSlug/$deviceSlug" params={{ seriesSlug, deviceSlug: device.slug }}>
           <Heading className="text-base font-bold tracking-[-0.02em] text-ink">
             {device.name}

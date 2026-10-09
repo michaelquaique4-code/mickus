@@ -18,15 +18,18 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DeliveryWarrantyRouteImport } from './routes/delivery-warranty'
 import { Route as FinderRouteImport } from './routes/finder'
+import { Route as HelpRouteImport } from './routes/help'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TradeInRouteImport } from './routes/trade-in'
 import { Route as CheckoutCallbackRouteImport } from './routes/checkout.callback'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminContactsRouteImport } from './routes/_authenticated/admin.contacts'
 import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin.dashboard'
 import { Route as AuthenticatedAdminRecommerceRouteImport } from './routes/_authenticated/admin.recommerce'
+import { Route as AuthenticatedAdminSimpleRouteImport } from './routes/_authenticated/admin.simple'
 import { Route as ApiPublicPaystackWebhookRouteImport } from './routes/api/public/paystack-webhook'
 import { Route as ShopSeriesSlugIndexRouteImport } from './routes/shop.$seriesSlug.index'
 import { Route as ShopSeriesSlugDeviceSlugRouteImport } from './routes/shop.$seriesSlug.$deviceSlug'
@@ -78,6 +81,11 @@ const FinderRoute = FinderRouteImport.update({
   path: '/finder',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -108,6 +116,11 @@ const ShopIndexRoute = ShopIndexRouteImport.update({
   path: '/shop/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAdminContactsRoute =
   AuthenticatedAdminContactsRouteImport.update({
     id: '/admin/contacts',
@@ -124,6 +137,12 @@ const AuthenticatedAdminRecommerceRoute =
   AuthenticatedAdminRecommerceRouteImport.update({
     id: '/admin/recommerce',
     path: '/admin/recommerce',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminSimpleRoute =
+  AuthenticatedAdminSimpleRouteImport.update({
+    id: '/admin/simple',
+    path: '/admin/simple',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const ApiPublicPaystackWebhookRoute =
@@ -171,6 +190,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/delivery-warranty': typeof DeliveryWarrantyRoute
   '/finder': typeof FinderRoute
+  '/help': typeof HelpRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -180,8 +200,10 @@ export interface FileRoutesByFullPath {
   '/admin/contacts': typeof AuthenticatedAdminContactsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
+  '/admin/simple': typeof AuthenticatedAdminSimpleRoute
   '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/shop/$seriesSlug/': typeof ShopSeriesSlugIndexRoute
   '/admin/products/$productId': typeof AuthenticatedAdminProductsProductIdRoute
   '/api/public/product-image/$': typeof ApiPublicProductImageSplatRoute
@@ -196,6 +218,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/delivery-warranty': typeof DeliveryWarrantyRoute
   '/finder': typeof FinderRoute
+  '/help': typeof HelpRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -205,8 +228,10 @@ export interface FileRoutesByTo {
   '/admin/contacts': typeof AuthenticatedAdminContactsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
+  '/admin/simple': typeof AuthenticatedAdminSimpleRoute
   '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/shop/$seriesSlug': typeof ShopSeriesSlugIndexRoute
   '/admin/products/$productId': typeof AuthenticatedAdminProductsProductIdRoute
   '/api/public/product-image/$': typeof ApiPublicProductImageSplatRoute
@@ -223,6 +248,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/delivery-warranty': typeof DeliveryWarrantyRoute
   '/finder': typeof FinderRoute
+  '/help': typeof HelpRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -232,8 +258,10 @@ export interface FileRoutesById {
   '/_authenticated/admin/contacts': typeof AuthenticatedAdminContactsRoute
   '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
   '/_authenticated/admin/recommerce': typeof AuthenticatedAdminRecommerceRoute
+  '/_authenticated/admin/simple': typeof AuthenticatedAdminSimpleRoute
   '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
   '/shop/$seriesSlug/$deviceSlug': typeof ShopSeriesSlugDeviceSlugRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/shop/$seriesSlug/': typeof ShopSeriesSlugIndexRoute
   '/_authenticated/admin/products/$productId': typeof AuthenticatedAdminProductsProductIdRoute
   '/api/public/product-image/$': typeof ApiPublicProductImageSplatRoute
@@ -250,6 +278,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/delivery-warranty'
     | '/finder'
+    | '/help'
     | '/privacy'
     | '/reset-password'
     | '/sitemap.xml'
@@ -259,8 +288,10 @@ export interface FileRouteTypes {
     | '/admin/contacts'
     | '/admin/dashboard'
     | '/admin/recommerce'
+    | '/admin/simple'
     | '/api/public/paystack-webhook'
     | '/shop/$seriesSlug/$deviceSlug'
+    | '/admin/'
     | '/shop/$seriesSlug/'
     | '/admin/products/$productId'
     | '/api/public/product-image/$'
@@ -275,6 +306,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/delivery-warranty'
     | '/finder'
+    | '/help'
     | '/privacy'
     | '/reset-password'
     | '/sitemap.xml'
@@ -284,8 +316,10 @@ export interface FileRouteTypes {
     | '/admin/contacts'
     | '/admin/dashboard'
     | '/admin/recommerce'
+    | '/admin/simple'
     | '/api/public/paystack-webhook'
     | '/shop/$seriesSlug/$deviceSlug'
+    | '/admin'
     | '/shop/$seriesSlug'
     | '/admin/products/$productId'
     | '/api/public/product-image/$'
@@ -301,6 +335,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/delivery-warranty'
     | '/finder'
+    | '/help'
     | '/privacy'
     | '/reset-password'
     | '/sitemap.xml'
@@ -310,8 +345,10 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/contacts'
     | '/_authenticated/admin/dashboard'
     | '/_authenticated/admin/recommerce'
+    | '/_authenticated/admin/simple'
     | '/api/public/paystack-webhook'
     | '/shop/$seriesSlug/$deviceSlug'
+    | '/_authenticated/admin/'
     | '/shop/$seriesSlug/'
     | '/_authenticated/admin/products/$productId'
     | '/api/public/product-image/$'
@@ -328,6 +365,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DeliveryWarrantyRoute: typeof DeliveryWarrantyRoute
   FinderRoute: typeof FinderRoute
+  HelpRoute: typeof HelpRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -405,6 +443,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FinderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -447,6 +492,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/contacts': {
       id: '/_authenticated/admin/contacts'
       path: '/admin/contacts'
@@ -466,6 +518,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/recommerce'
       fullPath: '/admin/recommerce'
       preLoaderRoute: typeof AuthenticatedAdminRecommerceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/simple': {
+      id: '/_authenticated/admin/simple'
+      path: '/admin/simple'
+      fullPath: '/admin/simple'
+      preLoaderRoute: typeof AuthenticatedAdminSimpleRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/public/paystack-webhook': {
@@ -517,6 +576,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminContactsRoute: typeof AuthenticatedAdminContactsRoute
   AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
   AuthenticatedAdminRecommerceRoute: typeof AuthenticatedAdminRecommerceRoute
+  AuthenticatedAdminSimpleRoute: typeof AuthenticatedAdminSimpleRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminProductsProductIdRoute: typeof AuthenticatedAdminProductsProductIdRoute
   AuthenticatedAdminProductsIndexRoute: typeof AuthenticatedAdminProductsIndexRoute
 }
@@ -525,6 +586,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminContactsRoute: AuthenticatedAdminContactsRoute,
   AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
   AuthenticatedAdminRecommerceRoute: AuthenticatedAdminRecommerceRoute,
+  AuthenticatedAdminSimpleRoute: AuthenticatedAdminSimpleRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminProductsProductIdRoute:
     AuthenticatedAdminProductsProductIdRoute,
   AuthenticatedAdminProductsIndexRoute: AuthenticatedAdminProductsIndexRoute,
@@ -543,6 +606,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DeliveryWarrantyRoute: DeliveryWarrantyRoute,
   FinderRoute: FinderRoute,
+  HelpRoute: HelpRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

@@ -49,7 +49,7 @@ function AboutPage() {
 
       <section className="mx-auto w-full max-w-[1400px] px-4 pb-24 sm:px-6">
         <Parallax speed={0.1}>
-          <div className="relative overflow-hidden rounded-[36px] border border-ink/10">
+          <div className="relative overflow-hidden rounded-[32px] border border-ink/10">
             <img
               src={bench}
               alt="A laptop being checked on the M.tech bench"

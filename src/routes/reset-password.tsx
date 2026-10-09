@@ -58,7 +58,7 @@ function ResetPasswordPage() {
   }
 
   return (
-    <section className="flex min-h-screen items-center justify-center bg-ink px-4 py-32 text-paper">
+    <section className="theme-fixed flex min-h-screen items-center justify-center bg-ink px-4 py-32 text-paper">
       <div className="w-full max-w-md rounded-[32px] border border-paper/12 bg-paper/5 p-8 backdrop-blur-xl">
         <span className="grid size-11 place-items-center rounded-full bg-primary text-ink">
           <MtechMark className="h-5 w-auto" />

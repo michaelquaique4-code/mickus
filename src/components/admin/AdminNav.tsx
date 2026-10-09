@@ -3,6 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { LogOut, Store } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { MtechMark } from "@/components/brand/MtechMark";
+import { setAdminMode } from "@/lib/admin-mode";
 
 const links = [
   { to: "/admin/dashboard", label: "Overview" },
@@ -53,6 +54,14 @@ export function AdminNav() {
           ))}
         </nav>
 
+        <Link
+          to="/admin/simple"
+          search={{ tab: "home" }}
+          onClick={() => setAdminMode("simple")}
+          className="flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-bold tracking-[0.12em] text-ink uppercase"
+        >
+          Simple view
+        </Link>
         <Link
           to="/"
           className="hidden items-center gap-1.5 rounded-full border border-ink/15 px-3.5 py-2 text-xs font-bold tracking-[0.12em] text-ink uppercase hover:border-ink sm:flex"

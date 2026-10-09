@@ -85,7 +85,7 @@ function ContactPage() {
 
         <Reveal delay={140} from="right">
           <form
-            className="rounded-[32px] border border-ink/10 bg-ink p-7 text-paper sm:p-9"
+            className="theme-fixed rounded-[32px] border border-ink/10 bg-ink p-7 text-paper sm:p-9"
             onSubmit={(e) => {
               e.preventDefault();
               const text = `Hi M.tech, I'm ${form.name.trim()} (${form.contact.trim()}). ${form.message.trim()}`;

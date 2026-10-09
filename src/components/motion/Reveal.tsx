@@ -49,6 +49,7 @@ export function Reveal({ children, className, delay = 0, as, from = "up" }: Reve
   return (
     <Tag
       ref={ref}
+      data-reveal
       className={cn("motion-reduce:!opacity-100 motion-reduce:!transform-none", className)}
       style={{
         opacity: inView ? 1 : 0,
@@ -75,6 +76,7 @@ export function RevealWords({ text, className }: { text: string; className?: str
           className="inline-block overflow-hidden pb-[0.08em] align-bottom"
         >
           <span
+            data-reveal
             className="inline-block"
             style={{
               transform: inView ? "none" : "translateY(105%)",

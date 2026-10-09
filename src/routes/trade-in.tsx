@@ -127,7 +127,7 @@ function TradeInPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-ink pb-16 pt-36 text-paper sm:pt-44">
+      <section className="theme-fixed relative overflow-hidden bg-ink pb-16 pt-36 text-paper sm:pt-44">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-primary/20 blur-3xl"
@@ -213,7 +213,7 @@ function TradeInPage() {
             </h2>
             <div className="mt-8 space-y-4">
               {drafts.map((d, i) => (
-                <div key={i} className="rounded-[28px] border border-ink/10 bg-white/60 p-5 sm:p-7">
+                <div key={i} className="rounded-3xl border border-ink/10 bg-card/60 p-5 sm:p-7">
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-bold tracking-[0.18em] text-ink/70 uppercase">
                       Device {i + 1}
@@ -279,10 +279,7 @@ function TradeInPage() {
               {drafts.map((d, i) => {
                 const model = catalog.devices.find((m) => m.id === d.deviceModelId);
                 return (
-                  <div
-                    key={i}
-                    className="rounded-[28px] border border-ink/10 bg-white/60 p-5 sm:p-7"
-                  >
+                  <div key={i} className="rounded-3xl border border-ink/10 bg-card/60 p-5 sm:p-7">
                     <p className="text-lg font-extrabold tracking-[-0.03em] text-ink">
                       {model ? `${model.brand} ${model.model_name}` : `Device ${i + 1}`}
                     </p>
@@ -415,10 +412,10 @@ function TradeInPage() {
                     if (opt.key !== "upgrade") setTargetDeviceId(null);
                   }}
                   className={cn(
-                    "rounded-[26px] border p-6 text-left transition-all duration-300",
+                    "rounded-3xl border p-6 text-left transition-all duration-300",
                     payoutMode === opt.key
                       ? "border-ink bg-primary text-ink"
-                      : "border-ink/12 bg-white/60 text-ink hover:border-ink",
+                      : "border-ink/12 bg-card/60 text-ink hover:border-ink",
                   )}
                 >
                   <p className="text-xl font-extrabold tracking-[-0.03em]">{opt.title}</p>
@@ -460,7 +457,7 @@ function TradeInPage() {
             </h2>
 
             <div className="mt-8 grid gap-5 lg:grid-cols-[1.2fr_1fr]">
-              <div className="rounded-[28px] border border-ink/10 bg-white/60 p-6 sm:p-8">
+              <div className="rounded-3xl border border-ink/10 bg-card/60 p-6 sm:p-8">
                 <ul className="space-y-4">
                   {estimate.devices.map((d) => (
                     <li
@@ -501,7 +498,7 @@ function TradeInPage() {
                 </p>
               </div>
 
-              <div className="rounded-[28px] bg-ink p-6 text-paper sm:p-8">
+              <div className="theme-fixed rounded-3xl bg-ink p-6 text-paper sm:p-8">
                 <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">
                   {estimate.deltaGhs === null
                     ? "We pay you"
