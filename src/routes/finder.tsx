@@ -36,8 +36,10 @@ export const Route = createFileRoute("/finder")({
 
 const examples = [
   "A phone with a great camera under GHS 8,000, UK used is fine",
+  "iPhone 15 Pro Max 256GB",
   "Brand new iPhone around GHS 20,000",
   "Laptop for university, light, long battery",
+  "AirPods Pro",
 ];
 
 function FinderPage() {
@@ -65,6 +67,7 @@ function FinderPage() {
             : "Couldn't get recommendations just now. Please try again.",
         source: "basic",
         note: null,
+        understood: [],
       });
     } finally {
       setBusy(false);
@@ -158,6 +161,18 @@ function FinderPage() {
             </p>
           ) : (
             <>
+              {result.understood.length ? (
+                <ul aria-label="What we understood" className="mb-4 flex flex-wrap gap-2">
+                  {result.understood.map((u) => (
+                    <li
+                      key={u}
+                      className="rounded-full bg-muted px-3 py-1.5 text-xs font-semibold text-ink"
+                    >
+                      {u}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               {result.summary ? <p className="text-lg text-ink">{result.summary}</p> : null}
               {result.note ? (
                 <p className="mt-1 text-xs text-muted-foreground">{result.note}</p>
@@ -195,8 +210,13 @@ function FinderPage() {
                         />
                       ) : null}
                       <div className="flex flex-1 flex-col p-5">
-                        <span className="sticker self-start">
-                          {p.condition === "used" ? "UK used" : "New"}
+                        <span className="flex flex-wrap gap-2">
+                          <span className="sticker self-start">
+                            {p.condition === "used" ? "UK used" : "New"}
+                          </span>
+                          {p.inStock ? null : (
+                            <span className="sticker self-start">Ask if available</span>
+                          )}
                         </span>
                         <h2 className="mt-3 text-lg font-extrabold tracking-[-0.03em] text-ink">
                           {p.deviceName}
@@ -207,15 +227,28 @@ function FinderPage() {
                           {formatCedi(p.priceGhs)}
                         </p>
                         <div className="mt-4 flex gap-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              add(p.variantId);
-                            }}
-                            className="flex-1 rounded-full bg-ink py-3 text-xs font-bold tracking-[0.12em] text-paper uppercase"
-                          >
-                            Add to bag
-                          </button>
+                          {p.inStock ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                add(p.variantId);
+                              }}
+                              className="flex-1 rounded-full bg-ink py-3 text-xs font-bold tracking-[0.12em] text-paper uppercase"
+                            >
+                              Add to bag
+                            </button>
+                          ) : (
+                            <a
+                              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                                `Hi M.tech, is the ${p.deviceName}${p.storage ? ` (${p.storage})` : ""} ${p.condition === "used" ? "UK used" : "brand new"} available?`,
+                              )}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="flex-1 rounded-full bg-primary py-3 text-center text-xs font-bold tracking-[0.12em] text-ink uppercase"
+                            >
+                              Ask on WhatsApp
+                            </a>
+                          )}
                           <Link
                             to="/shop/$seriesSlug/$deviceSlug"
                             params={{ seriesSlug: p.seriesSlug, deviceSlug: p.deviceSlug }}

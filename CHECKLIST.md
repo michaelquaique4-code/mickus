@@ -82,6 +82,17 @@ Tested by me on 8 Oct against the running site (desktop and a 375px phone) with 
 - [ ] **Reduce motion:** switch it on in your device settings and confirm tilt, magnetic buttons, count-up and slide-ins stop. The code respects it, but I can't toggle it from here.
 - [ ] **Screen reader:** a quick pass with VoiceOver or TalkBack on checkout.
 
+## 1c. Help me choose: keywords and search (branch `finder-search`)
+
+- [x] Understands model names ("iphone 15 pro max", "15 promax", "iphone15pro", "iPhone 16e", "macbook air m2", "airpods pro 2", "apple watch ultra 2", "ipad 10"), storage ("256gb", "1tb"), eSIM / physical SIM, colour, and typos ("iphne", "macbok", "ifone").
+- [x] Keeps "iPhone 15" apart from "15 Pro" and "16" apart from "16e"; a size like "512gb" is no longer read as a GH₵512 budget.
+- [x] Shows items you list but don't have on the shelf, last, tagged "Ask if available" with an **Ask on WhatsApp** button (before, they were hidden, so most searches found nothing). In-stock items always come first.
+- [x] If nothing fits, it says what it loosened (the budget, then the model) instead of showing nothing.
+- [x] Shows chips of what it understood ("iPhone 15 Pro Max", "256GB", "Under GH₵9,000").
+- [x] The smart (AI) matcher can no longer recommend something outside the budget, condition or model asked for.
+- [x] Tested: 92 automated tests (44 new, including a stand-in for the whole Apple catalogue), and ~20 real searches in the browser against the live catalogue on desktop and phone.
+- [ ] **Needs you:** the smart (AI) path needs the `LOVABLE_API_KEY` on the server, which I can't use here, so only the rules path was tested live. Try three searches on the live site.
+
 ## 4b. Simple mode (branch `simple-mode`)
 
 Built: shop with bottom tabs on phones (header + Menu + bag), new Home, Help, plain-words checkout, Light/Dark/Auto, Reduce motion, undo in the bag. Owner's **Simple view** at `/admin/simple` (Home, Orders, Stock, Trade-ins, People) over the same data as the full console, with "Open the full system" and a "Simple view" button in the full console. Signing in lands on whichever you used last (Simple by default). Word list: `docs/simple-mode-words.md`.
