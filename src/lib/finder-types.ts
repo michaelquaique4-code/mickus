@@ -8,6 +8,8 @@ export type FinderPick = {
   priceGhs: number;
   imageUrl: string | null;
   reason: string;
+  /** False when we list it but don't have one on the shelf today. */
+  inStock: boolean;
 };
 
 export type FinderResult = {
@@ -18,4 +20,6 @@ export type FinderResult = {
   source: "ai" | "basic";
   /** A short line explaining a "basic" result. */
   note: string | null;
+  /** What the finder understood from the request, e.g. "Under GH₵8,000", "UK used". */
+  understood: string[];
 };

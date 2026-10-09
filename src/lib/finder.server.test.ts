@@ -122,10 +122,29 @@ describe("recommendProducts", () => {
     expect(streamText).not.toHaveBeenCalled();
   });
 
-  it("only recommends what is in stock", async () => {
+  it("puts what is on the shelf first and flags what is not", async () => {
     const r = await run("brand new iphone");
-    expect(r.picks.map((p) => p.variantId)).toEqual(["v3"]); // v4 has no stock
+    expect(r.picks.map((p) => p.variantId)).toEqual(["v3"]); // one pick per model
+    expect(r.picks[0]!.inStock).toBe(true);
     expect(r.picks[0]!.storage).toBe("Burgundy · 256GB · eSIM");
+    expect(r.summary).toMatch(/in stock/i);
+  });
+
+  it("finds a named model and storage even when it is not in stock", async () => {
+    const r = await run("iphone 18 pro 512gb");
+    expect(r.picks.map((p) => p.variantId)).toEqual(["v4", "v3"]); // asked 512GB: that first, the shelf one next
+    expect(r.picks[0]!.inStock).toBe(false);
+    expect(r.picks[1]!.inStock).toBe(true);
+    expect(r.understood).toContain("512GB");
+  });
+
+  it("never lets the AI break the budget", async () => {
+    process.env["LOVABLE_API_KEY"] = "test";
+    streamText.mockReturnValue({
+      text: Promise.resolve('{"summary":"x","picks":[{"n":1,"reason":"y"}]}'),
+    });
+    const r = await run("phone under 6000");
+    expect(r.picks.every((p) => p.priceGhs <= 6000)).toBe(true);
   });
 
   it("falls back to the rules, without an error, when the AI fails", async () => {
@@ -157,6 +176,6 @@ describe("recommendProducts", () => {
   it("says so when nothing fits", async () => {
     const r = await run("a laptop under 1000");
     expect(r.picks).toEqual([]);
-    expect(r.summary).toMatch(/nothing/i);
+    expect(r.summary).toMatch(/couldn't find/i);
   });
 });

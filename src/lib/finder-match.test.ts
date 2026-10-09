@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { filterByNeed, parseNeed, rankBasic, shortlistForAi, type FinderRow } from "./finder-match";
+import {
+  filterByNeed,
+  parseNeed,
+  rankBasic,
+  rankWithFallback,
+  shortlistForAi,
+  type FinderRow,
+} from "./finder-match";
 
 const row = (over: Partial<FinderRow>): FinderRow => ({
   variantId: "v",
@@ -16,6 +23,7 @@ const row = (over: Partial<FinderRow>): FinderRow => ({
   imageUrl: null,
   year: 2023,
   chip: "A16 Bionic",
+  inStock: true,
   ...over,
 });
 
@@ -99,10 +107,16 @@ describe("ranking", () => {
     expect(picks[0]!.reason).toContain("budget");
   });
 
-  it("returns nothing when nothing fits, and falls back to the full list for the AI", () => {
+  it("returns nothing strict when nothing fits, and loosens the budget for the AI shortlist", () => {
     const need = parseNeed("phone under 1000");
     expect(rankBasic(rows, need)).toEqual([]);
-    expect(shortlistForAi(rows, need).length).toBe(rows.length);
+    expect(rankWithFallback(rows, need).relaxed).toBe("budget");
+    // phones only: the budget is loosened, never the kind of product
+    expect(
+      shortlistForAi(rows, need)
+        .map((r) => r.variantId)
+        .sort(),
+    ).toEqual(["a", "b", "c"]);
   });
 
   it("gives at most one pick per model", () => {
