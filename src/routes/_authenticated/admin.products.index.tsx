@@ -175,7 +175,7 @@ function ProductsPage() {
       {loading ? <p className="mt-10 text-muted-foreground">Loading products…</p> : null}
 
       {!loading && filtered.length === 0 ? (
-        <div className="mt-16 rounded-[28px] border border-dashed border-ink/20 p-16 text-center">
+        <div className="mt-16 rounded-3xl border border-dashed border-ink/20 p-16 text-center">
           <p className="text-lg font-extrabold tracking-[-0.03em] text-ink">No products match</p>
           <p className="mt-2 text-sm text-muted-foreground">
             Try clearing the filters, or add a model from the catalog console.
@@ -192,7 +192,7 @@ function ProductsPage() {
                 key={p.id}
                 to="/admin/products/$productId"
                 params={{ productId: p.id }}
-                className="group rounded-[28px] border border-ink/10 bg-card p-4 transition-transform duration-300 hover:-translate-y-1 hover:border-ink/25"
+                className="group rounded-3xl border border-ink/10 bg-card p-4 transition-transform duration-300 hover:-translate-y-1 hover:border-ink/25"
               >
                 <div className="aspect-square overflow-hidden rounded-2xl bg-ink/5">
                   {p.imageUrl ? (
@@ -221,7 +221,7 @@ function ProductsPage() {
       ) : null}
 
       {!loading && filtered.length > 0 && view === "list" ? (
-        <div className="mt-8 overflow-x-auto rounded-[28px] border border-ink/10 bg-card">
+        <div className="mt-8 overflow-x-auto rounded-3xl border border-ink/10 bg-card">
           <table className="w-full min-w-[54rem] text-sm">
             <thead className="border-b border-ink/10 text-left text-xs tracking-[0.12em] text-muted-foreground uppercase">
               <tr>

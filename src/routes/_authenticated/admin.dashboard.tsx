@@ -126,7 +126,7 @@ function StoreAdmin() {
 
       {!loading && tab === "overview" && overview ? (
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          <div className="rounded-[28px] bg-ink p-6 text-paper">
+          <div className="rounded-3xl bg-ink p-6 text-paper">
             <p className="eyebrow text-primary">Paid revenue</p>
             <p className="mt-3 text-4xl font-extrabold tracking-[-0.04em] text-primary">
               {formatCedi(overview.revenueGhs)}
@@ -135,7 +135,7 @@ function StoreAdmin() {
               {overview.paidCount} paid of {overview.orderCount} orders
             </p>
           </div>
-          <div className="rounded-[28px] border border-ink/10 bg-card p-6 lg:col-span-2">
+          <div className="rounded-3xl border border-ink/10 bg-card p-6 lg:col-span-2">
             <p className="eyebrow text-ink">Low stock</p>
             {overview.lowStock.length ? (
               <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -152,7 +152,7 @@ function StoreAdmin() {
               </p>
             )}
           </div>
-          <div className="rounded-[28px] border border-ink/10 bg-card p-6 lg:col-span-3">
+          <div className="rounded-3xl border border-ink/10 bg-card p-6 lg:col-span-3">
             <p className="eyebrow text-ink">Recent orders</p>
             <ul className="mt-4 flex flex-col gap-3">
               {overview.recentOrders.map((o) => (
@@ -174,7 +174,7 @@ function StoreAdmin() {
       {!loading && tab === "orders" ? (
         <div className="mt-10 flex flex-col gap-4">
           {orders.map((o) => (
-            <div key={o.id} className="rounded-[28px] border border-ink/10 bg-card p-6">
+            <div key={o.id} className="rounded-3xl border border-ink/10 bg-card p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <p className="font-extrabold tracking-[-0.02em] text-ink">{o.orderNumber}</p>
@@ -233,7 +233,7 @@ function StoreAdmin() {
             onSave={(payload) => run(() => saveSeries({ data: payload }), "Series saved.")}
           />
           {catalog.map((s) => (
-            <details key={s.id} className="rounded-[28px] border border-ink/10 bg-card p-6">
+            <details key={s.id} className="rounded-3xl border border-ink/10 bg-card p-6">
               <summary className="cursor-pointer text-lg font-extrabold tracking-[-0.03em] text-ink">
                 {s.name}{" "}
                 <span className="text-sm font-normal text-muted-foreground">
@@ -364,7 +364,7 @@ function SeriesEditor({
 }) {
   const [form, setForm] = useState({ name: "", slug: "", tagline: "", hero: "", sort: 50 });
   return (
-    <div className="rounded-[28px] border border-dashed border-ink/20 p-5">
+    <div className="rounded-3xl border border-dashed border-ink/20 p-5">
       <p className="eyebrow text-ink">Add a series</p>
       <div className="mt-4 grid gap-2 sm:grid-cols-5">
         <input

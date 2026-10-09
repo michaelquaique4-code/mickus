@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { imageFit } from "@/lib/image-fit";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -154,7 +154,7 @@ function SignInView() {
       </Reveal>
 
       <Reveal delay={120} from="right">
-        <div className="rounded-[32px] border border-ink/10 bg-ink p-7 text-paper sm:p-9">
+        <div className="theme-fixed rounded-[32px] border border-ink/10 bg-ink p-7 text-paper sm:p-9">
           <h2 className="eyebrow text-primary">
             {mode === "signup" ? "Create your account" : "Welcome back"}
           </h2>
@@ -367,18 +367,32 @@ function OrdersView({ email }: { email: string }) {
       ) : list.length === 0 ? (
         <div className="mt-12 rounded-[32px] border border-ink/10 bg-card p-10 text-center">
           <PackageCheck className="mx-auto size-8 text-ink/30" />
-          <h2 className="mt-4 text-xl font-extrabold tracking-[-0.03em] text-ink">No orders yet</h2>
-          <p className="mx-auto mt-3 max-w-sm text-sm text-muted-foreground">
-            Orders placed with this email will appear here automatically, with live delivery
-            progress.
+          <h2 className="t-sub mt-4 text-ink">You haven't ordered yet</h2>
+          <p className="t-secondary mx-auto mt-2 max-w-sm text-muted-foreground">
+            When you do, it shows up here with a progress bar from Paid to Delivered. Orders made
+            with this email ({email}) appear automatically.
           </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            <Link
+              to="/shop"
+              className="t-secondary inline-flex min-h-12 items-center rounded-full bg-primary px-6 font-bold text-ink"
+            >
+              Browse the shop
+            </Link>
+            <Link
+              to="/finder"
+              className="t-secondary inline-flex min-h-12 items-center rounded-full border border-ink/15 px-6 font-semibold text-ink"
+            >
+              Help me choose
+            </Link>
+          </div>
           <button
             type="button"
             onClick={() => optIn.mutate()}
             disabled={optIn.isPending}
-            className="mt-6 rounded-full bg-ink px-6 py-3 text-xs font-bold tracking-[0.12em] text-paper uppercase disabled:opacity-40"
+            className="t-secondary mt-4 inline-flex min-h-11 items-center text-muted-foreground underline underline-offset-4 disabled:opacity-40"
           >
-            Notify me about new arrivals
+            Tell me when new phones arrive
           </button>
         </div>
       ) : (
@@ -387,7 +401,7 @@ function OrdersView({ email }: { email: string }) {
             const step = orderStepIndex(o.status);
             const cancelled = o.status === "cancelled";
             return (
-              <article key={o.id} className="rounded-[28px] border border-ink/10 bg-card p-6">
+              <article key={o.id} className="rounded-3xl border border-ink/10 bg-card p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold tracking-[0.14em] text-muted-foreground uppercase">

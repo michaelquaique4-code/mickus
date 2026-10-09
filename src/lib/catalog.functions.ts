@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertStaff } from "./staff";
+import type { DeviceIndexItem } from "./shop-types";
 import type {
   CartVariant,
   CheckoutResult,
@@ -78,6 +79,10 @@ const variantSchema = z.object({
 });
 
 /* ---------- public storefront ---------- */
+
+export const getDeviceIndex = createServerFn({ method: "GET" }).handler(
+  async (): Promise<DeviceIndexItem[]> => (await import("./catalog.server")).listDeviceIndex(),
+);
 
 export const getSeriesList = createServerFn({ method: "GET" }).handler(
   async (): Promise<SeriesSummary[]> => (await import("./catalog.server")).listSeries(),

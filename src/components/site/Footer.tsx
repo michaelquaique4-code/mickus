@@ -11,13 +11,14 @@ import {
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink text-paper">
+    <footer className="theme-fixed relative overflow-hidden bg-ink text-paper">
       <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 pb-10 pt-20 sm:px-6">
         <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <div className="max-w-md">
             <p className="eyebrow text-primary">Mickus Tech Electronics</p>
             <p className="mt-4 text-2xl font-extrabold tracking-[-0.035em] text-paper">
-              Delivery only. Bench-checked always. Ask us anything before you buy — we answer.
+              Delivery only. Checked on our bench, every time. Ask us anything before you buy: a
+              real person answers.
             </p>
             <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold tracking-[0.1em] uppercase">
               <a
@@ -84,10 +85,10 @@ export function Footer() {
               Contact
             </Link>
             <Link
-              to="/cart"
+              to="/help"
               className="inline-flex min-h-11 items-center text-paper/70 transition-colors hover:text-primary"
             >
-              Bag
+              Help
             </Link>
             <Link
               to="/delivery-warranty"

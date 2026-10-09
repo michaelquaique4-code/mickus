@@ -4,9 +4,11 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
+import { toast } from "sonner";
 import { getCartLines } from "./catalog.functions";
 import type { CartVariant } from "./catalog-types";
 
@@ -74,6 +76,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [variants, setVariants] = useState<CartVariant[]>([]);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  const variantsRef = useRef<CartVariant[]>([]);
+  variantsRef.current = variants;
+  const linesRef = useRef<CartLine[]>([]);
+  linesRef.current = lines;
 
   useEffect(() => {
     setLines(readStorage());
@@ -146,17 +152,41 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setOpen(true);
   }, []);
 
-  const setQty = useCallback((variantId: string, qty: number) => {
-    setLines((prev) =>
-      qty <= 0
-        ? prev.filter((l) => l.variantId !== variantId)
-        : prev.map((l) => (l.variantId === variantId ? { ...l, qty: clampQty(qty) } : l)),
-    );
+  /** Take a line out, and say so with a way back: undo beats an "are you sure?" box. */
+  const removeWithUndo = useCallback((variantId: string) => {
+    const position = linesRef.current.findIndex((l) => l.variantId === variantId);
+    if (position < 0) return;
+    const line = linesRef.current[position]!;
+    const name = variantsRef.current.find((v) => v.variantId === variantId)?.deviceName ?? "Item";
+    setLines((prev) => prev.filter((l) => l.variantId !== variantId));
+    toast(`Removed ${name}`, {
+      duration: 6000,
+      action: {
+        label: "Undo",
+        onClick: () =>
+          setLines((prev) =>
+            prev.some((l) => l.variantId === line.variantId)
+              ? prev
+              : [...prev.slice(0, position), line, ...prev.slice(position)],
+          ),
+      },
+    });
   }, []);
 
-  const remove = useCallback((variantId: string) => {
-    setLines((prev) => prev.filter((l) => l.variantId !== variantId));
-  }, []);
+  const setQty = useCallback(
+    (variantId: string, qty: number) => {
+      if (qty <= 0) {
+        removeWithUndo(variantId);
+        return;
+      }
+      setLines((prev) =>
+        prev.map((l) => (l.variantId === variantId ? { ...l, qty: clampQty(qty) } : l)),
+      );
+    },
+    [removeWithUndo],
+  );
+
+  const remove = removeWithUndo;
 
   const clear = useCallback(() => setLines([]), []);
 

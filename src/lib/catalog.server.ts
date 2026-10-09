@@ -1,6 +1,7 @@
 // SERVER ONLY — catalog reads, checkout and admin catalog/order mutations.
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import type { DeviceIndexItem } from "./shop-types";
 import {
   DELIVERY_FEE_GHS,
   UNLIMITED_STOCK_CAP,
@@ -44,6 +45,75 @@ const availableStock = (v: { stock_quantity: number; unlimited_stock: boolean | 
 const asCondition = (v: string): Condition => (v === "new" ? "new" : "used");
 const uniqueConditions = (rows: { condition: string }[]) =>
   Array.from(new Set(rows.map((r) => asCondition(r.condition))));
+
+let indexCache: { at: number; items: DeviceIndexItem[] } | null = null;
+
+/**
+ * Every live model in one light list, so the shop can search and filter instantly in the browser and the
+ * home page can show what is in stock today. Cached for 30 seconds.
+ */
+export async function listDeviceIndex(): Promise<DeviceIndexItem[]> {
+  if (indexCache && Date.now() - indexCache.at < 30_000) return indexCache.items;
+
+  const sb = publicClient();
+  const [{ data: series }, { data: devices }, { data: variants }, { data: images }] =
+    await Promise.all([
+      sb
+        .from("series")
+        .select("id, name, slug, sort_order")
+        .eq("is_active", true)
+        .order("sort_order"),
+      sb
+        .from("devices")
+        .select("id, name, slug, series_id, sort_order")
+        .eq("is_active", true)
+        .eq("status", "live")
+        .order("sort_order"),
+      sb
+        .from("variants")
+        .select("device_id, condition, price_ghs, stock_quantity, unlimited_stock")
+        .eq("is_active", true),
+      sb
+        .from("product_images")
+        .select("device_id, image_url, sort_order")
+        .order("sort_order")
+        .limit(5000),
+    ]);
+
+  const seriesById = new Map((series ?? []).map((s) => [s.id, s]));
+  const image = new Map<string, string>();
+  for (const i of images ?? []) if (!image.has(i.device_id)) image.set(i.device_id, i.image_url);
+  const byDevice = new Map<string, NonNullable<typeof variants>>();
+  for (const v of variants ?? []) {
+    const list = byDevice.get(v.device_id) ?? [];
+    list.push(v);
+    byDevice.set(v.device_id, list);
+  }
+
+  const items: DeviceIndexItem[] = [];
+  for (const d of devices ?? []) {
+    const sr = seriesById.get(d.series_id);
+    if (!sr) continue;
+    const rows = byDevice.get(d.id) ?? [];
+    items.push({
+      id: d.id,
+      name: d.name,
+      slug: d.slug,
+      seriesSlug: sr.slug,
+      seriesName: sr.name,
+      imageUrl: image.get(d.id) ?? null,
+      fromPriceGhs: rows.length ? Math.min(...rows.map((v) => Number(v.price_ghs))) : null,
+      conditions: uniqueConditions(rows),
+      inStock: rows.some((v) => availableStock(v) > 0),
+    });
+  }
+  // Keep the shop's own order: series order first, then each series' device order.
+  const order = new Map((series ?? []).map((s, i) => [s.slug, i]));
+  items.sort((a, b) => (order.get(a.seriesSlug) ?? 99) - (order.get(b.seriesSlug) ?? 99));
+
+  indexCache = { at: Date.now(), items };
+  return items;
+}
 
 export async function listSeries(): Promise<SeriesSummary[]> {
   const sb = publicClient();

@@ -18,6 +18,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DeliveryWarrantyRouteImport } from './routes/delivery-warranty'
 import { Route as FinderRouteImport } from './routes/finder'
+import { Route as HelpRouteImport } from './routes/help'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -76,6 +77,11 @@ const DeliveryWarrantyRoute = DeliveryWarrantyRouteImport.update({
 const FinderRoute = FinderRouteImport.update({
   id: '/finder',
   path: '/finder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/delivery-warranty': typeof DeliveryWarrantyRoute
   '/finder': typeof FinderRoute
+  '/help': typeof HelpRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -196,6 +203,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/delivery-warranty': typeof DeliveryWarrantyRoute
   '/finder': typeof FinderRoute
+  '/help': typeof HelpRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -223,6 +231,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/delivery-warranty': typeof DeliveryWarrantyRoute
   '/finder': typeof FinderRoute
+  '/help': typeof HelpRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -250,6 +259,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/delivery-warranty'
     | '/finder'
+    | '/help'
     | '/privacy'
     | '/reset-password'
     | '/sitemap.xml'
@@ -275,6 +285,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/delivery-warranty'
     | '/finder'
+    | '/help'
     | '/privacy'
     | '/reset-password'
     | '/sitemap.xml'
@@ -301,6 +312,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/delivery-warranty'
     | '/finder'
+    | '/help'
     | '/privacy'
     | '/reset-password'
     | '/sitemap.xml'
@@ -328,6 +340,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DeliveryWarrantyRoute: typeof DeliveryWarrantyRoute
   FinderRoute: typeof FinderRoute
+  HelpRoute: typeof HelpRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -403,6 +416,13 @@ declare module '@tanstack/react-router' {
       path: '/finder'
       fullPath: '/finder'
       preLoaderRoute: typeof FinderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -543,6 +563,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DeliveryWarrantyRoute: DeliveryWarrantyRoute,
   FinderRoute: FinderRoute,
+  HelpRoute: HelpRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

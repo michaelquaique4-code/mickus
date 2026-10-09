@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
+/** True when the visitor asked for less motion: the "Reduce motion" switch, or else the device setting. */
 export function prefersReducedMotion() {
-  return (
-    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  if (typeof window === "undefined") return false;
+  const chosen = document.documentElement.getAttribute("data-reduce-motion");
+  if (chosen !== null) return chosen === "true";
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 export function useScrollProgress() {
@@ -62,7 +64,7 @@ export function Parallax({
   const [offset, setOffset] = useState(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReducedMotion()) return;
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);

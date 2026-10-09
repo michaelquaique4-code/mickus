@@ -110,6 +110,53 @@ function DevicePage() {
   return <DeviceView key={device.id} device={device} />;
 }
 
+/** Phones only: price and the main action stay in reach above the tab bar while the shopper scrolls. */
+function BuyBar({
+  price,
+  inStock,
+  hasChoice,
+  onAdd,
+  askHref,
+}: {
+  price: string;
+  inStock: boolean;
+  hasChoice: boolean;
+  onAdd: () => void;
+  askHref: string;
+}) {
+  return (
+    <div
+      className="fixed inset-x-0 z-30 border-t border-ink/10 bg-background/95 px-4 py-3 backdrop-blur-xl md:hidden"
+      style={{ bottom: "var(--tabbar-h)" }}
+    >
+      <div className="mx-auto flex max-w-lg items-center gap-4">
+        <div className="min-w-0">
+          <p className="t-caption text-muted-foreground">{inStock ? "Your choice" : "Price"}</p>
+          <p className="t-sub truncate text-ink">{price}</p>
+        </div>
+        {inStock ? (
+          <button
+            type="button"
+            onClick={onAdd}
+            className="t-secondary ml-auto min-h-12 rounded-full bg-primary px-7 font-bold tracking-[0.04em] text-ink transition-transform active:scale-[0.97]"
+          >
+            Add to bag
+          </button>
+        ) : (
+          <a
+            href={askHref}
+            target="_blank"
+            rel="noreferrer"
+            className="t-secondary ml-auto inline-flex min-h-12 items-center rounded-full bg-primary px-6 font-bold tracking-[0.04em] text-ink transition-transform active:scale-[0.97]"
+          >
+            {hasChoice ? "Ask if it's in stock" : "Ask for a price"}
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function DeviceView({ device }: { device: DeviceDetail }) {
   const { add } = useCart();
 
@@ -140,9 +187,16 @@ function DeviceView({ device }: { device: DeviceDetail }) {
   const image = device.images[gallery] ?? device.images[0];
 
   const inStock = (selected?.stockQuantity ?? 0) > 0;
+  const askHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    `Hi M.tech, is the ${device.name}${
+      selected
+        ? ` (${variantOptionsLabel({ condition: selected.condition, storageLabel: selected.storageLabel, simType: selected.simType, modelVariant: selected.modelVariant })})`
+        : ""
+    } available?`,
+  )}`;
 
   return (
-    <div className="mx-auto w-full max-w-[1400px] px-4 pb-24 pt-28 sm:px-6 sm:pt-36">
+    <div className="mx-auto w-full max-w-[1400px] px-4 pb-40 md:pb-24 pt-28 sm:px-6 sm:pt-36">
       <Reveal>
         <Link
           to="/shop/$seriesSlug"
@@ -156,7 +210,7 @@ function DeviceView({ device }: { device: DeviceDetail }) {
       <div className="mt-6 grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         {/* GALLERY */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <div className="overflow-hidden rounded-[36px] border border-ink/10 bg-muted">
+          <div className="overflow-hidden rounded-[32px] border border-ink/10 bg-muted">
             {image ? (
               <img
                 src={image.url}
@@ -213,7 +267,10 @@ function DeviceView({ device }: { device: DeviceDetail }) {
           <div className="mt-8 flex flex-col gap-6">
             {conditions.length > 1 ? (
               <div>
-                <p className="eyebrow text-muted-foreground">Condition</p>
+                <p className="t-secondary font-bold text-ink">New or UK used?</p>
+                <p className="t-caption text-muted-foreground">
+                  UK used phones are opened, tested and graded by us.
+                </p>
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   {conditions.map((c) => (
                     <button
@@ -237,7 +294,10 @@ function DeviceView({ device }: { device: DeviceDetail }) {
 
             {storages.filter(Boolean).length > 0 ? (
               <div>
-                <p className="eyebrow text-muted-foreground">Storage</p>
+                <p className="t-secondary font-bold text-ink">How much storage?</p>
+                <p className="t-caption text-muted-foreground">
+                  Room for photos, apps and videos. More is dearer.
+                </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {storages.map((s) => (
                     <button
@@ -256,7 +316,11 @@ function DeviceView({ device }: { device: DeviceDetail }) {
 
             {sims.filter(Boolean).length > 0 ? (
               <div>
-                <p className="eyebrow text-muted-foreground">SIM</p>
+                <p className="t-secondary font-bold text-ink">Which SIM?</p>
+                <p className="t-caption text-muted-foreground">
+                  Physical SIM takes a normal SIM card. eSIM is digital: check your network supports
+                  it.
+                </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {sims.map((s) => (
                     <button
@@ -281,7 +345,7 @@ function DeviceView({ device }: { device: DeviceDetail }) {
 
             {colours.filter(Boolean).length > 0 ? (
               <div>
-                <p className="eyebrow text-muted-foreground">Colour</p>
+                <p className="t-secondary font-bold text-ink">Pick a colour</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {colours.map((c) => {
                     const soldOut = !bySimChoice.some(
@@ -315,7 +379,7 @@ function DeviceView({ device }: { device: DeviceDetail }) {
               </div>
             ) : null}
 
-            <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-3 md:flex">
               <Magnetic>
                 {inStock ? (
                   <button
@@ -327,13 +391,7 @@ function DeviceView({ device }: { device: DeviceDetail }) {
                   </button>
                 ) : (
                   <a
-                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                      `Hi M.tech, is the ${device.name}${
-                        selected
-                          ? ` (${variantOptionsLabel({ condition: selected.condition, storageLabel: selected.storageLabel, simType: selected.simType, modelVariant: selected.modelVariant })})`
-                          : ""
-                      } available?`,
-                    )}`}
+                    href={askHref}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex min-h-12 items-center rounded-full bg-primary px-8 py-4 text-sm font-bold tracking-[0.1em] text-ink uppercase transition-transform duration-300"
@@ -370,7 +428,7 @@ function DeviceView({ device }: { device: DeviceDetail }) {
             </ul>
 
             {device.specSheet.length ? (
-              <div className="rounded-[28px] border border-ink/10 bg-card p-6">
+              <div className="rounded-3xl border border-ink/10 bg-card p-6">
                 <h2 className="eyebrow text-ink">The details</h2>
                 <dl className="mt-4 grid gap-3 sm:grid-cols-2">
                   {device.specSheet.map((s) => (
@@ -387,6 +445,13 @@ function DeviceView({ device }: { device: DeviceDetail }) {
           </div>
         </div>
       </div>
+      <BuyBar
+        price={selected ? formatCedi(selected.priceGhs) : "Ask us"}
+        inStock={inStock}
+        hasChoice={!!selected}
+        onAdd={() => selected && add(selected.id)}
+        askHref={askHref}
+      />
     </div>
   );
 }

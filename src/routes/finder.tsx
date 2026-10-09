@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { imageFit } from "@/lib/image-fit";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowUpRight, Loader2 } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
@@ -11,6 +11,9 @@ import { useCart } from "@/lib/cart";
 import { WHATSAPP_NUMBER } from "@/lib/paystack";
 
 export const Route = createFileRoute("/finder")({
+  validateSearch: (s: Record<string, unknown>): { q?: string } => ({
+    q: typeof s.q === "string" && s.q.trim() ? s.q.slice(0, 600) : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Help me choose — M.tech Electronics" },
@@ -40,16 +43,18 @@ const examples = [
 function FinderPage() {
   const find = useServerFn(findProducts);
   const { add } = useCart();
-  const [need, setNeed] = useState("");
+  const { q: fromHome } = Route.useSearch();
+  const [need, setNeed] = useState(fromHome ?? "");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<FinderResult | null>(null);
 
-  async function submit() {
-    if (need.trim().length < 4 || busy) return;
+  async function submit(text?: string) {
+    const value = (text ?? need).trim();
+    if (value.length < 4 || busy) return;
     setBusy(true);
     setResult(null);
     try {
-      setResult(await find({ data: { need: need.trim() } }));
+      setResult(await find({ data: { need: value } }));
     } catch (e) {
       setResult({
         picks: [],
@@ -66,6 +71,17 @@ function FinderPage() {
     }
   }
 
+  // A question typed on the home page arrives in the address: answer it straight away.
+  const ranFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (fromHome && ranFor.current !== fromHome) {
+      ranFor.current = fromHome;
+      setNeed(fromHome);
+      void submit(fromHome);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fromHome]);
+
   return (
     <div className="mx-auto w-full max-w-[1100px] px-4 pb-24 pt-32 sm:px-6 sm:pt-40">
       <Reveal>
@@ -77,7 +93,7 @@ function FinderPage() {
 
       <Reveal delay={100}>
         <form
-          className="mt-10 rounded-[32px] border border-ink/10 bg-ink p-6 text-paper sm:p-8"
+          className="theme-fixed mt-10 rounded-[32px] border border-ink/10 bg-ink p-6 text-paper sm:p-8"
           onSubmit={(e) => {
             e.preventDefault();
             void submit();
@@ -167,7 +183,7 @@ function FinderPage() {
               <div className="mt-6 grid gap-5 md:grid-cols-3">
                 {result.picks.map((p, i) => (
                   <Reveal key={p.variantId} delay={i * 90}>
-                    <article className="flex h-full flex-col overflow-hidden rounded-[28px] border border-ink/10 bg-card">
+                    <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-ink/10 bg-card">
                       {p.imageUrl ? (
                         <img
                           src={p.imageUrl}
