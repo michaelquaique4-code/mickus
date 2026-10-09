@@ -82,6 +82,16 @@ Tested by me on 8 Oct against the running site (desktop and a 375px phone) with 
 - [ ] **Reduce motion:** switch it on in your device settings and confirm tilt, magnetic buttons, count-up and slide-ins stop. The code respects it, but I can't toggle it from here.
 - [ ] **Screen reader:** a quick pass with VoiceOver or TalkBack on checkout.
 
+## 4b. Simple mode (branch `simple-mode`)
+
+Built: shop with bottom tabs on phones (header + Menu + bag), new Home, Help, plain-words checkout, Light/Dark/Auto, Reduce motion, undo in the bag. Owner's **Simple view** at `/admin/simple` (Home, Orders, Stock, Trade-ins, People) over the same data as the full console, with "Open the full system" and a "Simple view" button in the full console. Signing in lands on whichever you used last (Simple by default). Word list: `docs/simple-mode-words.md`.
+
+**Needs you (I can't sign in as staff)**
+
+- [ ] Sign in as staff and try the Simple view on your phone: Mark an order as sent then Undo; change a stock number; Accept/Decline a trade-in then Undo; WhatsApp buttons open the right chat.
+- [ ] Check Light and Dark on the shop and Simple view; try Reduce motion.
+- [ ] Merge the `simple-mode` branch when happy.
+
 ## 5. Housekeeping
 
 - [x] Typecheck, lint (0 errors), 26 tests and production build pass; `npm audit`: 0 vulnerabilities.

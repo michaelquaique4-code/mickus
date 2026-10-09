@@ -97,7 +97,7 @@ function CartPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-4 pb-40 pt-28 sm:px-6 sm:pt-40 md:pb-24">
+    <div className="mx-auto w-full max-w-[1200px] px-4 pb-40 pt-28 sm:px-6 sm:pt-40 lg:pb-24">
       <Reveal>
         <p className="eyebrow text-muted-foreground">Checkout</p>
         <h1 className="display-lg mt-4 text-[clamp(2rem,5vw,3.75rem)] text-ink">Your bag</h1>
@@ -317,7 +317,7 @@ function CartPage() {
         </div>
       )}
       {count > 0 ? (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
           <div className="mx-auto flex max-w-lg items-center gap-4">
             <div className="min-w-0">
               <p className="t-caption text-muted-foreground">Total with delivery</p>

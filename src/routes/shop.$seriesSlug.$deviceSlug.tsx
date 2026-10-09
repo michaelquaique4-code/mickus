@@ -126,7 +126,7 @@ function BuyBar({
 }) {
   return (
     <div
-      className="fixed inset-x-0 z-30 border-t border-ink/10 bg-background/95 px-4 py-3 backdrop-blur-xl md:hidden"
+      className="fixed inset-x-0 z-30 border-t border-ink/10 bg-background/95 px-4 py-3 backdrop-blur-xl lg:hidden"
       style={{ bottom: "var(--tabbar-h)" }}
     >
       <div className="mx-auto flex max-w-lg items-center gap-4">
@@ -196,7 +196,7 @@ function DeviceView({ device }: { device: DeviceDetail }) {
   )}`;
 
   return (
-    <div className="mx-auto w-full max-w-[1400px] px-4 pb-40 md:pb-24 pt-28 sm:px-6 sm:pt-36">
+    <div className="mx-auto w-full max-w-[1400px] px-4 pb-40 lg:pb-24 pt-28 sm:px-6 sm:pt-36">
       <Reveal>
         <Link
           to="/shop/$seriesSlug"
@@ -379,7 +379,7 @@ function DeviceView({ device }: { device: DeviceDetail }) {
               </div>
             ) : null}
 
-            <div className="hidden items-center gap-3 md:flex">
+            <div className="hidden items-center gap-3 lg:flex">
               <Magnetic>
                 {inStock ? (
                   <button

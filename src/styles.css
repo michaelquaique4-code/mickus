@@ -310,7 +310,7 @@ textarea {
 }
 
 /* Phones get a tab bar; keep a variable for its height so pages and sticky bars can sit above it. */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   :root {
     --tabbar-h: calc(3.5rem + env(safe-area-inset-bottom));
   }

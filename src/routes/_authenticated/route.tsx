@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect, useRouterState } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminNav } from "@/components/admin/AdminNav";
 
@@ -19,10 +19,16 @@ export const Route = createFileRoute("/_authenticated")({
 
     return { user: data.user };
   },
-  component: () => (
+  component: AdminFrame,
+});
+
+function AdminFrame() {
+  // The Simple view brings its own bars; the full console keeps the top nav.
+  const simple = useRouterState({ select: (s) => s.location.pathname.startsWith("/admin/simple") });
+  return (
     <>
-      <AdminNav />
+      {simple ? null : <AdminNav />}
       <Outlet />
     </>
-  ),
-});
+  );
+}

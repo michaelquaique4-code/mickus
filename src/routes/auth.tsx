@@ -42,10 +42,10 @@ function AuthPage() {
     // and bounces non-staff back here with ?denied, so skip the redirect in that case to avoid a loop.
     if (denied) return;
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" && session) navigate({ to: "/admin/recommerce" });
+      if (event === "SIGNED_IN" && session) navigate({ to: "/admin" });
     });
     supabase.auth.getSession().then(({ data: s }) => {
-      if (s.session) navigate({ to: "/admin/recommerce" });
+      if (s.session) navigate({ to: "/admin" });
     });
     return () => data.subscription.unsubscribe();
   }, [navigate, denied]);
@@ -72,7 +72,7 @@ function AuthPage() {
           password,
         });
         if (e) throw e;
-        if (denied) navigate({ to: "/admin/recommerce", search: {} });
+        if (denied) navigate({ to: "/admin", search: {} });
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");

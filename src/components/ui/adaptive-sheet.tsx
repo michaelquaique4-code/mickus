@@ -91,10 +91,10 @@ export function AdaptiveSheet({
           // phone: bottom sheet
           "inset-x-0 bottom-0 max-h-[88dvh] rounded-t-[32px]",
           // 768px and up: right-hand panel
-          "md:inset-y-0 md:right-0 md:left-auto md:max-h-none md:w-[440px] md:rounded-none md:rounded-l-[32px]",
+          "lg:inset-y-0 lg:right-0 lg:left-auto lg:max-h-none lg:w-[440px] lg:rounded-none lg:rounded-l-[32px]",
           open
-            ? "translate-y-0 md:translate-x-0"
-            : "translate-y-full md:translate-x-full md:translate-y-0",
+            ? "translate-y-0 lg:translate-x-0"
+            : "translate-y-full lg:translate-x-full lg:translate-y-0",
           !drag.active &&
             "transition-transform [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]",
           className,
@@ -106,7 +106,7 @@ export function AdaptiveSheet({
       >
         {/* drag handle: phones only */}
         <div
-          className="flex min-h-8 cursor-grab touch-none items-center justify-center md:hidden"
+          className="flex min-h-8 cursor-grab touch-none items-center justify-center lg:hidden"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -116,7 +116,7 @@ export function AdaptiveSheet({
           <span className="h-1.5 w-12 rounded-full bg-ink/20" />
         </div>
 
-        <div className="flex items-center justify-between gap-3 px-6 pt-1 pb-4 md:pt-6">
+        <div className="flex items-center justify-between gap-3 px-6 pt-1 pb-4 lg:pt-6">
           <div className="flex items-center gap-2">
             <h2 className="t-sub text-ink">{title}</h2>
             {titleExtra}
